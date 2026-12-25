@@ -43,6 +43,75 @@ footer a{color:#bce5e2}
 .article h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .tagtype{font-size:12px;background:var(--teal2);color:#15565c;padding:2px 9px;border-radius:999px}
 
+
+/* زر العودة إلى أعلى الصفحة */
+.to-top{
+  position:fixed;
+  left:20px;
+  bottom:20px;
+  z-index:9998;
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  border:1px solid rgba(0,0,0,0.06);
+  background:var(--teal);
+  color:#ffffff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 4px 14px rgba(0,0,0,0.16);
+  cursor:pointer;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(10px);
+  transition:opacity .2s ease,transform .2s ease,visibility .2s ease,background .2s ease;
+}
+.to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+.to-top:hover{background:#125a5e}
+.to-top svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* فهرس الدليل */
+.toc-sub{font-size:12.5px;color:var(--muted);line-height:1.75;margin:0 0 10px}
+nav#toc:not(.expanded) .toc-item:nth-of-type(n+5){display:none}
+.toc-toggle{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  width:100%;margin-top:9px;padding:8px 10px;
+  border:1px solid #cfe2e2;border-radius:9px;background:var(--teal2);
+  color:#15565c;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
+}
+.toc-toggle:hover{background:#dceeec}
+.toc-toggle:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.toc-toggle svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
+nav#toc.expanded .toc-toggle svg{transform:rotate(180deg)}
+
+/* صندوق التواصل داخل الهيدر */
+.hero-contact{
+  margin-top:20px;
+  max-width:760px;
+  background:rgba(255,255,255,0.10);
+  border:1px solid rgba(255,255,255,0.24);
+  border-radius:14px;
+  padding:16px 16px 14px;
+}
+.hero-contact .hc-title{font-size:16.5px;font-weight:700;color:#ffffff;margin:0 0 5px}
+.hero-contact .hc-text{font-size:14px;color:#e2eeee;margin:0 0 13px;line-height:1.8}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.hc-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 18px;border-radius:10px;font-size:14.5px;font-weight:700;
+  text-decoration:none;border:1px solid transparent;
+  transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+}
+.hc-btn:hover{text-decoration:none;transform:translateY(-1px)}
+.hc-btn svg{width:20px;height:20px;flex:none}
+.hc-wa{background:#25D366;color:#06301a;box-shadow:0 3px 12px rgba(37,211,102,0.38)}
+.hc-wa:hover{background:#1fbe5b;color:#06301a}
+.hc-wa svg{fill:#06301a}
+.hc-x{background:#0f1419;color:#ffffff;border-color:rgba(255,255,255,0.35);box-shadow:0 3px 12px rgba(0,0,0,0.28)}
+.hc-x:hover{background:#000000;color:#ffffff}
+.hc-x svg{fill:#ffffff}
+.hero-contact .hc-hint{margin:11px 0 0;font-size:12.5px;color:#cfe4e4;line-height:1.7}
+
 /* أيقونة التواصل العائمة - واتساب */
 .wa-float{
   position:fixed;
@@ -87,8 +156,8 @@ footer a{color:#bce5e2}
   fill:#ffffff;
 }
 
-@media(max-width:850px){main{grid-template-columns:1fr}aside{position:static;max-height:none}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.card,.article{padding:17px}}
-@media(max-width:480px){nav{grid-template-columns:1fr 1fr}.searchbox button{padding:7px 10px}.wa-float{bottom:15px;right:15px}.wa-circle{width:52px;height:52px}.wa-circle svg{width:28px;height:28px}}
+@media(max-width:850px){main{grid-template-columns:1fr}aside{position:static;max-height:none}.card,.article{padding:17px}.toc-sub{font-size:12.5px}}
+@media(max-width:480px){.searchbox button{padding:7px 10px}.wa-float{bottom:15px;right:15px}.wa-circle{width:52px;height:52px}.wa-circle svg{width:28px;height:28px}.to-top{left:15px;bottom:15px;width:42px;height:42px}.to-top svg{width:20px;height:20px}.hero-actions{flex-direction:column}.hc-btn{width:100%}.hero-contact{padding:14px 13px 12px}}
 </style>
 </head>
 <body>
@@ -102,20 +171,52 @@ footer a{color:#bce5e2}
    <button id="clearSearch" type="button">مسح</button>
   </div>
   <div id="searchStatus" class="tag" aria-live="polite" style="margin-top:8px">يمكنك البحث مثلاً: حرقان البول، إفرازات، قرح، HIV، HPV.</div>
+
+  <div class="hero-contact">
+   <p class="hc-title">تواصل معنا مجانًا</p>
+   <p class="hc-text">تحليل مجاني، أو حزمة وقائية مجانية، أو أي استشارة. كل الخدمات مجانية وبسرية تامة.</p>
+   <div class="hero-actions">
+    <a class="hc-btn hc-wa" href="https://wa.me/201155890128?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%B5%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AC%D9%86%D8%B3%D9%8A%D8%A9" target="_blank" rel="noopener">
+     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.004 2.667C8.64 2.667 2.67 8.637 2.67 16c0 2.347.614 4.64 1.78 6.662L2.667 29.333l6.835-1.792A13.275 13.275 0 0 0 16.004 29.333C23.368 29.333 29.337 23.363 29.337 16S23.368 2.667 16.004 2.667zm0 24.21c-2.02 0-3.998-.543-5.724-1.57l-.41-.244-4.056 1.064 1.083-3.953-.267-.424a10.863 10.863 0 0 1-1.663-5.75c0-6.012 4.892-10.903 10.907-10.903 2.912 0 5.65 1.135 7.708 3.194a10.835 10.835 0 0 1 3.193 7.71c0 6.012-4.892 10.876-10.771 10.876zm5.982-8.15c-.328-.164-1.94-.958-2.24-1.067-.3-.11-.52-.164-.738.164-.219.328-.848 1.067-1.04 1.286-.191.219-.383.246-.711.082-.328-.164-1.385-.51-2.638-1.628-.975-.87-1.633-1.943-1.825-2.271-.191-.328-.02-.506.144-.67.147-.147.328-.383.492-.574.164-.191.219-.328.328-.547.11-.219.055-.41-.027-.574-.082-.164-.738-1.778-1.012-2.434-.266-.64-.537-.553-.738-.563l-.629-.011c-.219 0-.574.082-.875.41-.3.328-1.148 1.122-1.148 2.735s1.176 3.173 1.34 3.392c.164.219 2.314 3.533 5.606 4.955.783.338 1.394.54 1.87.691.786.25 1.501.214 2.067.13.63-.094 1.94-.793 2.213-1.56.273-.766.273-1.422.191-1.56-.082-.137-.3-.219-.629-.383z"/></svg>
+     <span>تواصل عبر واتساب</span>
+    </a>
+    <a class="hc-btn hc-x" href="https://x.com/XErinW1" target="_blank" rel="noopener">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+     <span>تواصل عبر تويتر</span>
+    </a>
+   </div>
+   <p class="hc-hint">ممكن تستخدم زر الواتساب العائم في أي وقت للتواصل.</p>
+  </div>
  </div>
 </header>
 <div class="wrap">
 <main>
 <aside>
  <h2>فهرس الدليل</h2>
- <nav id="toc">
-  <a href="#intro">المقدمة</a><a href="#sexual-health">ما الصحة الجنسية؟</a><a href="#sti-std">عدوى أم مرض؟</a>
-  <a href="#hiv">HIV</a><a href="#hbv">التهاب الكبد B</a><a href="#hcv">التهاب الكبد C</a>
-  <a href="#syphilis">الزهري</a><a href="#hpv">HPV</a><a href="#herpes">الهربس</a>
-  <a href="#chlamydia">الكلاميديا</a><a href="#gonorrhea">السيلان</a><a href="#trich">التريكوموناس</a>
-  <a href="#mgen">الميكوبلازما التناسلية</a><a href="#other">عدوى أخرى</a>
-  <a href="#testing">الفحص وفترة النافذة</a><a href="#prevention">الوقاية</a><a href="#urgent">متى أطلب المساعدة؟</a>
-  <a href="#sources">المراجع</a>
+ <p class="toc-sub">كل أقسام الدليل في مكان واحد، اضغط على أي بند للانتقال إليه مباشرة.</p>
+ <nav id="toc" aria-label="فهرس الدليل">
+  <a class="toc-item" href="#intro">المقدمة</a>
+  <a class="toc-item" href="#sexual-health">ما الصحة الجنسية؟</a>
+  <a class="toc-item" href="#sti-std">عدوى أم مرض؟</a>
+  <a class="toc-item" href="#hiv">HIV</a>
+  <a class="toc-item" href="#hbv">التهاب الكبد B</a>
+  <a class="toc-item" href="#hcv">التهاب الكبد C</a>
+  <a class="toc-item" href="#syphilis">الزهري</a>
+  <a class="toc-item" href="#hpv">HPV</a>
+  <a class="toc-item" href="#herpes">الهربس</a>
+  <a class="toc-item" href="#chlamydia">الكلاميديا</a>
+  <a class="toc-item" href="#gonorrhea">السيلان</a>
+  <a class="toc-item" href="#trich">التريكوموناس</a>
+  <a class="toc-item" href="#mgen">الميكوبلازما التناسلية</a>
+  <a class="toc-item" href="#other">عدوى أخرى</a>
+  <a class="toc-item" href="#testing">الفحص وفترة النافذة</a>
+  <a class="toc-item" href="#prevention">الوقاية</a>
+  <a class="toc-item" href="#urgent">متى أطلب المساعدة؟</a>
+  <a class="toc-item" href="#sources">المراجع</a>
+  <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false" aria-controls="toc">
+   <span class="toc-toggle-label">عرض المزيد</span>
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
  </nav>
  <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
  <div class="meta">المحتوى قيد المراجعة الطبية. آخر إعداد: ديسمبر 2026.</div>
@@ -282,6 +383,11 @@ footer a{color:#bce5e2}
 <p>هذا الموقع مادة تثقيفية أولية. لا يُستخدم للتشخيص الذاتي أو لوصف العلاج. في حالة الطوارئ أو التعرض الحديث، اطلب الرعاية الطبية مباشرة.</p>
 </div></footer>
 
+<!-- زر العودة إلى أعلى الصفحة -->
+<button class="to-top" id="toTop" type="button" aria-label="العودة إلى أعلى الصفحة" title="العودة إلى الأعلى">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+
 <!-- أيقونة التواصل العائمة - واتساب -->
 <a class="wa-float" href="https://wa.me/201155890128?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%B5%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AC%D9%86%D8%B3%D9%8A%D8%A9" target="_blank" rel="noopener" aria-label="للتواصل عبر واتساب">
  <span class="wa-label">للتواصل</span>
@@ -314,9 +420,39 @@ footer a{color:#bce5e2}
    if(target && target.classList.contains('searchable')) a.classList.toggle('hidden',!!q && target.classList.contains('hidden'));
   });
   status.textContent=!q?'يمكنك البحث مثلاً: حرقان البول، إفرازات، قرح، HIV، HPV.':count?'عدد النتائج: '+count:'لا توجد نتائج مطابقة. جرّب كلمة أخرى أو المصطلح الإنجليزي.';
+  if(window.__syncToc) window.__syncToc(!!q);
  }
  input.addEventListener('input',search);
  clear.addEventListener('click',()=>{input.value='';search();input.focus()});
+
+ /* فهرس: عرض المزيد / عرض أقل */
+ const toc=document.getElementById('toc');
+ const tocToggle=document.getElementById('tocToggle');
+ const tocLabel=tocToggle.querySelector('.toc-toggle-label');
+ let tocOpen=false;
+ function paintToc(){
+  toc.classList.toggle('expanded',tocOpen);
+  tocToggle.setAttribute('aria-expanded',tocOpen?'true':'false');
+  tocLabel.textContent=tocOpen?'عرض أقل':'عرض المزيد';
+ }
+ tocToggle.addEventListener('click',()=>{tocOpen=!tocOpen;paintToc();});
+ window.__syncToc=function(searching){
+  tocToggle.hidden=!!searching;
+  if(searching){toc.classList.add('expanded');return;}
+  paintToc();
+ };
+ paintToc();
+
+ /* زر العودة إلى الأعلى */
+ const toTop=document.getElementById('toTop');
+ function paintTop(){toTop.classList.toggle('show',(window.scrollY||document.documentElement.scrollTop)>380);}
+ window.addEventListener('scroll',paintTop,{passive:true});
+ paintTop();
+ toTop.addEventListener('click',()=>{
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  try{document.getElementById('searchInput').blur();}catch(e){}
+ });
 })();
 </script>
 </body>
