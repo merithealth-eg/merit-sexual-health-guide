@@ -157,6 +157,12 @@ nav#toc.expanded .toc-toggle svg{transform:rotate(180deg)}
 }
 
 @media(max-width:850px){main{grid-template-columns:1fr}aside{position:static;max-height:none}.card,.article{padding:17px}.toc-sub{font-size:12.5px}}
+
+/* شاشات كبيرة: مساحة محجوزة على اليمين لأزرار التواصل العائمة حتى لا تغطي الفهرس */
+@media(min-width:851px){
+ .wrap{padding-right:96px}
+ .to-top{left:auto;right:20px;bottom:126px}
+}
 @media(max-width:480px){.searchbox button{padding:7px 10px}.wa-float{bottom:15px;right:15px}.wa-circle{width:52px;height:52px}.wa-circle svg{width:28px;height:28px}.to-top{left:15px;bottom:15px;width:42px;height:42px}.to-top svg{width:20px;height:20px}.hero-actions{flex-direction:column}.hc-btn{width:100%}.hero-contact{padding:14px 13px 12px}}
 </style>
 </head>
