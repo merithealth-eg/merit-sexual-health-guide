@@ -7,6 +7,13 @@ import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { Callout } from '../components/guide/Callout';
 import { WhatsAppIcon, XLogoIcon } from '../components/ui/BrandIcons';
 
+const URGENT_ITEMS = [
+  'تعرض محتمل لـ HIV خلال 72 ساعة لتقييم PEP، وكلما أبكر كان أفضل.',
+  'ألم مفاجئ أو شديد في الخصية، أو ألم شديد أسفل البطن، أو حمى مع ألم بالحوض.',
+  'تغير مفاجئ في الرؤية أو السمع، أو صداع شديد مع أعراض عصبية.',
+  'اعتداء جنسي حديث: رعاية عاجلة تشمل PEP والوقاية من التهاب الكبد B ومنع الحمل الطارئ.',
+];
+
 const SOON_ITEMS = [
   'إفرازات غير معتادة.',
   'حرقان مستمر عند التبول.',
@@ -74,6 +81,24 @@ export default function UrgentHelpPage() {
             <h2 id="urgent-now-heading" className="text-xl font-bold m-0">
               عاجل (اذهب فوراً)
             </h2>
+          </div>
+          <div className="space-y-2">
+            <h3 className="text-[15px] font-bold m-0 text-urgent-text">
+              علامات تستدعي التوجه الفوري إلى الطوارئ
+            </h3>
+            <ul className="list-disc ps-6 m-0 space-y-2 text-[14.5px] leading-relaxed text-text">
+              {URGENT_ITEMS.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="pt-1 border-t border-urgent-border/40">
+            <h3 className="text-[15px] font-bold m-0 mt-3 mb-1 text-urgent-text">
+              استبيان سريع عن التعرض (اختياري)
+            </h3>
+            <p className="text-[13px] text-text-muted m-0 mb-3">
+              أجب عن الأسئلة التالية لنرسل لك إجاباتك على واتساب مع توجيه سريع.
+            </p>
           </div>
           <form onSubmit={handleSubmit} className="space-y-5 text-text">
             <fieldset className="space-y-2">
