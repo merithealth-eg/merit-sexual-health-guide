@@ -5,12 +5,14 @@ import {
   BookCheck,
   BookOpen,
   Bug,
+  Clock3,
   HeartPulse,
   MessageCircle,
   Microscope,
   Search,
   ShieldPlus,
   Syringe,
+  Thermometer,
   TriangleAlert,
 } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
@@ -101,7 +103,7 @@ export default function HomePage({
             {SITE_CONFIG.initiativeName} · محتوى تثقيفي مجاني وسري
           </div>
 
-          <h1 className="font-brand text-3xl sm:text-[42px] leading-tight m-0 mb-2" style={{ fontFamily: "'Reem Kufi', 'Tajawal', sans-serif", fontWeight: 700 }}>
+          <h1 className="font-brand font-extrabold text-3xl sm:text-[42px] leading-[1.55] m-0 mb-2">
             {SITE_CONFIG.guideTitle}
           </h1>
 
@@ -114,24 +116,27 @@ export default function HomePage({
             الصحية تساعد على اتخاذ قرار واعٍ، ولا تغني عن التشخيص الطبي.
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 max-w-2xl mb-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mb-7">
             <Link
               to="/urgent"
-              className="inline-flex items-center justify-center px-4 py-3 rounded-xl bg-[#A63636] border border-white/20 text-white text-sm font-bold shadow-soft text-center hover:bg-[#8F2B2B] transition"
+              className="group inline-flex items-center justify-center gap-2.5 min-h-[58px] px-5 rounded-2xl bg-[#B54A45] border border-white/10 text-white text-[15px] font-bold shadow-soft text-center hover:bg-[#9F3935] transition"
             >
-              اتعرضت من قريب
+              <Clock3 className="w-5 h-5 shrink-0" strokeWidth={2} aria-hidden="true" />
+              <span>اتعرضت من قريب</span>
             </Link>
             <Link
               to="/guide"
-              className="inline-flex items-center justify-center px-4 py-3 rounded-xl bg-white/14 border border-white/25 text-white text-sm font-bold text-center hover:bg-white/20 transition"
+              className="group inline-flex items-center justify-center gap-2.5 min-h-[58px] px-5 rounded-2xl bg-[#A16A25] border border-white/10 text-white text-[15px] font-bold text-center hover:bg-[#8A591D] transition shadow-soft"
             >
-              عندي أعراض
+              <Thermometer className="w-5 h-5 shrink-0" strokeWidth={2} aria-hidden="true" />
+              <span>عندي أعراض</span>
             </Link>
             <Link
               to="/testing"
-              className="inline-flex items-center justify-center px-4 py-3 rounded-xl bg-white/14 border border-white/25 text-white text-sm font-bold text-center hover:bg-white/20 transition"
+              className="group inline-flex items-center justify-center gap-2.5 min-h-[58px] px-5 rounded-2xl bg-[#1E6F8A] border border-white/10 text-white text-[15px] font-bold text-center hover:bg-[#175C73] transition shadow-soft"
             >
-              عايز أفحص
+              <Microscope className="w-5 h-5 shrink-0" strokeWidth={2} aria-hidden="true" />
+              <span>عايز أفحص</span>
             </Link>
           </div>
 

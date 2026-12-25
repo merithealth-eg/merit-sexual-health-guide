@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import { Info, Menu, MessageCircle, Search } from 'lucide-react';
 import { TOP_NAV_ITEMS } from '../../config/navigation';
-
+import { BrandLogo } from '../ui/BrandLogo';
 import { ThemeToggle } from '../ui/ThemeToggle';
 import { QuickExitButton } from '../ui/QuickExitButton';
 
@@ -24,6 +24,7 @@ export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
           >
             <Menu className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
           </button>
+          <BrandLogo compact />
         </div>
 
         {/* Center: Desktop scrollable nav tabs (NO 18-item فهرس inside navbar) */}

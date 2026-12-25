@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { TOP_NAV_ITEMS } from '../../config/navigation';
+import { MOBILE_FLOAT_NAV_ITEMS } from '../../config/navigation';
 
 export function MobileSectionStrip() {
   return (
@@ -8,7 +8,7 @@ export function MobileSectionStrip() {
       className="lg:hidden sticky top-[60px] z-30 border-b border-border bg-bg/95 backdrop-blur-md"
     >
       <div className="grid grid-cols-4 h-[44px]">
-        {TOP_NAV_ITEMS.map((item) => (
+        {MOBILE_FLOAT_NAV_ITEMS.map((item) => (
           <NavLink
             key={item.to}
             to={item.to}
