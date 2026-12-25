@@ -5,14 +5,13 @@ import {
   BookCheck,
   BookOpen,
   Bug,
-  Clock,
+  Clock3,
   HeartPulse,
   MessageCircle,
   Microscope,
   Search,
   ShieldPlus,
   Syringe,
-  TestTube,
   Thermometer,
   TriangleAlert,
 } from 'lucide-react';
@@ -104,7 +103,7 @@ export default function HomePage({
             {SITE_CONFIG.initiativeName} · محتوى تثقيفي مجاني وسري
           </div>
 
-          <h1 className="font-brand font-bold text-3xl sm:text-[42px] leading-tight m-0 mb-2">
+          <h1 className="font-brand font-extrabold text-3xl sm:text-[42px] leading-[1.55] m-0 mb-2">
             {SITE_CONFIG.guideTitle}
           </h1>
 
@@ -112,10 +111,34 @@ export default function HomePage({
             «{SITE_CONFIG.slogan}»
           </p>
 
-          <p className="text-[15px] sm:text-[16.5px] leading-relaxed m-0 mb-6 max-w-2xl text-[#E4F4F3]">
+          <p className="text-[15px] sm:text-[16.5px] leading-relaxed m-0 mb-4 max-w-2xl text-[#E4F4F3]">
             معلومات مبسطة عن العدوى وطرق انتقالها وأعراضها والفحوصات والوقاية. المعرفة
             الصحية تساعد على اتخاذ قرار واعٍ، ولا تغني عن التشخيص الطبي.
           </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mb-7">
+            <Link
+              to="/urgent"
+              className="group inline-flex items-center justify-center gap-2.5 min-h-[58px] px-5 rounded-2xl bg-[#B54A45] border border-white/10 text-white text-[15px] font-bold shadow-soft text-center hover:bg-[#9F3935] transition"
+            >
+              <Clock3 className="w-5 h-5 shrink-0" strokeWidth={2} aria-hidden="true" />
+              <span>اتعرضت من قريب</span>
+            </Link>
+            <Link
+              to="/guide"
+              className="group inline-flex items-center justify-center gap-2.5 min-h-[58px] px-5 rounded-2xl bg-[#A16A25] border border-white/10 text-white text-[15px] font-bold text-center hover:bg-[#8A591D] transition shadow-soft"
+            >
+              <Thermometer className="w-5 h-5 shrink-0" strokeWidth={2} aria-hidden="true" />
+              <span>عندي أعراض</span>
+            </Link>
+            <Link
+              to="/testing"
+              className="group inline-flex items-center justify-center gap-2.5 min-h-[58px] px-5 rounded-2xl bg-[#1E6F8A] border border-white/10 text-white text-[15px] font-bold text-center hover:bg-[#175C73] transition shadow-soft"
+            >
+              <Microscope className="w-5 h-5 shrink-0" strokeWidth={2} aria-hidden="true" />
+              <span>عايز أفحص</span>
+            </Link>
+          </div>
 
           <form
             onSubmit={handleHeroSearch}
@@ -171,33 +194,6 @@ export default function HomePage({
               {SITE_CONFIG.lastMedicalReview || 'لم تتم بعد'}
             </span>
           </div>
-        </div>
-      </section>
-
-      {/* Three top entry buttons: اتعرضت من قريب / عندي أعراض / عايز أفحص */}
-      <section className="max-w-[1200px] mx-auto px-4">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <Link
-            to="/urgent"
-            className="flex items-center justify-center gap-2.5 px-5 py-4 rounded-2xl bg-[#A3271F] text-white font-bold text-[15px] shadow-soft transition hover:opacity-95"
-          >
-            <Clock className="w-5 h-5 shrink-0" strokeWidth={2} aria-hidden="true" />
-            <span>اتعرضت من قريب</span>
-          </Link>
-          <Link
-            to="/guide"
-            className="flex items-center justify-center gap-2.5 px-5 py-4 rounded-2xl bg-[#8A5A13] text-white font-bold text-[15px] shadow-soft transition hover:opacity-95"
-          >
-            <Thermometer className="w-5 h-5 shrink-0" strokeWidth={2} aria-hidden="true" />
-            <span>عندي أعراض</span>
-          </Link>
-          <Link
-            to="/testing"
-            className="flex items-center justify-center gap-2.5 px-5 py-4 rounded-2xl bg-[#0F4F53] text-white font-bold text-[15px] shadow-soft transition hover:opacity-95"
-          >
-            <TestTube className="w-5 h-5 shrink-0" strokeWidth={2} aria-hidden="true" />
-            <span>عايز أفحص</span>
-          </Link>
         </div>
       </section>
 
