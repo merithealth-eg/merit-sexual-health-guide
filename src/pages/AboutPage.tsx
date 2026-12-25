@@ -1,0 +1,113 @@
+import { Link } from 'react-router-dom';
+import { ArrowLeft, Info } from 'lucide-react';
+import { SITE_CONFIG } from '../config/siteConfig';
+import { usePageMeta } from '../hooks/usePageMeta';
+import { Breadcrumb } from '../components/ui/Breadcrumb';
+import { Callout } from '../components/guide/Callout';
+
+const VALUES = [
+  {
+    title: 'المعلومة العلمية المبسطة',
+    text: 'تقديم معرفة أولية واضحة وموثوقة باللغة العربية دون تعقيد أو تخويف.',
+  },
+  {
+    title: 'السرية والخصوصية التامة',
+    text: 'احترام خصوصية المستفيدين وعدم مشاركة بياناتهم أو تفاصيل تواصلهم دون موافقتهم.',
+  },
+  {
+    title: 'المجانية الكاملة',
+    text: 'جميع خدمات مبادرة ميريت مجانية بالكامل — تحليل، حزمة وقائية، واستشارة.',
+  },
+  {
+    title: 'مناهضة الوصم والتخويف',
+    text: 'استخدام لغة محترمة وإنسانية، ومصطلح «العدوى المنقولة جنسياً» بدلاً من اللغة الوصمية.',
+  },
+  {
+    title: 'الأمان والشفافية',
+    text: 'الإفصاح الواضح عن حالة المراجعة الطبية، وعدم تقديم الدليل كبديل عن الطبيب.',
+  },
+];
+
+export default function AboutPage() {
+  usePageMeta({
+    title: 'من نحن',
+    description:
+      'تعرف على مبادرة ميريت ورسالة علي همام، مؤسس المبادرة، في تقديم دليل الصحة الجنسية مجاناً وبسرية تامة.',
+  });
+
+  return (
+    <div className="max-w-[860px] mx-auto px-4 py-6 sm:py-8 space-y-7">
+      <Breadcrumb
+        items={[{ label: 'الرئيسية', to: '/' }, { label: 'من نحن' }]}
+      />
+
+      <div className="space-y-2 pb-4 border-b border-border">
+        <div className="inline-flex items-center gap-2 text-sm font-bold text-primary">
+          <Info className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+          <span>عن المبادرة</span>
+        </div>
+        <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
+          {SITE_CONFIG.initiativeName}
+        </h1>
+        <p className="text-lg font-bold text-primary m-0">
+          «{SITE_CONFIG.slogan}»
+        </p>
+      </div>
+
+      <section className="merit-card p-6 sm:p-7 space-y-3 text-[15.5px] leading-[1.95] text-text">
+        <h2 className="text-xl font-bold m-0 text-primary">رسالة المؤسس</h2>
+        <p className="m-0">
+          قررتُ أنا <strong>{SITE_CONFIG.founderName}</strong>، مؤسس{' '}
+          {SITE_CONFIG.initiativeName}، بعد تلقي أسئلة متكررة حول ماهية العدوى
+          المنقولة جنسياً وطرق انتقالها والفرق بين العدوى والمرض، إعداد هذا الدليل
+          بلغة مبسطة؛ حتى يسهل الوصول إلى المعلومات الصحية وفهمها.
+        </p>
+        <p className="m-0">
+          يهدف هذا الدليل إلى تقديم معرفة أولية موثوقة تساعد القارئ على فهم
+          العدوى، والتعرف إلى الأعراض المحتملة، ومعرفة متى يحتاج إلى الفحص أو
+          الاستشارة الطبية، بعيداً عن التخويف والوصم.
+        </p>
+      </section>
+
+      <section className="merit-card p-6 space-y-1 divide-y divide-border">
+        <h2 className="text-lg font-bold text-text m-0 pb-3">قيمنا الأساسية</h2>
+        {VALUES.map((v) => (
+          <div
+            key={v.title}
+            className="py-3.5 grid grid-cols-1 sm:grid-cols-[210px_1fr] gap-1 text-[14.5px]"
+          >
+            <strong className="text-primary">{v.title}</strong>
+            <span className="text-text-muted leading-relaxed">{v.text}</span>
+          </div>
+        ))}
+      </section>
+
+      <Callout tone="note" title="حالة المراجعة الطبية">
+        <p className="m-0">
+          <strong>الحالة:</strong> {SITE_CONFIG.statusBadge}
+          <br />
+          <strong>تاريخ آخر إعداد:</strong> {SITE_CONFIG.lastPrepared}
+          <br />
+          <strong>تاريخ آخر مراجعة طبية:</strong>{' '}
+          {SITE_CONFIG.lastMedicalReview || 'لم تتم بعد (يُحدّث بعد مراجعة طبيب متخصص)'}
+        </p>
+      </Callout>
+
+      <div className="flex flex-wrap gap-3">
+        <Link
+          to="/contact"
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-primary text-primary-ink text-sm font-bold hover:bg-primary-hover transition"
+        >
+          <span>تواصل معنا بسرية</span>
+          <ArrowLeft className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+        </Link>
+        <Link
+          to="/privacy"
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-border bg-surface text-text text-sm font-bold hover:border-primary transition"
+        >
+          <span>سياسة الخصوصية</span>
+        </Link>
+      </div>
+    </div>
+  );
+}
