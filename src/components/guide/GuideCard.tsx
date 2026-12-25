@@ -3,6 +3,7 @@ import { ArrowLeft, Copy, ExternalLink, Link2 } from 'lucide-react';
 import { CATEGORY_META } from '../../data/guideSections';
 import { SOURCE_MAP } from '../../data/sources';
 import { GuideSection } from '../../data/types';
+import { QUICK_SUMMARIES } from '../../data/quickSummaries';
 import { useToast } from '../../hooks/useToast';
 import { GuideIcon } from '../ui/GuideIcon';
 import { Callout } from './Callout';
@@ -126,6 +127,25 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
           )}
         </div>
       </div>
+
+      {/* Quick summary: الأعراض / الفحص / العلاج / اللقاح */}
+      {QUICK_SUMMARIES[section.slug] && (
+        <div className="rounded-2xl bg-surface-muted border border-border p-4 space-y-1.5 text-[14.5px] leading-relaxed max-w-[70ch]">
+          {(
+            [
+              ['الأعراض', QUICK_SUMMARIES[section.slug].symptoms],
+              ['الفحص', QUICK_SUMMARIES[section.slug].testing],
+              ['العلاج', QUICK_SUMMARIES[section.slug].treatment],
+              ['اللقاح', QUICK_SUMMARIES[section.slug].vaccine],
+            ] as const
+          ).map(([label, value]) => (
+            <p key={label} className="m-0">
+              <strong className="text-primary font-bold">{label}: </strong>
+              <span className="text-text">{value}</span>
+            </p>
+          ))}
+        </div>
+      )}
 
       {/* Main summary & paragraphs */}
       <div className="space-y-3 text-[15.5px] sm:text-[16px] leading-[1.95] text-text max-w-[70ch]">
