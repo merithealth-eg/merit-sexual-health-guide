@@ -1,0 +1,47 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        bg: 'var(--bg)',
+        band: 'var(--band)',
+        surface: 'var(--surface)',
+        'surface-muted': 'var(--surface-muted)',
+        text: 'var(--text)',
+        'text-muted': 'var(--text-muted)',
+        'text-subtle': 'var(--text-subtle)',
+        border: 'var(--border)',
+        'border-strong': 'var(--border-strong)',
+        primary: 'var(--primary)',
+        'primary-hover': 'var(--primary-hover)',
+        'primary-ink': 'var(--primary-ink)',
+        accent: 'var(--accent)',
+        'accent-soft': 'var(--accent-soft)',
+        'note-bg': 'var(--note-bg)',
+        'note-border': 'var(--note-border)',
+        'note-text': 'var(--note-text)',
+        'urgent-bg': 'var(--urgent-bg)',
+        'urgent-soft': 'var(--urgent-soft)',
+        'urgent-border': 'var(--urgent-border)',
+        'urgent-text': 'var(--urgent-text)',
+        'safe-soft': 'var(--safe-soft)',
+        'safe-border': 'var(--safe-border)',
+        'safe-text': 'var(--safe-text)',
+        'footer-bg': 'var(--footer-bg)',
+        'footer-text': 'var(--footer-text)',
+        'wa-green': 'var(--wa-green)',
+      },
+      fontFamily: {
+        sans: ['Tajawal', 'Segoe UI', 'Tahoma', 'Arial', 'sans-serif'],
+        brand: ['Reem Kufi', 'Tajawal', 'sans-serif'],
+        latin: ['IBM Plex Sans', 'Tajawal', 'sans-serif'],
+      },
+      boxShadow: {
+        soft: 'var(--shadow)',
+        modal: '0 18px 48px rgba(0, 0, 0, 0.24)',
+      },
+    },
+  },
+  plugins: [],
+};

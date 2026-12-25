@@ -1,0 +1,100 @@
+import { NavLink } from 'react-router-dom';
+import { Info, Menu, MessageCircle, Search } from 'lucide-react';
+import { TOP_NAV_ITEMS } from '../../config/navigation';
+import { BrandLogo } from '../ui/BrandLogo';
+import { ThemeToggle } from '../ui/ThemeToggle';
+import { QuickExitButton } from '../ui/QuickExitButton';
+
+interface NavbarProps {
+  onOpenSearch: () => void;
+  onOpenMenu: () => void;
+}
+
+export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur-md">
+      <div className="max-w-[1200px] mx-auto px-3 sm:px-4 h-[60px] lg:h-[68px] flex items-center justify-between gap-2 sm:gap-3">
+        {/* Start side (Right in RTL): Menu button (mobile) + BrandLogo */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={onOpenMenu}
+            aria-label="فتح القائمة"
+            className="lg:hidden w-10 h-10 rounded-xl inline-flex items-center justify-center text-text hover:bg-surface-muted transition"
+          >
+            <Menu className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
+          </button>
+          <BrandLogo onClick={scrollToTop} />
+        </div>
+
+        {/* Center: Desktop scrollable nav tabs (NO 18-item فهرس inside navbar) */}
+        <nav
+          aria-label="التنقل الرئيسي"
+          className="hidden lg:flex items-center gap-1 overflow-x-auto no-scrollbar h-full min-w-0 px-1"
+        >
+          {TOP_NAV_ITEMS.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) =>
+                `h-full inline-flex items-center px-3 text-[15px] whitespace-nowrap border-b-[3px] transition ${
+                  isActive
+                    ? 'border-primary text-primary font-bold'
+                    : item.to === '/urgent'
+                      ? 'border-transparent text-urgent-text/90 hover:text-urgent-text font-medium'
+                      : 'border-transparent text-text-muted hover:text-text font-medium'
+                }`
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        {/* End side (Left in RTL): Actions */}
+        <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <NavLink
+            to="/about"
+            aria-label="من نحن"
+            title="من نحن"
+            className="hidden sm:inline-flex lg:hidden w-10 h-10 rounded-xl items-center justify-center text-text-muted hover:text-text hover:bg-surface-muted transition"
+          >
+            <Info className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+          </NavLink>
+          <NavLink
+            to="/contact"
+            aria-label="تواصل معنا"
+            title="تواصل معنا"
+            className="hidden sm:inline-flex lg:hidden w-10 h-10 rounded-xl items-center justify-center text-primary hover:bg-accent-soft transition"
+          >
+            <MessageCircle className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+          </NavLink>
+
+          <button
+            type="button"
+            onClick={onOpenSearch}
+            aria-label="البحث في الدليل"
+            className="inline-flex items-center justify-center gap-2 h-10 px-2.5 lg:px-3.5 rounded-xl border border-border bg-surface text-text-muted hover:text-text hover:border-border-strong text-[13.5px] font-medium transition min-w-[40px]"
+          >
+            <Search className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
+            <span className="hidden lg:inline">ابحث في الدليل...</span>
+            <kbd className="hidden xl:inline-flex items-center px-1.5 py-0.5 text-[11px] font-latin bg-surface-muted border border-border rounded-md text-text-subtle">
+              Ctrl+K
+            </kbd>
+          </button>
+
+          <ThemeToggle />
+
+          <div className="hidden sm:block">
+            <QuickExitButton />
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}
