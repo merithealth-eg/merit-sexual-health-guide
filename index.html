@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="دليل مبسط للعدوى المنقولة جنسياً: الأعراض، طرق الانتقال، الفحوصات والوقاية.">
 <title>دليل الصحة الجنسية | مبادرة ميريت</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#173342;--muted:#5c707b;--teal:#176b70;--teal2:#e8f3f2;--paper:#f5f8f8;--line:#dce6e8;--white:#fff;--gold:#8a5a13;--goldbg:#fff5df}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
@@ -43,6 +46,69 @@ footer a{color:#bce5e2}
 .article h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .tagtype{font-size:12px;background:var(--teal2);color:#15565c;padding:2px 9px;border-radius:999px}
 
+
+/* ===== شريط التنقل ===== */
+.navbar{position:sticky;top:0;z-index:9990;padding:0;color:inherit;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(15,30,35,.06)}
+.nav-in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:14px;padding:9px 18px;flex-wrap:wrap}
+.nav-brand{font-family:'Reem Kufi',Tahoma,sans-serif;font-weight:700;font-size:23px;color:var(--teal);line-height:1;white-space:nowrap;cursor:pointer}
+.nav-brand:hover{text-decoration:none;color:#125a5e}
+.nav-links{display:flex;gap:2px;flex:1;flex-wrap:wrap}
+.nav-links a{font-size:13.5px;padding:7px 10px;border-radius:8px;color:var(--ink);white-space:nowrap}
+.nav-links a:hover{background:var(--teal2);text-decoration:none}
+.nav-search{position:relative;width:300px;flex:none}
+.nav-search input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:13.5px;background:#fff;color:var(--ink);outline:0}
+.nav-search input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(23,107,112,.12)}
+.search-results{position:absolute;top:calc(100% + 6px);right:0;left:0;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(15,30,35,.16);max-height:60vh;overflow:auto;padding:6px;z-index:9991}
+.search-results a{display:block;padding:8px 10px;border-radius:8px;font-size:13.5px;color:var(--ink)}
+.search-results a:hover{background:var(--teal2);text-decoration:none}
+.sr-empty{padding:10px;font-size:13px;color:var(--muted)}
+.nav-icon-btn{display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer;align-items:center;justify-content:center;padding:0}
+.nav-icon-btn svg{width:20px;height:20px}
+.nav-icon-btn:hover{border-color:var(--teal);color:var(--teal)}
+.mobile-menu{display:none;border-top:1px solid var(--line);background:#fff;padding:6px 12px 12px}
+.mobile-menu a{display:block;padding:11px 8px;border-radius:8px;font-size:14.5px;color:var(--ink)}
+.mobile-menu a:hover{background:var(--teal2);text-decoration:none}
+@media(max-width:850px){
+ .nav-in{padding:8px 12px;gap:8px;justify-content:space-between}
+ .nav-links{display:none}
+ .nav-search{display:none;width:100%;flex-basis:100%;order:5}
+ .nav-search.open{display:block}
+ .nav-icon-btn{display:flex}
+ .mobile-menu.open{display:block}
+ .wa-label{display:none}
+}
+
+/* ===== شبكة الوصول السريع ===== */
+.qn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.qn-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px 8px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font-size:13px;font-weight:700;text-align:center;line-height:1.4}
+.qn-item:hover{background:var(--teal2);border-color:#cfe2e2;text-decoration:none}
+.qn-item svg{width:24px;height:24px;color:var(--teal)}
+.qn-item.qn-red{color:#b3261e;border-color:#f0d2cf;background:#fdf3f2}
+.qn-item.qn-red svg{color:#b3261e}
+.qn-item.qn-red:hover{background:#fbe7e5}
+
+/* ===== أيقونات البطاقات وفئات العدوى ===== */
+.card-ico{width:26px;height:26px;color:var(--teal);flex:none}
+.cat{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.cat-v{background:#e7f0f7;color:#1c5f8a;border-color:#cfe0ee}
+.cat-b{background:#fdf1e0;color:#7a4b12;border-color:#f0ddc0}
+.cat-p{background:#f1ebfa;color:#5b3a86;border-color:#e0d3f2}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 12px}
+.mini{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--muted);font:inherit;font-size:12.5px;padding:5px 11px;border-radius:999px;cursor:pointer}
+.mini:hover{border-color:var(--teal);color:var(--teal)}
+.mini svg{width:15px;height:15px}
+
+/* ===== قسم التواصل ===== */
+.contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 10px}
+.hc-call{background:var(--teal);color:#fff;box-shadow:0 3px 12px rgba(23,107,112,.28)}
+.hc-call:hover{background:#125a5e;color:#fff}
+
+/* ===== رسالة صغيرة أسفل الشاشة ===== */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#173342;color:#fff;font-size:13.5px;padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:10000;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* الشريط الثابت لا يغطي عناوين الأقسام عند الانتقال إليها */
+.card,.article,section[id]{scroll-margin-top:78px}
 
 /* شريط تنبيه PEP أعلى الصفحة */
 .pep-bar{background:#8a1c1c;color:#fff}
@@ -173,6 +239,35 @@ nav#toc.expanded .toc-toggle svg{transform:rotate(180deg)}
  .to-top{left:auto;right:20px;bottom:126px}
 }
 @media(max-width:480px){.searchbox button{padding:7px 10px}.wa-float{bottom:15px;right:15px}.wa-circle{width:52px;height:52px}.wa-circle svg{width:28px;height:28px}.to-top{left:15px;bottom:15px;width:42px;height:42px}.to-top svg{width:20px;height:20px}.hero-actions{flex-direction:column}.hc-btn{width:100%}.hero-contact{padding:14px 13px 12px}}
+/* ===== الوضع الداكن ===== */
+@media (prefers-color-scheme: dark){
+ html{color-scheme:dark}
+ body{background:#0e191d;color:#dbe7ea}
+ .navbar,.mobile-menu{background:#12232a;border-color:#22383f}
+ .nav-brand{color:#7fd0d3}
+ .nav-links a,.nav-icon-btn,.search-results a,nav a{color:#dbe7ea}
+ .nav-icon-btn{background:#12232a;border-color:#22383f}
+ .nav-search input{background:#12232a;border-color:#22383f;color:#dbe7ea}
+ .search-results{background:#12232a;border-color:#22383f}
+ .search-results a:hover,nav a:hover{background:#173039}
+ aside,.card,.article{background:#12232a;border-color:#22383f}
+ h2{color:#a9dbe0}
+ h3{color:#c4e6ea}
+ .tagtype,.pill{background:#173039;color:#bfe3e7;border-color:#22383f}
+ .note{background:#2a2314;border-right-color:#b8862f;color:#f2dcae}
+ .info{background:#123037;border-right-color:#2e8a90;color:#dbe7ea}
+ .meta,.toc-sub{color:#93a9b1}
+ .qn-item{background:#16262c;border-color:#22383f;color:#dbe7ea}
+ .qn-item:hover{background:#173039}
+ .qn-item.qn-red{background:#2a1614;border-color:#4a2320;color:#f0a9a3}
+ .qn-item.qn-red svg{color:#f0a9a3}
+ .mini{background:#16262c;border-color:#22383f;color:#a9c0c7}
+ .cat-v{background:#12303f;color:#9ecbe6;border-color:#1d4560}
+ .cat-b{background:#33280f;color:#f0cfa0;border-color:#4a3a17}
+ .cat-p{background:#241a35;color:#cbb6ea;border-color:#3a2a55}
+ .toc-toggle{background:#173039;border-color:#22383f;color:#bfe3e7}
+ footer{background:#0a1417}
+}
 </style>
 </head>
 <body>
@@ -182,17 +277,36 @@ nav#toc.expanded .toc-toggle svg{transform:rotate(180deg)}
   <a class="pep-link" href="#urgent">ماذا أفعل الآن؟</a>
  </div>
 </div>
+<header class="navbar" id="navbar">
+ <div class="nav-in">
+  <a class="nav-brand" id="navBrand" href="#top" aria-label="ميريت — العودة إلى أعلى الصفحة">ميريت</a>
+  <nav class="nav-links" aria-label="روابط رئيسية">
+   <a href="#hiv">العدوى</a>
+   <a href="#testing">الفحوصات</a>
+   <a href="#prevention">الوقاية</a>
+   <a href="#urgent">الطوارئ</a>
+   <a href="#contact">تواصل معنا</a>
+  </nav>
+  <div class="nav-search">
+   <input id="navSearch" type="search" placeholder="ابحث باسم العدوى أو العَرَض أو المصطلح الإنجليزي..." aria-label="ابحث في الدليل" role="combobox" aria-expanded="false" aria-controls="searchResults" autocomplete="off">
+   <div id="searchResults" class="search-results" role="listbox" aria-label="نتائج البحث" hidden></div>
+  </div>
+  <button class="nav-icon-btn" id="searchToggle" type="button" aria-label="فتح البحث" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg></button>
+  <button class="nav-icon-btn" id="menuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileMenu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg></button>
+ </div>
+ <div class="mobile-menu" id="mobileMenu">
+  <a href="#hiv">العدوى</a>
+  <a href="#testing">الفحوصات</a>
+  <a href="#prevention">الوقاية</a>
+  <a href="#urgent">الطوارئ</a>
+  <a href="#contact">تواصل معنا</a>
+ </div>
+</header>
 <header>
  <div class="wrap">
   <div class="top"><div class="brand">مبادرة ميريت | دليل الصحة الجنسية</div><div class="tag">محتوى تثقيفي — نسخة تجريبية</div></div>
   <h1>دليل العدوى المنقولة جنسياً</h1>
   <p>معلومات مبسطة عن العدوى وطرق انتقالها وأعراضها والفحوصات والوقاية. المعرفة الصحية تساعد على اتخاذ قرار واعٍ، ولا تغني عن التشخيص الطبي.</p>
-  <div class="searchbox" role="search">
-   <input id="searchInput" type="search" placeholder="ابحث باسم العدوى أو العرض أو المصطلح الإنجليزي..." aria-label="ابحث في الدليل">
-   <button id="clearSearch" type="button">مسح</button>
-  </div>
-  <div id="searchStatus" class="tag" aria-live="polite" style="margin-top:8px">يمكنك البحث مثلاً: حرقان البول، إفرازات، قرح، HIV، HPV.</div>
-
   <div class="hero-contact">
    <p class="hc-title">تواصل معنا مجانًا</p>
    <p class="hc-text">تحليل مجاني، أو حزمة وقائية مجانية، أو أي استشارة. كل الخدمات مجانية وبسرية تامة.</p>
@@ -236,6 +350,7 @@ nav#toc.expanded .toc-toggle svg{transform:rotate(180deg)}
   <a class="toc-item" href="#testing">الفحص وفترة النافذة</a>
   <a class="toc-item" href="#prevention">الوقاية</a>
   <a class="toc-item" href="#urgent">متى أطلب المساعدة؟</a>
+  <a class="toc-item" href="#contact">تواصل معنا</a>
   <a class="toc-item" href="#sources">المراجع</a>
   <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false" aria-controls="toc">
    <span class="toc-toggle-label">عرض المزيد</span>
@@ -254,6 +369,21 @@ nav#toc.expanded .toc-toggle svg{transform:rotate(180deg)}
   <p class="meta">تاريخ الإعداد: ديسمبر 2026 · تاريخ آخر مراجعة طبية: —</p>
  </section>
 
+ <section class="card" aria-labelledby="qnTitle">
+  <h2 id="qnTitle" style="font-size:18px;margin-bottom:12px">وصول سريع</h2>
+  <div class="qn-grid">
+   <a class="qn-item" href="#intro"><svg class="qn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg><span>المقدمة</span></a>
+   <a class="qn-item" href="#prevention"><svg class="qn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="M9 12h6" /><path d="M12 9v6" /></svg><span>الوقاية</span></a>
+   <a class="qn-item" href="#testing"><svg class="qn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18h8" /><path d="M3 22h18" /><path d="M14 22a7 7 0 1 0 0-14h-1" /><path d="M9 14h2" /><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></svg><span>الفحوصات</span></a>
+   <a class="qn-item" href="#hiv"><svg class="qn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v-9" /><path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z" /><path d="M14.12 3.88 16 2" /><path d="M21 21a4 4 0 0 0-3.81-4" /><path d="M21 5a4 4 0 0 1-3.55 3.97" /><path d="M22 13h-4" /><path d="M3 21a4 4 0 0 1 3.81-4" /><path d="M3 5a4 4 0 0 0 3.55 3.97" /><path d="M6 13H2" /><path d="m8 2 1.88 1.88" /><path d="M9 7.13V6a3 3 0 1 1 6 0v1.13" /></svg><span>العدوى</span></a>
+   <a class="qn-item" href="#vaccines"><svg class="qn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 2 4 4" /><path d="m17 7 3-3" /><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5" /><path d="m9 11 4 4" /><path d="m5 19-3 3" /><path d="m14 4 6 6" /></svg><span>التطعيم</span></a>
+   <a class="qn-item" href="#sexual-health"><svg class="qn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" /></svg><span>الصحة الجنسية</span></a>
+   <a class="qn-item qn-red" href="#urgent"><svg class="qn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg><span>الطوارئ</span></a>
+   <a class="qn-item" href="#contact"><svg class="qn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg><span>التواصل</span></a>
+   <a class="qn-item" href="#sources"><svg class="qn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /><path d="m9 9.5 2 2 4-4" /></svg><span>المراجع</span></a>
+  </div>
+ </section>
+
  <section class="card searchable" id="sexual-health" data-search="الصحة الجنسية تعريف منظمة الصحة العالمية جسدية عاطفية نفسية اجتماعية">
   <h2>ما الصحة الجنسية؟</h2>
   <p>تعرّف منظمة الصحة العالمية الصحة الجنسية بأنها حالة من السلامة الجسدية والعاطفية والنفسية والاجتماعية فيما يتصل بالجنسانية، وليست مجرد غياب المرض أو الخلل.</p>
@@ -269,7 +399,11 @@ nav#toc.expanded .toc-toggle svg{transform:rotate(180deg)}
  </section>
 
  <section class="card searchable" id="hiv" data-search="HIV فيروس نقص المناعة البشرية الإيدز AIDS مناعة حمى طفح تضخم غدد تعرق ليلي فقدان وزن PrEP PEP نافذة">
-  <h2>فيروس نقص المناعة البشرية <span class="tagtype">HIV</span></h2>
+  <h2><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11.22C11 9.997 10 9 10 8a2 2 0 0 1 4 0c0 1-.998 2.002-2.01 3.22" /><path d="m12 18 2.57-3.5" /><path d="M6.243 9.016a7 7 0 0 1 11.507-.009" /><path d="M9.35 14.53 12 11.22" /><path d="M9.35 14.53C7.728 12.246 6 10.221 6 7a6 5 0 0 1 12 0c-.005 3.22-1.778 5.235-3.43 7.5l3.557 4.527a1 1 0 0 1-.203 1.43l-1.894 1.36a1 1 0 0 1-1.384-.215L12 18l-2.679 3.593a1 1 0 0 1-1.39.213l-1.865-1.353a1 1 0 0 1-.203-1.422z" /></svg>فيروس نقص المناعة البشرية <span class="tagtype">HIV</span> <span class="cat cat-v">فيروس</span></h2>
+  <div class="card-actions">
+   <button class="mini" type="button" data-share="hiv" aria-label="مشاركة رابط قسم hiv"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg> مشاركة</button>
+   <button class="mini" type="button" data-copy="HIV — NAT أو مستضد/أجسام مضادة" aria-label="نسخ اسم التحليل"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> نسخ اسم التحليل</button>
+  </div>
   <p>فيروس نقص المناعة البشرية يستهدف خلايا مناعية، أهمها خلايا CD4، ويؤدي دون علاج إلى إضعاف قدرة الجهاز المناعي على مقاومة بعض العدوى والأمراض. أما الإيدز (AIDS) فهو مرحلة متقدمة من الإصابة، وليس اسماً آخر للفيروس.</p>
   <h3>التاريخ باختصار</h3><p>تُظهر العينات المحفوظة وجود HIV لدى البشر منذ أواخر خمسينيات القرن العشرين على الأقل. جرى التعرف إلى متلازمة الإيدز طبياً عام 1981، ثم عُزل الفيروس ووُصف في أوائل الثمانينيات.</p>
   <h3>طرق الانتقال</h3><ul><li>الجنس المهبلي أو الشرجي دون وسيلة وقاية مناسبة، عند وجود الفيروس بمستوى قابل للانتقال.</li><li>مشاركة الإبر أو المحاقن أو أدوات الحقن الملوثة بالدم.</li><li>انتقاله من الأم إلى الطفل أثناء الحمل أو الولادة أو الرضاعة، ويمكن خفض الاحتمال بدرجة كبيرة بالرعاية والعلاج.</li><li>نقل دم ملوث، وهو نادر جداً في الأنظمة التي تطبق فحص الدم.</li></ul>
@@ -291,7 +425,11 @@ nav#toc.expanded .toc-toggle svg{transform:rotate(180deg)}
  </section>
 
  <section class="article searchable" id="hbv" data-search="التهاب الكبد B HBV فيروس بي أعراض اصفرار يرقان بول داكن براز فاتح غثيان قيء ألم بطن تعب مفاصل حمى لقاح">
-  <h2>التهاب الكبد الفيروسي B <span class="tagtype">HBV</span></h2>
+  <h2><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg>التهاب الكبد الفيروسي B <span class="tagtype">HBV</span> <span class="cat cat-v">فيروس</span></h2>
+  <div class="card-actions">
+   <button class="mini" type="button" data-share="hbv" aria-label="مشاركة رابط قسم hbv"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg> مشاركة</button>
+   <button class="mini" type="button" data-copy="HBsAg و anti-HBc و anti-HBs" aria-label="نسخ اسم التحليل"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> نسخ اسم التحليل</button>
+  </div>
   <p>فيروس يصيب الكبد، ويمكن أن تكون العدوى حادة أو مزمنة. ينتقل عبر الدم والسائل المنوي وبعض سوائل الجسم، بما في ذلك الاتصال الجنسي، كما قد ينتقل من الأم إلى الطفل عند الولادة.</p>
   <h3>الأعراض المحتملة</h3><p>كثير من المصابين لا تظهر عليهم أعراض، سواء في العدوى الحادة أو المزمنة. وإذا ظهرت أعراض العدوى الحادة فقد تشمل:</p>
   <ul><li>اصفرار الجلد أو بياض العينين (اليرقان).</li><li>بول داكن وبراز فاتح اللون.</li><li>إرهاق شديد وضعف عام.</li><li>فقدان الشهية.</li><li>غثيان أو قيء.</li><li>ألم أو انزعاج في البطن، خاصة أعلى الجانب الأيمن.</li><li>حمى وآلام في المفاصل.</li></ul>
@@ -300,7 +438,11 @@ nav#toc.expanded .toc-toggle svg{transform:rotate(180deg)}
  </section>
 
  <section class="article searchable" id="hcv" data-search="التهاب الكبد C فيروس سي HCV أعراض تعب غثيان ألم بطن بول داكن براز فاتح يرقان دم مشاركة إبر">
-  <h2>التهاب الكبد الفيروسي C <span class="tagtype">HCV</span></h2>
+  <h2><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg>التهاب الكبد الفيروسي C <span class="tagtype">HCV</span> <span class="cat cat-v">فيروس</span></h2>
+  <div class="card-actions">
+   <button class="mini" type="button" data-share="hcv" aria-label="مشاركة رابط قسم hcv"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg> مشاركة</button>
+   <button class="mini" type="button" data-copy="Anti-HCV ثم HCV RNA" aria-label="نسخ اسم التحليل"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> نسخ اسم التحليل</button>
+  </div>
   <p>فيروس يصيب الكبد وينتقل أساساً عبر الدم الملوث، مثل مشاركة أدوات الحقن أو الأدوات الحادة غير المعقمة. الانتقال الجنسي ممكن لكنه أقل شيوعاً من التهاب الكبد B. <strong>ويزيد احتمال الانتقال الجنسي مع الممارسات المصحوبة بالتعرض للدم</strong>، مثل وجود جروح أو تقرحات أو دم أثناء العلاقة، أو مع وجود عدوى منقولة جنسياً أخرى.</p>
   <h3>الأعراض المحتملة</h3><p>غالبية المصابين لا يشعرون بأعراض لسنوات. وعندما تظهر أعراض العدوى الحادة قد تشمل:</p>
   <ul><li>إرهاقاً أو ضعفاً عاماً.</li><li>فقدان الشهية والغثيان أو القيء.</li><li>ألم البطن.</li><li>حمى أو آلاماً بالمفاصل.</li><li>بولاً داكناً أو برازاً فاتحاً.</li><li>اصفرار الجلد والعينين.</li></ul>
@@ -309,7 +451,10 @@ nav#toc.expanded .toc-toggle svg{transform:rotate(180deg)}
 
 
  <section class="article searchable" id="hav" data-search="التهاب الكبد A HAV فيروس أ يرقان غثيان تعب ألم بطن حمى براز فموي لقاح جنس فموي شرجي hepatitis A">
-  <h2>التهاب الكبد الفيروسي A <span class="tagtype">HAV</span></h2>
+  <h2><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg>التهاب الكبد الفيروسي A <span class="tagtype">HAV</span> <span class="cat cat-v">فيروس</span></h2>
+  <div class="card-actions">
+   <button class="mini" type="button" data-share="hav" aria-label="مشاركة رابط قسم hav"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg> مشاركة</button>
+  </div>
   <p>فيروس يصيب الكبد وينتقل عبر الطريق البرازي الفموي، أي عبر ماء أو طعام أو أيدٍ ملوثة، ومنه بعض الممارسات الجنسية التي ينطوي عليها تلامس مباشر مع منطقة الشرج أو الفم، خصوصاً الجنس الشرجي ثم الفموي دون حواجز.</p>
   <h3>الأعراض المحتملة</h3>
   <ul><li>إرهاق وضعف عام.</li><li>غثيان أو قيء.</li><li>ألم أو انزعاج في البطن.</li><li>حمى.</li><li>اصفرار الجلد والعينين (اليرقان) وبول داكن.</li></ul>
@@ -320,7 +465,11 @@ nav#toc.expanded .toc-toggle svg{transform:rotate(180deg)}
  </section>
 
  <section class="article searchable" id="syphilis" data-search="الزهري السفلس Syphilis قرحة غير مؤلمة طفح كف اليد القدم الغدد المرحلة الكامنة أعصاب عين سمع">
-  <h2>الزهري <span class="tagtype">Syphilis</span></h2>
+  <h2><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 2.18a9.9 9.9 0 0 1 3.8 0" /><path d="M17.6 3.71a10 10 0 0 1 2.69 2.7" /><path d="M21.82 10.1a9.9 9.9 0 0 1 0 3.8" /><path d="M20.29 17.6a10 10 0 0 1-2.7 2.69" /><path d="M13.9 21.82a9.9 9.9 0 0 1-3.8 0" /><path d="M6.4 20.29a10 10 0 0 1-2.69-2.7" /><path d="M2.18 13.9a9.9 9.9 0 0 1 0-3.8" /><path d="M3.71 6.4a10 10 0 0 1 2.7-2.69" /><circle cx="12" cy="12" r="1" /></svg>الزهري <span class="tagtype">Syphilis</span> <span class="cat cat-b">بكتيريا</span></h2>
+  <div class="card-actions">
+   <button class="mini" type="button" data-share="syphilis" aria-label="مشاركة رابط قسم syphilis"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg> مشاركة</button>
+   <button class="mini" type="button" data-copy="RPR أو VDRL مع اختبار تأكيدي" aria-label="نسخ اسم التحليل"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> نسخ اسم التحليل</button>
+  </div>
   <p>عدوى بكتيرية تسببها بكتيريا Treponema pallidum. تنتقل غالباً بملامسة مباشرة لقرحة الزهري أثناء الجنس المهبلي أو الشرجي أو الفموي، ويمكن أن تنتقل من الأم إلى الجنين أثناء الحمل.</p>
   <h3>المراحل والأعراض</h3>
   <ul><li><strong>المرحلة الأولية:</strong> قرحة غالباً غير مؤلمة وصلبة نسبياً في موضع دخول البكتيريا، وقد تكون في الأعضاء التناسلية أو الشرج أو الفم. قد تختفي القرحة وحدها دون أن يعني ذلك الشفاء.</li><li><strong>المرحلة الثانوية:</strong> طفح جلدي قد يظهر على راحتي اليدين وأخمص القدمين، وقد يصاحبه تضخم الغدد أو حمى أو التهاب حلق أو إرهاق أو تساقط شعر على هيئة بقع.</li><li><strong>المرحلة الكامنة:</strong> لا توجد أعراض ظاهرة، لكن التحاليل تظل دالة على العدوى.</li><li><strong>المرحلة المتأخرة:</strong> قد تحدث بعد سنوات دون علاج، وقد تؤثر في القلب أو الأوعية أو الجهاز العصبي.</li></ul>
@@ -329,7 +478,11 @@ nav#toc.expanded .toc-toggle svg{transform:rotate(180deg)}
  </section>
 
  <section class="article searchable" id="hpv" data-search="HPV فيروس الورم الحليمي البشري السنط الثآليل التناسلية قرنبيط حبوب زوائد لقاح جارداسيل Gardasil سرطان عنق الرحم">
-  <h2>فيروس الورم الحليمي البشري <span class="tagtype">HPV</span></h2>
+  <h2><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 16 1.5 1.5" /><path d="m14 8-1.5-1.5" /><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993" /><path d="m16.5 10.5 1 1" /><path d="m17 6-2.891-2.891" /><path d="M2 15c6.667-6 13.333 0 20-6" /><path d="m20 9 .891.891" /><path d="M3.109 14.109 4 15" /><path d="m6.5 12.5 1 1" /><path d="m7 18 2.891 2.891" /><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993" /></svg>فيروس الورم الحليمي البشري <span class="tagtype">HPV</span> <span class="cat cat-v">فيروس</span></h2>
+  <div class="card-actions">
+   <button class="mini" type="button" data-share="hpv" aria-label="مشاركة رابط قسم hpv"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg> مشاركة</button>
+   <button class="mini" type="button" data-copy="فحوصات عنق الرحم وفق العمر والإرشادات" aria-label="نسخ اسم التحليل"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> نسخ اسم التحليل</button>
+  </div>
   <p>مجموعة كبيرة من الفيروسات، تنتقل أنواع منها عبر التلامس الجنسي والجلدي الحميم. معظم الإصابات لا تسبب أعراضاً وتختفي أو تصبح غير قابلة للكشف تلقائياً خلال مدة تصل إلى عامين في غالبية الحالات.</p>
   <h3>الأعراض والعلامات</h3><ul><li>غالبية الإصابات بلا أعراض أو علامات مرئية.</li><li>قد تظهر ثآليل تناسلية صغيرة أو متعددة، مسطحة أو بارزة، وأحياناً تشبه شكل القرنبيط.</li><li>قد تظهر الثآليل حول الأعضاء التناسلية أو الشرج، وأحياناً في الفم أو الحلق.</li><li>أنواع أخرى عالية الخطورة قد تسبب تغيرات خلوية قد تتطور إلى سرطانات، مثل سرطان عنق الرحم والشرج وبعض سرطانات الفم والحلق؛ وغالباً لا تسبب هذه التغيرات أعراضاً مبكرة.</li></ul>
   <div class="info">ظهور الثآليل التناسلية لا يعني بالضرورة وجود نوع عالي الخطورة من HPV؛ فأنواع HPV التي تسبب الثآليل تختلف عادة عن الأنواع المرتبطة بالسرطانات.</div>
@@ -337,7 +490,11 @@ nav#toc.expanded .toc-toggle svg{transform:rotate(180deg)}
  </section>
 
  <section class="article searchable" id="herpes" data-search="الهربس HSV herpes simplex هربس فموي تناسلي قرح فقاعات بثور ألم حكة حرقان وخز حرارة غدد">
-  <h2>الهربس البسيط <span class="tagtype">HSV-1 / HSV-2</span></h2>
+  <h2><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /><circle cx="12" cy="12" r="10" /></svg>الهربس البسيط <span class="tagtype">HSV-1 / HSV-2</span> <span class="cat cat-v">فيروس</span></h2>
+  <div class="card-actions">
+   <button class="mini" type="button" data-share="herpes" aria-label="مشاركة رابط قسم herpes"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg> مشاركة</button>
+   <button class="mini" type="button" data-copy="مسحة PCR من قرحة نشطة" aria-label="نسخ اسم التحليل"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> نسخ اسم التحليل</button>
+  </div>
   <p>فيروس شائع له نوعان رئيسيان: HSV-1 يرتبط غالباً بالهربس الفموي، وHSV-2 يرتبط غالباً بالهربس التناسلي، لكن يمكن لأي منهما إصابة الفم أو الأعضاء التناسلية. يبقى الفيروس كامناً في الأعصاب وقد ينشط مرة أخرى.</p>
   <h3>الأعراض المحتملة</h3><ul><li>فقاعات صغيرة متجمعة ومؤلمة حول الفم أو الأعضاء التناسلية أو الشرج.</li><li>تتحول الفقاعات إلى تقرحات سطحية ثم تلتئم.</li><li>حكة أو وخز أو حرقان قبل ظهور التقرحات.</li><li>ألم أثناء التبول إذا كانت القروح قريبة من فتحة البول.</li><li>في النوبة الأولى قد تظهر حمى وآلام بالجسم وصداع وتضخم بالغدد الليمفاوية.</li><li>قد تتكرر النوبات، وغالباً تصبح أقصر أو أقل شدة مع الوقت.</li></ul>
   <p>كثير من المصابين لا تظهر لديهم أعراض واضحة، ويمكن انتقال الفيروس حتى دون وجود قرح ظاهرة، وإن كان خطر الانتقال أعلى أثناء النوبة.</p>
@@ -347,7 +504,10 @@ nav#toc.expanded .toc-toggle svg{transform:rotate(180deg)}
 
 
  <section class="article searchable" id="mpox" data-search="جدري القرود Mpox monkeypox طفح بثور حويصلات حمى تضخم الغدد الليمفاوية تلامس جلدي حميم لقاح rash">
-  <h2>جدري القرود <span class="tagtype">Mpox</span></h2>
+  <h2><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /><circle cx="12" cy="12" r="10" /></svg>جدري القرود <span class="tagtype">Mpox</span> <span class="cat cat-v">فيروس</span></h2>
+  <div class="card-actions">
+   <button class="mini" type="button" data-share="mpox" aria-label="مشاركة رابط قسم mpox"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg> مشاركة</button>
+  </div>
   <p>عدوى فيروسية تنتقل أساساً عبر التلامس الجلدي المباشر والحميم، ومنه التلامس أثناء العلاقة الجنسية، كما تنتقل بملامسة البثور أو القشور أو سوائل الجسم أو الملابس والفراش الملوث، وقد تنتقل عبر الرذاذ التنفسي عند التلامس القريب المطول.</p>
   <h3>الأعراض المحتملة</h3>
   <ul>
@@ -363,7 +523,11 @@ nav#toc.expanded .toc-toggle svg{transform:rotate(180deg)}
  </section>
 
  <section class="article searchable" id="chlamydia" data-search="الكلاميديا Chlamydia إفرازات حرقان التبول ألم الخصية ألم الحوض نزيف بين الدورات ألم المستقيم نزيف شرجي">
-  <h2>الكلاميديا <span class="tagtype">Chlamydia</span></h2>
+  <h2><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 2.18a9.9 9.9 0 0 1 3.8 0" /><path d="M17.6 3.71a10 10 0 0 1 2.69 2.7" /><path d="M21.82 10.1a9.9 9.9 0 0 1 0 3.8" /><path d="M20.29 17.6a10 10 0 0 1-2.7 2.69" /><path d="M13.9 21.82a9.9 9.9 0 0 1-3.8 0" /><path d="M6.4 20.29a10 10 0 0 1-2.69-2.7" /><path d="M2.18 13.9a9.9 9.9 0 0 1 0-3.8" /><path d="M3.71 6.4a10 10 0 0 1 2.7-2.69" /><circle cx="12" cy="12" r="1" /></svg>الكلاميديا <span class="tagtype">Chlamydia</span> <span class="cat cat-b">بكتيريا</span></h2>
+  <div class="card-actions">
+   <button class="mini" type="button" data-share="chlamydia" aria-label="مشاركة رابط قسم chlamydia"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg> مشاركة</button>
+   <button class="mini" type="button" data-copy="NAAT من موضع التعرض" aria-label="نسخ اسم التحليل"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> نسخ اسم التحليل</button>
+  </div>
   <p>عدوى بكتيرية تسببها Chlamydia trachomatis، وقد تصيب عنق الرحم أو مجرى البول أو المستقيم أو الحلق. كثير من المصابين لا تظهر عليهم أعراض.</p>
   <h3>الأعراض المحتملة</h3><ul><li><strong>لدى النساء:</strong> إفرازات مهبلية غير معتادة، حرقان عند التبول، نزيف بين الدورات أو بعد العلاقة، ألم أسفل البطن أو ألم أثناء العلاقة.</li><li><strong>لدى الرجال:</strong> إفرازات من القضيب، حرقان عند التبول، ألم أو تورم في إحدى الخصيتين أو كلتيهما، وهو أقل شيوعاً.</li><li><strong>عدوى المستقيم:</strong> ألم أو إفرازات أو نزيف من الشرج، وقد لا تسبب أعراضاً.</li><li><strong>عدوى الحلق:</strong> غالباً بلا أعراض، وقد يصاحبها التهاب حلق.</li></ul>
   <p>إذا لم تُعالج، فقد تسبب التهاب الحوض ومضاعفات على الخصوبة لدى بعض النساء، وقد تسبب التهاب البربخ لدى الرجال.</p>
@@ -371,7 +535,11 @@ nav#toc.expanded .toc-toggle svg{transform:rotate(180deg)}
  </section>
 
  <section class="article searchable" id="gonorrhea" data-search="السيلان Gonorrhea نيسيريا إفرازات صديدية صفراء خضراء حرقان البول الخصية الحوض نزيف شرجي ألم حلق عين">
-  <h2>السيلان <span class="tagtype">Gonorrhea</span></h2>
+  <h2><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 2.18a9.9 9.9 0 0 1 3.8 0" /><path d="M17.6 3.71a10 10 0 0 1 2.69 2.7" /><path d="M21.82 10.1a9.9 9.9 0 0 1 0 3.8" /><path d="M20.29 17.6a10 10 0 0 1-2.7 2.69" /><path d="M13.9 21.82a9.9 9.9 0 0 1-3.8 0" /><path d="M6.4 20.29a10 10 0 0 1-2.69-2.7" /><path d="M2.18 13.9a9.9 9.9 0 0 1 0-3.8" /><path d="M3.71 6.4a10 10 0 0 1 2.7-2.69" /><circle cx="12" cy="12" r="1" /></svg>السيلان <span class="tagtype">Gonorrhea</span> <span class="cat cat-b">بكتيريا</span></h2>
+  <div class="card-actions">
+   <button class="mini" type="button" data-share="gonorrhea" aria-label="مشاركة رابط قسم gonorrhea"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg> مشاركة</button>
+   <button class="mini" type="button" data-copy="NAAT من موضع التعرض" aria-label="نسخ اسم التحليل"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> نسخ اسم التحليل</button>
+  </div>
   <p>عدوى بكتيرية تسببها Neisseria gonorrhoeae، وقد تصيب الأعضاء التناسلية والمستقيم والحلق والعين. قد لا تظهر أعراض، خصوصاً في بعض إصابات عنق الرحم أو الحلق.</p>
   <h3>الأعراض المحتملة</h3><ul><li><strong>لدى الرجال:</strong> إفرازات من القضيب قد تكون بيضاء أو صفراء أو خضراء، حرقان أو ألم عند التبول، وأحياناً ألم أو تورم الخصية.</li><li><strong>لدى النساء:</strong> زيادة أو تغير الإفرازات المهبلية، حرقان البول، نزيف بين الدورات أو بعد العلاقة، وألم أسفل البطن أو الحوض.</li><li><strong>المستقيم:</strong> إفرازات أو حكة أو ألم أو نزيف أو ألم أثناء التبرز.</li><li><strong>الحلق:</strong> قد يحدث التهاب أو ألم بالحلق، لكن العدوى غالباً بلا أعراض.</li></ul>
   <p>قد تؤدي العدوى غير المعالجة إلى التهاب الحوض أو مضاعفات الخصوبة، ونادراً قد تنتشر إلى الدم أو المفاصل. توجد مقاومة متزايدة للمضادات الحيوية؛ لذلك لا تستخدم مضاداً من نفسك.</p>
@@ -379,14 +547,21 @@ nav#toc.expanded .toc-toggle svg{transform:rotate(180deg)}
  </section>
 
  <section class="article searchable" id="trich" data-search="التريكوموناس Trichomoniasis طفيلي إفرازات رغوية رائحة سمكية حكة احمرار حرقان البول ألم القذف">
-  <h2>التريكوموناس <span class="tagtype">Trichomoniasis</span></h2>
+  <h2><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v-9" /><path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z" /><path d="M14.12 3.88 16 2" /><path d="M21 21a4 4 0 0 0-3.81-4" /><path d="M21 5a4 4 0 0 1-3.55 3.97" /><path d="M22 13h-4" /><path d="M3 21a4 4 0 0 1 3.81-4" /><path d="M3 5a4 4 0 0 0 3.55 3.97" /><path d="M6 13H2" /><path d="m8 2 1.88 1.88" /><path d="M9 7.13V6a3 3 0 1 1 6 0v1.13" /></svg>التريكوموناس <span class="tagtype">Trichomoniasis</span> <span class="cat cat-p">طفيلي</span></h2>
+  <div class="card-actions">
+   <button class="mini" type="button" data-share="trich" aria-label="مشاركة رابط قسم trich"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg> مشاركة</button>
+  </div>
   <p>عدوى طفيلية يسببها كائن Trichomonas vaginalis، وتنتقل غالباً عبر الاتصال الجنسي. معظم المصابين لا تظهر عليهم أعراض.</p>
   <h3>الأعراض المحتملة</h3><ul><li><strong>لدى النساء:</strong> إفرازات مهبلية قد تكون زائدة أو رقيقة أو صفراء/خضراء، وقد تكون ذات رائحة ملحوظة؛ حكة أو احمرار أو ألم بالأعضاء التناسلية؛ حرقان عند التبول أو ألم أثناء العلاقة.</li><li><strong>لدى الرجال:</strong> حكة أو تهيج داخل القضيب، حرقان بعد التبول أو القذف، أو إفرازات من القضيب.</li></ul>
   <p>قد تختفي الأعراض وتعود، وقد تستمر العدوى دون علاج. يمكن علاجها بدواء مضاد للطفيليات يصفه الطبيب، ويجب تقييم الشريك أو الشركاء لتجنب إعادة العدوى.</p>
  </section>
 
  <section class="article searchable" id="mgen" data-search="الميكوبلازما التناسلية Mycoplasma genitalium Mgen إفرازات حرقان التبول نزيف بعد الجنس عنق الرحم مجرى البول">
-  <h2>الميكوبلازما التناسلية <span class="tagtype">Mycoplasma genitalium</span></h2>
+  <h2><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 2.18a9.9 9.9 0 0 1 3.8 0" /><path d="M17.6 3.71a10 10 0 0 1 2.69 2.7" /><path d="M21.82 10.1a9.9 9.9 0 0 1 0 3.8" /><path d="M20.29 17.6a10 10 0 0 1-2.7 2.69" /><path d="M13.9 21.82a9.9 9.9 0 0 1-3.8 0" /><path d="M6.4 20.29a10 10 0 0 1-2.69-2.7" /><path d="M2.18 13.9a9.9 9.9 0 0 1 0-3.8" /><path d="M3.71 6.4a10 10 0 0 1 2.7-2.69" /><circle cx="12" cy="12" r="1" /></svg>الميكوبلازما التناسلية <span class="tagtype">Mycoplasma genitalium</span> <span class="cat cat-b">بكتيريا</span></h2>
+  <div class="card-actions">
+   <button class="mini" type="button" data-share="mgen" aria-label="مشاركة رابط قسم mgen"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg> مشاركة</button>
+   <button class="mini" type="button" data-copy="اختبار جزيئي للميكوبلازما التناسلية" aria-label="نسخ اسم التحليل"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> نسخ اسم التحليل</button>
+  </div>
   <p>بكتيريا قد تصيب عنق الرحم أو مجرى البول، وقد تصيب المستقيم. تنتقل غالباً عبر الجنس المهبلي أو الشرجي، ولا يزال دور الانتقال الفموي غير محسوم.</p>
   <h3>الأعراض المحتملة</h3><ul><li>إفرازات مهبلية أو من القضيب.</li><li>حرقان أو ألم عند التبول.</li><li>نزيف بعد العلاقة أو بين الدورات لدى بعض النساء.</li><li>ألم بالحوض أو أعراض التهاب عنق الرحم لدى بعض الحالات.</li><li>كثير من الإصابات لا تسبب أعراضاً.</li></ul>
   <p>يُستخدم اختبار جزيئي عند وجود داعٍ طبي. قد تكون البكتيريا مقاومة لبعض المضادات؛ لذلك يجب أن يحدد الطبيب العلاج، ولا يُنصح بالفحص العشوائي أو العلاج الذاتي.</p>
@@ -425,7 +600,9 @@ nav#toc.expanded .toc-toggle svg{transform:rotate(180deg)}
 
  <section class="card searchable" id="prevention" data-search="الوقاية الواقي الذكري اللقاحات PrEP PEP فحص الشريك عدم مشاركة الإبر">
   <h2>الوقاية وتقليل احتمالات انتقال العدوى</h2>
-  <ul><li>استخدام الواقي الذكري أو الحواجز الفموية بصورة صحيحة في كل مرة، مع العلم أنها لا تمنع كل عدوى تنتقل من الجلد غير المغطى.</li><li>التطعيم ضد التهاب الكبد B وHPV وفق العمر والحالة والتوصيات الطبية.</li><li>استخدام PrEP أو طلب PEP عند انطباق شروطهما بالنسبة إلى HIV.</li><li>عدم مشاركة الإبر أو أدوات الحقن أو الأدوات الحادة، والتأكد من التعقيم وسلامة أدوات الوشم والثقب.</li><li>إجراء الفحوصات المناسبة، ومناقشة الفحص مع الشريك دون لوم أو وصم.</li><li>عند تشخيص عدوى، اتباع تعليمات الطبيب بشأن العلاج وإبلاغ الشركاء المعنيين بطريقة آمنة.</li></ul>
+  <ul><li>استخدام الواقي الذكري أو الحواجز الفموية بصورة صحيحة في كل مرة، مع العلم أنها لا تمنع كل عدوى تنتقل من الجلد غير المغطى.</li><li>استخدام PrEP أو طلب PEP عند انطباق شروطهما بالنسبة إلى HIV.</li><li>عدم مشاركة الإبر أو أدوات الحقن أو الأدوات الحادة، والتأكد من التعقيم وسلامة أدوات الوشم والثقب.</li><li>إجراء الفحوصات المناسبة، ومناقشة الفحص مع الشريك دون لوم أو وصم.</li><li>عند تشخيص عدوى، اتباع تعليمات الطبيب بشأن العلاج وإبلاغ الشركاء المعنيين بطريقة آمنة.</li></ul>
+  <h3 id="vaccines">التطعيم</h3>
+  <p>التطعيم ضد التهاب الكبد B وHPV، وكذلك التهاب الكبد A وجدري القرود حيث تنطبق التوصيات، وفق العمر والحالة والتوصيات الطبية. التطعيم لا يعالج عدوى موجودة، لكنه يقلل احتمال الإصابة بها.</p>
  </section>
 
  <section class="card searchable" id="urgent" data-search="متى الطبيب مساعدة عاجلة طوارئ ألم شديد خصية بطن حمى حوض حمل قرحة عين سمع صداع اعتداء جنسي اغتصاب PEP إفرازات حرقان شرج">
@@ -448,6 +625,17 @@ nav#toc.expanded .toc-toggle svg{transform:rotate(180deg)}
    <li>تعرض محتمل دون أعراض.</li>
   </ul>
   <div class="info">لا تنتظر ظهور الأعراض لإجراء الفحص إذا كان هناك تعرض يستدعي ذلك؛ كثير من العدوى قد تكون بلا أعراض.</div>
+ </section>
+
+ <section class="card searchable" id="contact" data-search="تواصل معنا اتصل واتساب WhatsApp اتصال هاتف X تويتر تحليل مجاني حزمة وقائية استشارة contact">
+  <h2><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg>تواصل معنا</h2>
+  <p>تحليل مجاني، أو حزمة وقائية مجانية، أو أي استشارة. بسرية تامة.</p>
+  <div class="contact-actions">
+   <a class="hc-btn hc-wa" href="https://wa.me/201155890128" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.004 2.667C8.64 2.667 2.67 8.637 2.67 16c0 2.347.614 4.64 1.78 6.662L2.667 29.333l6.835-1.792A13.275 13.275 0 0 0 16.004 29.333C23.368 29.333 29.337 23.363 29.337 16S23.368 2.667 16.004 2.667zm0 24.21c-2.02 0-3.998-.543-5.724-1.57l-.41-.244-4.056 1.064 1.083-3.953-.267-.424a10.863 10.863 0 0 1-1.663-5.75c0-6.012 4.892-10.903 10.907-10.903 2.912 0 5.65 1.135 7.708 3.194a10.835 10.835 0 0 1 3.193 7.71c0 6.012-4.892 10.876-10.771 10.876zm5.982-8.15c-.328-.164-1.94-.958-2.24-1.067-.3-.11-.52-.164-.738.164-.219.328-.848 1.067-1.04 1.286-.191.219-.383.246-.711.082-.328-.164-1.385-.51-2.638-1.628-.975-.87-1.633-1.943-1.825-2.271-.191-.328-.02-.506.144-.67.147-.147.328-.383.492-.574.164-.191.219-.328.328-.547.11-.219.055-.41-.027-.574-.082-.164-.738-1.778-1.012-2.434-.266-.64-.537-.553-.738-.563l-.629-.011c-.219 0-.574.082-.875.41-.3.328-1.148 1.122-1.148 2.735s1.176 3.173 1.34 3.392c.164.219 2.314 3.533 5.606 4.955.783.338 1.394.54 1.87.691.786.25 1.501.214 2.067.13.63-.094 1.94-.793 2.213-1.56.273-.766.273-1.422.191-1.56-.082-.137-.3-.219-.629-.383z"/></svg><span>واتساب</span></a>
+   <a class="hc-btn hc-call" href="tel:01155890128"><svg class="hc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg><span>اتصال</span></a>
+   <a class="hc-btn hc-x" href="https://x.com/XErinW1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>X</span></a>
+  </div>
+  <p class="meta">لا يوجد في هذه الصفحة نموذج لتسجيل البيانات؛ التواصل يتم عبر واتساب أو الهاتف أو X.</p>
  </section>
 
  <section class="card" id="sources">
@@ -479,6 +667,8 @@ nav#toc.expanded .toc-toggle svg{transform:rotate(180deg)}
 <p>هذا الموقع مادة تثقيفية أولية. لا يُستخدم للتشخيص الذاتي أو لوصف العلاج. في حالة الطوارئ أو التعرض الحديث، اطلب الرعاية الطبية مباشرة.</p>
 </div></footer>
 
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
 <!-- زر العودة إلى أعلى الصفحة -->
 <button class="to-top" id="toTop" type="button" aria-label="العودة إلى أعلى الصفحة" title="العودة إلى الأعلى">
  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
@@ -496,30 +686,89 @@ nav#toc.expanded .toc-toggle svg{transform:rotate(180deg)}
 
 <script>
 (function(){
- const input=document.getElementById('searchInput');
- const clear=document.getElementById('clearSearch');
- const status=document.getElementById('searchStatus');
- const sections=[...document.querySelectorAll('.searchable')];
- const links=[...document.querySelectorAll('#toc a')];
  function norm(s){return (s||'').toLocaleLowerCase('ar').normalize('NFD').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').trim();}
- function search(){
+
+ /* فهرس البحث: كل قسم قابل للبحث، بعنوانه ونصه وكلماته المفتاحية */
+ const sections=[...document.querySelectorAll('.searchable')];
+ const index=sections.map(function(el){
+  const h=el.querySelector('h2');
+  const title=h?h.textContent.replace(/\s+/g,' ').trim():el.id;
+  return {id:el.id,title:title,hay:norm((el.innerText||'')+' '+(el.dataset.search||''))};
+ }).filter(function(x){return !!x.id;});
+
+ const input=document.getElementById('navSearch');
+ const results=document.getElementById('searchResults');
+ const navSearch=document.querySelector('.nav-search');
+
+ function renderResults(){
   const q=norm(input.value);
-  let count=0;
-  sections.forEach(el=>{
-   const hay=norm((el.innerText||'')+' '+(el.dataset.search||''));
-   const show=!q||hay.includes(q);
-   el.classList.toggle('hidden',!show);
-   if(show && q) count++;
-  });
-  links.forEach(a=>{
-   const target=document.querySelector(a.getAttribute('href'));
-   if(target && target.classList.contains('searchable')) a.classList.toggle('hidden',!!q && target.classList.contains('hidden'));
-  });
-  status.textContent=!q?'يمكنك البحث مثلاً: حرقان البول، إفرازات، قرح، HIV، HPV.':count?'عدد النتائج: '+count:'لا توجد نتائج مطابقة. جرّب كلمة أخرى أو المصطلح الإنجليزي.';
-  if(window.__syncToc) window.__syncToc(!!q);
+  input.setAttribute('aria-expanded',q?'true':'false');
+  if(!q){results.hidden=true;results.innerHTML='';return;}
+  const hits=index.filter(function(x){return x.hay.indexOf(q)>-1;}).slice(0,10);
+  results.innerHTML=hits.length
+   ? hits.map(function(h){return '<a role="option" href="#'+h.id+'">'+h.title+'</a>';}).join('')
+   : '<div class="sr-empty">لا توجد نتائج مطابقة. جرّب كلمة أخرى أو المصطلح الإنجليزي.</div>';
+  results.hidden=false;
  }
- input.addEventListener('input',search);
- clear.addEventListener('click',()=>{input.value='';search();input.focus()});
+ input.addEventListener('input',renderResults);
+ input.addEventListener('focus',function(){if(input.value.trim()){renderResults();}});
+ input.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){results.hidden=true;input.blur();}
+  if(e.key==='Enter'){const a=results.querySelector('a');if(a){window.location.hash=a.getAttribute('href');results.hidden=true;input.blur();}}
+ });
+ document.addEventListener('click',function(e){if(!e.target.closest('.nav-search')){results.hidden=true;}});
+ results.addEventListener('click',function(e){if(e.target.closest('a')){results.hidden=true;}});
+
+ /* شريط التنقل: القائمة والبحث على الموبايل، والعلامة للعودة للأعلى */
+ const menuToggle=document.getElementById('menuToggle');
+ const mobileMenu=document.getElementById('mobileMenu');
+ const searchToggle=document.getElementById('searchToggle');
+ menuToggle.addEventListener('click',function(){
+  const open=!mobileMenu.classList.contains('open');
+  mobileMenu.classList.toggle('open',open);
+  menuToggle.setAttribute('aria-expanded',open?'true':'false');
+ });
+ mobileMenu.addEventListener('click',function(e){
+  if(e.target.closest('a')){mobileMenu.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');}
+ });
+ searchToggle.addEventListener('click',function(){
+  const open=!navSearch.classList.contains('open');
+  navSearch.classList.toggle('open',open);
+  searchToggle.setAttribute('aria-expanded',open?'true':'false');
+  if(open){input.focus();}
+ });
+ document.getElementById('navBrand').addEventListener('click',function(e){
+  e.preventDefault();
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+ });
+
+ /* مشاركة رابط القسم ونسخ اسم التحليل */
+ const toast=document.getElementById('toast');
+ let toastTimer;
+ function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show');},2400);}
+ function copyText(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText){return navigator.clipboard.writeText(t);}
+  return new Promise(function(res,rej){
+   try{
+    const ta=document.createElement('textarea');
+    ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    document.execCommand('copy');document.body.removeChild(ta);res();
+   }catch(err){rej(err);}
+  });
+ }
+ document.addEventListener('click',function(e){
+  const s=e.target.closest('[data-share]');
+  if(s){
+   const url=location.origin+location.pathname+'#'+s.getAttribute('data-share');
+   if(navigator.share){navigator.share({title:document.title,url:url}).catch(function(){});}
+   else{copyText(url).then(function(){showToast('تم نسخ رابط القسم');}).catch(function(){showToast('تعذّر نسخ الرابط');});}
+   return;
+  }
+  const c=e.target.closest('[data-copy]');
+  if(c){copyText(c.getAttribute('data-copy')).then(function(){showToast('تم نسخ اسم التحليل');}).catch(function(){showToast('تعذّر النسخ');});}
+ });
 
  /* فهرس: عرض المزيد / عرض أقل */
  const toc=document.getElementById('toc');
@@ -531,12 +780,7 @@ nav#toc.expanded .toc-toggle svg{transform:rotate(180deg)}
   tocToggle.setAttribute('aria-expanded',tocOpen?'true':'false');
   tocLabel.textContent=tocOpen?'عرض أقل':'عرض المزيد';
  }
- tocToggle.addEventListener('click',()=>{tocOpen=!tocOpen;paintToc();});
- window.__syncToc=function(searching){
-  tocToggle.hidden=!!searching;
-  if(searching){toc.classList.add('expanded');return;}
-  paintToc();
- };
+ tocToggle.addEventListener('click',function(){tocOpen=!tocOpen;paintToc();});
  paintToc();
 
  /* زر العودة إلى الأعلى */
@@ -544,10 +788,9 @@ nav#toc.expanded .toc-toggle svg{transform:rotate(180deg)}
  function paintTop(){toTop.classList.toggle('show',(window.scrollY||document.documentElement.scrollTop)>380);}
  window.addEventListener('scroll',paintTop,{passive:true});
  paintTop();
- toTop.addEventListener('click',()=>{
+ toTop.addEventListener('click',function(){
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
-  try{document.getElementById('searchInput').blur();}catch(e){}
  });
 })();
 </script>
