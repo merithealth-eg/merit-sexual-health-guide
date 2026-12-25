@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Lock, MessageCircle, Phone } from 'lucide-react';
+import { Lock, MessageCircle } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { buildWhatsappUrl } from '../utils/whatsapp';
@@ -43,7 +43,7 @@ export default function ContactPage() {
           مبادرة ميريت مجانية بالكامل، وتُقدَّم بسرية تامة.
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <a
             href={buildWhatsappUrl()}
             target="_blank"
@@ -52,17 +52,6 @@ export default function ContactPage() {
           >
             <WhatsAppIcon className="w-7 h-7" />
             <strong className="text-[16px]">واتساب</strong>
-            <span dir="ltr" className="text-xs font-latin opacity-90">
-              {SITE_CONFIG.phoneDisplay}
-            </span>
-          </a>
-
-          <a
-            href={SITE_CONFIG.phoneHref}
-            className="rounded-2xl p-5 bg-primary text-primary-ink flex flex-col items-center justify-center gap-2.5 text-center shadow-soft hover:bg-primary-hover transition"
-          >
-            <Phone className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
-            <strong className="text-[16px]">اتصال هاتفي</strong>
             <span dir="ltr" className="text-xs font-latin opacity-90">
               {SITE_CONFIG.phoneDisplay}
             </span>

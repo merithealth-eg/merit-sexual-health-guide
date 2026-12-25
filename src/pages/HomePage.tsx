@@ -109,10 +109,31 @@ export default function HomePage({
             «{SITE_CONFIG.slogan}»
           </p>
 
-          <p className="text-[15px] sm:text-[16.5px] leading-relaxed m-0 mb-6 max-w-2xl text-[#E4F4F3]">
+          <p className="text-[15px] sm:text-[16.5px] leading-relaxed m-0 mb-4 max-w-2xl text-[#E4F4F3]">
             معلومات مبسطة عن العدوى وطرق انتقالها وأعراضها والفحوصات والوقاية. المعرفة
             الصحية تساعد على اتخاذ قرار واعٍ، ولا تغني عن التشخيص الطبي.
           </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 max-w-2xl mb-6">
+            <Link
+              to="/urgent"
+              className="inline-flex items-center justify-center px-4 py-3 rounded-xl bg-[#A63636] border border-white/20 text-white text-sm font-bold shadow-soft text-center hover:bg-[#8F2B2B] transition"
+            >
+              اتعرضت من قريب
+            </Link>
+            <Link
+              to="/guide"
+              className="inline-flex items-center justify-center px-4 py-3 rounded-xl bg-white/14 border border-white/25 text-white text-sm font-bold text-center hover:bg-white/20 transition"
+            >
+              عندي أعراض
+            </Link>
+            <Link
+              to="/testing"
+              className="inline-flex items-center justify-center px-4 py-3 rounded-xl bg-white/14 border border-white/25 text-white text-sm font-bold text-center hover:bg-white/20 transition"
+            >
+              عايز أفحص
+            </Link>
+          </div>
 
           <form
             onSubmit={handleHeroSearch}

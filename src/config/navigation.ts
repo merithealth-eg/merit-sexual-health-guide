@@ -8,13 +8,10 @@ export interface TopNavItem {
 }
 
 export const TOP_NAV_ITEMS: TopNavItem[] = [
-  { to: '/', label: 'الرئيسية', end: true },
-  { to: '/guide', label: 'العدوى', shortLabel: 'العدوى' },
-  { to: '/testing', label: 'الفحوصات', shortLabel: 'الفحوصات' },
-  { to: '/prevention', label: 'الوقاية', shortLabel: 'الوقاية' },
+  { to: '/', label: 'الرئيسية', shortLabel: 'الرئيسية', end: true },
   { to: '/urgent', label: 'الطوارئ', shortLabel: 'الطوارئ' },
   { to: '/contact', label: 'تواصل معنا', shortLabel: 'تواصل معنا' },
-  { to: '/about', label: 'من نحن', shortLabel: 'من نحن' },
+  { to: '/prevention', label: 'الوقاية', shortLabel: 'الوقاية' },
 ];
 
 export const TOC_GROUPS: TocGroup[] = [

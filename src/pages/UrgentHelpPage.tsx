@@ -1,5 +1,5 @@
 import { FormEvent, useMemo, useState } from 'react';
-import { AlertCircle, Phone, Send, TriangleAlert } from 'lucide-react';
+import { AlertCircle, Send, TriangleAlert } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { buildWhatsappUrl } from '../utils/whatsapp';
@@ -67,7 +67,7 @@ export default function UrgentHelpPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <section
           aria-labelledby="urgent-now-heading"
-          className="merit-card bg-urgent-soft border-urgent-border border-s-4 p-6 space-y-4"
+          className="merit-card bg-urgent-soft border-urgent-border border-s-4 p-5 sm:p-6 space-y-5 shadow-soft"
         >
           <div className="flex items-center gap-2.5 text-urgent-text">
             <TriangleAlert className="w-6 h-6 shrink-0" strokeWidth={2} aria-hidden="true" />
@@ -80,7 +80,7 @@ export default function UrgentHelpPage() {
               <legend className="text-sm font-bold mb-1">متى تم التعرض؟</legend>
               <div className="grid grid-cols-2 gap-2">
                 {['أقل من 12 ساعة', 'خلال 24 ساعة', 'خلال 48 ساعة', 'أكتب منذ متى حصل التعرض'].map((option) => (
-                  <label key={option} className="flex items-start gap-2 rounded-xl border border-urgent-border/30 bg-surface px-3 py-2.5 text-[13.5px] cursor-pointer">
+                  <label key={option} className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-3.5 text-[14px] cursor-pointer transition shadow-sm ${exposureTime === option ? 'border-primary bg-accent-soft text-primary font-bold' : 'border-border bg-surface text-text hover:border-primary/60 hover:bg-surface-muted'}`}>
                     <input
                       type="radio"
                       name="exposureTime"
@@ -99,7 +99,7 @@ export default function UrgentHelpPage() {
                   value={customExposureTime}
                   onChange={(event) => setCustomExposureTime(event.target.value)}
                   placeholder="مثلاً: منذ 3 أيام"
-                  className="w-full mt-2 rounded-xl border border-border bg-surface px-3 py-2.5 text-sm outline-none focus:border-primary"
+                  className="w-full mt-3 rounded-xl border border-border-strong bg-surface px-4 py-3 text-[14.5px] outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
                 />
               )}
             </fieldset>
@@ -108,7 +108,7 @@ export default function UrgentHelpPage() {
               <legend className="text-sm font-bold mb-1">هل كانت العلاقة محمية؟</legend>
               <div className="grid grid-cols-2 gap-2">
                 {['نعم', 'لا', 'غير متأكد'].map((option) => (
-                  <label key={option} className="flex items-center gap-2 rounded-xl border border-urgent-border/30 bg-surface px-3 py-2.5 text-[13.5px] cursor-pointer">
+                  <label key={option} className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-3.5 text-[14px] cursor-pointer transition shadow-sm ${protectedSex === option ? 'border-primary bg-accent-soft text-primary font-bold' : 'border-border bg-surface text-text hover:border-primary/60 hover:bg-surface-muted'}`}>
                     <input type="radio" name="protectedSex" value={option} checked={protectedSex === option} onChange={(event) => setProtectedSex(event.target.value)} className="accent-primary" />
                     <span>{option}</span>
                   </label>
@@ -120,7 +120,7 @@ export default function UrgentHelpPage() {
               <legend className="text-sm font-bold mb-1">هل حدثت جروح أو كانت هناك جروح سابقة؟</legend>
               <div className="grid grid-cols-2 gap-2">
                 {['نعم - جروح حديثة', 'نعم - جروح سابقة', 'لا', 'غير متأكد'].map((option) => (
-                  <label key={option} className="flex items-center gap-2 rounded-xl border border-urgent-border/30 bg-surface px-3 py-2.5 text-[13.5px] cursor-pointer">
+                  <label key={option} className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-3.5 text-[14px] cursor-pointer transition shadow-sm ${wounds === option ? 'border-primary bg-accent-soft text-primary font-bold' : 'border-border bg-surface text-text hover:border-primary/60 hover:bg-surface-muted'}`}>
                     <input type="radio" name="wounds" value={option} checked={wounds === option} onChange={(event) => setWounds(event.target.value)} className="accent-primary" />
                     <span>{option}</span>
                   </label>
@@ -132,7 +132,7 @@ export default function UrgentHelpPage() {
               <legend className="text-sm font-bold mb-1">كيف تم التعرض؟</legend>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {['علاقة جنسية', 'وخز بإبرة أو مشاركة إبرة', 'جرح دموي أو تلامس دم', 'اعتداء جنسي / تعرض غير متفق عليه', 'غير متأكد'].map((option) => (
-                  <label key={option} className="flex items-center gap-2 rounded-xl border border-urgent-border/30 bg-surface px-3 py-2.5 text-[13.5px] cursor-pointer">
+                  <label key={option} className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-3.5 text-[14px] cursor-pointer transition shadow-sm ${exposureType === option ? 'border-primary bg-accent-soft text-primary font-bold' : 'border-border bg-surface text-text hover:border-primary/60 hover:bg-surface-muted'}`}>
                     <input type="radio" name="exposureType" value={option} checked={exposureType === option} onChange={(event) => setExposureType(event.target.value)} className="accent-primary" />
                     <span>{option}</span>
                   </label>
@@ -192,15 +192,6 @@ export default function UrgentHelpPage() {
           >
             <WhatsAppIcon className="w-5 h-5" />
             <span>واتساب الآن</span>
-          </a>
-          <a
-            href={SITE_CONFIG.phoneHref}
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-primary text-primary-ink text-sm font-bold transition hover:bg-primary-hover"
-          >
-            <Phone className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
-            <span>
-              اتصال: <bdi dir="ltr">{SITE_CONFIG.phoneDisplay}</bdi>
-            </span>
           </a>
           <a
             href={SITE_CONFIG.xUrl}
