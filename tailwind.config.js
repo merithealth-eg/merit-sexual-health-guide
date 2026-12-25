@@ -34,7 +34,7 @@ export default {
       },
       fontFamily: {
         sans: ['Tajawal', 'Segoe UI', 'Tahoma', 'Arial', 'sans-serif'],
-        brand: ['Reem Kufi', 'Tajawal', 'sans-serif'],
+        brand: ['Noto Kufi Arabic', 'Reem Kufi', 'Tajawal', 'sans-serif'],
         latin: ['IBM Plex Sans', 'Tajawal', 'sans-serif'],
       },
       boxShadow: {

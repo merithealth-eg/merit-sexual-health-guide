@@ -79,11 +79,7 @@ export function RootLayout({
         onOpenMenu={() => setMenuOpen(true)}
       />
 
-      <MobileSectionStrip
-        onOpenTocSheet={() => setTocSheetOpen(true)}
-        activeGuideAnchor={activeGuideAnchor}
-        onSelectGuideAnchor={onSelectGuideAnchor}
-      />
+      <MobileSectionStrip />
 
       <main id="main-content" className="flex-1 min-w-0">
         {children}
