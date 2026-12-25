@@ -48,26 +48,28 @@ footer a{color:#bce5e2}
 
 
 /* ===== شريط التنقل ===== */
-.navbar{position:sticky;top:0;z-index:9990;padding:0;color:inherit;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(15,30,35,.06)}
+.navbar{position:sticky;top:0;z-index:9990;padding:0;color:#eef6f7;background:#173342;border-bottom:1px solid #0c2530;box-shadow:0 2px 12px rgba(8,25,32,.28)}
 .nav-in{max-width:1180px;margin:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:9px 18px}
-.nav-brand{grid-column:2;grid-row:1;justify-self:center;font-family:'Reem Kufi',Tahoma,sans-serif;font-weight:700;font-size:23px;color:var(--teal);line-height:1;white-space:nowrap;cursor:pointer}
-.nav-brand:hover{text-decoration:none;color:#125a5e}
+.nav-brand{grid-column:2;grid-row:1;justify-self:center;font-family:'Reem Kufi',Tahoma,sans-serif;font-weight:700;font-size:27px;color:#ffffff;line-height:1;white-space:nowrap;cursor:pointer}
+.nav-brand:hover{text-decoration:none;color:#bfe3e7}
 .nav-links{grid-column:1;grid-row:1;justify-self:start;display:flex;gap:2px;flex-wrap:wrap}
-.nav-links a{font-size:13.5px;padding:7px 10px;border-radius:8px;color:var(--ink);white-space:nowrap}
-.nav-links a:hover{background:var(--teal2);text-decoration:none}
+.nav-links a{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:700;padding:8px 11px;border-radius:9px;color:#eaf3f4;white-space:nowrap}
+.nav-links a svg{width:18px;height:18px;flex:none;opacity:.92}
+.nav-links a:hover{background:rgba(255,255,255,.13);color:#ffffff;text-decoration:none}
 .nav-search{grid-column:3;grid-row:1;justify-self:end;position:relative;width:300px}
-.nav-search input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:13.5px;background:#fff;color:var(--ink);outline:0}
-.nav-search input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(23,107,112,.12)}
+.nav-search input{width:100%;padding:10px 13px;border:1px solid transparent;border-radius:10px;font:inherit;font-size:14.5px;background:#ffffff;color:#173342;outline:0}
+.nav-search input:focus{border-color:#7fd0d3;box-shadow:0 0 0 3px rgba(127,208,211,.25)}
 .search-results{position:absolute;top:calc(100% + 6px);right:0;left:0;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(15,30,35,.16);max-height:60vh;overflow:auto;padding:6px;z-index:9991}
 .search-results a{display:block;padding:8px 10px;border-radius:8px;font-size:13.5px;color:var(--ink)}
 .search-results a:hover{background:var(--teal2);text-decoration:none}
 .sr-empty{padding:10px;font-size:13px;color:var(--muted)}
-.nav-icon-btn{display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer;align-items:center;justify-content:center;padding:0}
+.nav-icon-btn{display:none;width:42px;height:42px;border:1px solid rgba(255,255,255,.38);border-radius:10px;background:transparent;color:#ffffff;cursor:pointer;align-items:center;justify-content:center;padding:0}
 .nav-icon-btn svg{width:20px;height:20px}
-.nav-icon-btn:hover{border-color:var(--teal);color:var(--teal)}
-.mobile-menu{display:none;border-top:1px solid var(--line);background:#fff;padding:6px 12px 12px}
-.mobile-menu a{display:block;padding:11px 8px;border-radius:8px;font-size:14.5px;color:var(--ink)}
-.mobile-menu a:hover{background:var(--teal2);text-decoration:none}
+.nav-icon-btn:hover{border-color:#ffffff;background:rgba(255,255,255,.12)}
+.mobile-menu{display:none;border-top:1px solid rgba(255,255,255,.18);background:#173342;padding:6px 12px 12px}
+.mobile-menu a{display:flex;align-items:center;gap:9px;padding:12px 8px;border-radius:8px;font-size:16px;font-weight:700;color:#eaf3f4}
+.mobile-menu a svg{width:19px;height:19px;flex:none;opacity:.92}
+.mobile-menu a:hover{background:rgba(255,255,255,.13);color:#ffffff;text-decoration:none}
 @media(max-width:850px){
  .nav-in{padding:8px 12px;gap:8px}
  .nav-links{display:none}
@@ -115,7 +117,7 @@ footer a{color:#bce5e2}
 .ref a{color:var(--teal)}
 
 /* الشريط الثابت لا يغطي عناوين الأقسام عند الانتقال إليها */
-.card,.article,section[id]{scroll-margin-top:78px}
+.card,.article,section[id]{scroll-margin-top:88px}
 
 /* شريط تنبيه PEP أعلى الصفحة */
 .pep-bar{background:#8a1c1c;color:#fff}
@@ -250,11 +252,11 @@ nav#toc.expanded .toc-toggle svg{transform:rotate(180deg)}
 @media (prefers-color-scheme: dark){
  html{color-scheme:dark}
  body{background:#0e191d;color:#dbe7ea}
- .navbar,.mobile-menu{background:#12232a;border-color:#22383f}
- .nav-brand{color:#7fd0d3}
+ .navbar,.mobile-menu{background:#0f1e26;border-color:#0a161c}
+ .nav-brand{color:#ffffff}
  .nav-links a,.nav-icon-btn,.search-results a,nav a{color:#dbe7ea}
  .nav-icon-btn{background:#12232a;border-color:#22383f}
- .nav-search input{background:#12232a;border-color:#22383f;color:#dbe7ea}
+ .nav-search input{background:#ffffff;border-color:transparent;color:#173342}
  .search-results{background:#12232a;border-color:#22383f}
  .search-results a:hover,nav a:hover{background:#173039}
  aside,.card,.article{background:#12232a;border-color:#22383f}
@@ -290,11 +292,11 @@ nav#toc.expanded .toc-toggle svg{transform:rotate(180deg)}
  <div class="nav-in">
   <a class="nav-brand" id="navBrand" href="#top" aria-label="ميريت — العودة إلى أعلى الصفحة">ميريت</a>
   <nav class="nav-links" aria-label="روابط رئيسية">
-   <a href="#hiv">العدوى</a>
-   <a href="#testing">الفحوصات</a>
-   <a href="#prevention">الوقاية</a>
-   <a href="#urgent">الطوارئ</a>
-   <a href="#contact">تواصل معنا</a>
+   <a href="#hiv"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v-9" /><path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z" /><path d="M14.12 3.88 16 2" /><path d="M21 21a4 4 0 0 0-3.81-4" /><path d="M21 5a4 4 0 0 1-3.55 3.97" /><path d="M22 13h-4" /><path d="M3 21a4 4 0 0 1 3.81-4" /><path d="M3 5a4 4 0 0 0 3.55 3.97" /><path d="M6 13H2" /><path d="m8 2 1.88 1.88" /><path d="M9 7.13V6a3 3 0 1 1 6 0v1.13" /></svg><span>العدوى</span></a>
+   <a href="#testing"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18h8" /><path d="M3 22h18" /><path d="M14 22a7 7 0 1 0 0-14h-1" /><path d="M9 14h2" /><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></svg><span>الفحوصات</span></a>
+   <a href="#prevention"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="M9 12h6" /><path d="M12 9v6" /></svg><span>الوقاية</span></a>
+   <a href="#urgent"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg><span>الطوارئ</span></a>
+   <a href="#contact"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg><span>تواصل معنا</span></a>
   </nav>
   <div class="nav-search">
    <input id="navSearch" type="search" placeholder="ابحث باسم العدوى أو العَرَض أو المصطلح الإنجليزي..." aria-label="ابحث في الدليل" role="combobox" aria-expanded="false" aria-controls="searchResults" autocomplete="off">
@@ -304,11 +306,11 @@ nav#toc.expanded .toc-toggle svg{transform:rotate(180deg)}
   <button class="nav-icon-btn" id="menuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileMenu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg></button>
  </div>
  <div class="mobile-menu" id="mobileMenu">
-  <a href="#hiv">العدوى</a>
-  <a href="#testing">الفحوصات</a>
-  <a href="#prevention">الوقاية</a>
-  <a href="#urgent">الطوارئ</a>
-  <a href="#contact">تواصل معنا</a>
+  <a href="#hiv"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v-9" /><path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z" /><path d="M14.12 3.88 16 2" /><path d="M21 21a4 4 0 0 0-3.81-4" /><path d="M21 5a4 4 0 0 1-3.55 3.97" /><path d="M22 13h-4" /><path d="M3 21a4 4 0 0 1 3.81-4" /><path d="M3 5a4 4 0 0 0 3.55 3.97" /><path d="M6 13H2" /><path d="m8 2 1.88 1.88" /><path d="M9 7.13V6a3 3 0 1 1 6 0v1.13" /></svg><span>العدوى</span></a>
+  <a href="#testing"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18h8" /><path d="M3 22h18" /><path d="M14 22a7 7 0 1 0 0-14h-1" /><path d="M9 14h2" /><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></svg><span>الفحوصات</span></a>
+  <a href="#prevention"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="M9 12h6" /><path d="M12 9v6" /></svg><span>الوقاية</span></a>
+  <a href="#urgent"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg><span>الطوارئ</span></a>
+  <a href="#contact"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg><span>تواصل معنا</span></a>
  </div>
 </header>
 <header>
