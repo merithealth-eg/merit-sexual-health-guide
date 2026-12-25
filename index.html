@@ -42,8 +42,53 @@ footer a{color:#bce5e2}
 .article{scroll-margin-top:16px}
 .article h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .tagtype{font-size:12px;background:var(--teal2);color:#15565c;padding:2px 9px;border-radius:999px}
+
+/* أيقونة التواصل العائمة - واتساب */
+.wa-float{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  z-index:9999;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  text-decoration:none;
+}
+.wa-float:hover{text-decoration:none}
+.wa-label{
+  background:#173342;
+  color:#ffffff;
+  font-size:13px;
+  font-weight:700;
+  padding:4px 12px;
+  border-radius:999px;
+  box-shadow:0 3px 10px rgba(0,0,0,0.2);
+  white-space:nowrap;
+}
+.wa-circle{
+  width:58px;
+  height:58px;
+  background:#25D366;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 4px 14px rgba(37,211,102,0.45);
+  transition:transform 0.2s ease, box-shadow 0.2s ease;
+}
+.wa-float:hover .wa-circle{
+  transform:scale(1.08);
+  box-shadow:0 6px 18px rgba(37,211,102,0.6);
+}
+.wa-circle svg{
+  width:32px;
+  height:32px;
+  fill:#ffffff;
+}
+
 @media(max-width:850px){main{grid-template-columns:1fr}aside{position:static;max-height:none}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.card,.article{padding:17px}}
-@media(max-width:480px){nav{grid-template-columns:1fr 1fr}.searchbox button{padding:7px 10px}}
+@media(max-width:480px){nav{grid-template-columns:1fr 1fr}.searchbox button{padding:7px 10px}.wa-float{bottom:15px;right:15px}.wa-circle{width:52px;height:52px}.wa-circle svg{width:28px;height:28px}}
 </style>
 </head>
 <body>
@@ -230,7 +275,23 @@ footer a{color:#bce5e2}
 </section>
 </main>
 </div>
-<footer><div class="wrap"><strong>مبادرة ميريت</strong><p>هذا الموقع مادة تثقيفية أولية. لا يُستخدم للتشخيص الذاتي أو لوصف العلاج. في حالة الطوارئ أو التعرض الحديث، اطلب الرعاية الطبية مباشرة.</p></div></footer>
+<footer><div class="wrap">
+<strong>مبادرة ميريت</strong>
+<p><strong>جميع خدمات الجمعية مجانية بالكامل.</strong> تُقدَّم الخدمات مع الالتزام التام بالسرية وحماية خصوصية المستفيدين، ولا تُشارك بياناتهم أو تفاصيل تواصلهم دون موافقتهم.</p>
+<p>للتواصل: <a href="tel:01155890128" dir="ltr">01155890128</a> | <a href="https://x.com/XERINW1" target="_blank" rel="noopener">X.com/XERINW1</a></p>
+<p>هذا الموقع مادة تثقيفية أولية. لا يُستخدم للتشخيص الذاتي أو لوصف العلاج. في حالة الطوارئ أو التعرض الحديث، اطلب الرعاية الطبية مباشرة.</p>
+</div></footer>
+
+<!-- أيقونة التواصل العائمة - واتساب -->
+<a class="wa-float" href="https://wa.me/201155890128?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%B5%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AC%D9%86%D8%B3%D9%8A%D8%A9" target="_blank" rel="noopener" aria-label="للتواصل عبر واتساب">
+ <span class="wa-label">للتواصل</span>
+ <span class="wa-circle">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+   <path d="M16.004 2.667C8.64 2.667 2.67 8.637 2.67 16c0 2.347.614 4.64 1.78 6.662L2.667 29.333l6.835-1.792A13.275 13.275 0 0 0 16.004 29.333C23.368 29.333 29.337 23.363 29.337 16S23.368 2.667 16.004 2.667zm0 24.21c-2.02 0-3.998-.543-5.724-1.57l-.41-.244-4.056 1.064 1.083-3.953-.267-.424a10.863 10.863 0 0 1-1.663-5.75c0-6.012 4.892-10.903 10.907-10.903 2.912 0 5.65 1.135 7.708 3.194a10.835 10.835 0 0 1 3.193 7.71c0 6.012-4.892 10.876-10.771 10.876zm5.982-8.15c-.328-.164-1.94-.958-2.24-1.067-.3-.11-.52-.164-.738.164-.219.328-.848 1.067-1.04 1.286-.191.219-.383.246-.711.082-.328-.164-1.385-.51-2.638-1.628-.975-.87-1.633-1.943-1.825-2.271-.191-.328-.02-.506.144-.67.147-.147.328-.383.492-.574.164-.191.219-.328.328-.547.11-.219.055-.41-.027-.574-.082-.164-.738-1.778-1.012-2.434-.266-.64-.537-.553-.738-.563l-.629-.011c-.219 0-.574.082-.875.41-.3.328-1.148 1.122-1.148 2.735s1.176 3.173 1.34 3.392c.164.219 2.314 3.533 5.606 4.955.783.338 1.394.54 1.87.691.786.25 1.501.214 2.067.13.63-.094 1.94-.793 2.213-1.56.273-.766.273-1.422.191-1.56-.082-.137-.3-.219-.629-.383z"/>
+  </svg>
+ </span>
+</a>
+
 <script>
 (function(){
  const input=document.getElementById('searchInput');
