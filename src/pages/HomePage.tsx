@@ -101,7 +101,7 @@ export default function HomePage({
             {SITE_CONFIG.initiativeName} · محتوى تثقيفي مجاني وسري
           </div>
 
-          <h1 className="font-brand font-bold text-3xl sm:text-[42px] leading-tight m-0 mb-2">
+          <h1 className="font-brand text-3xl sm:text-[42px] leading-tight m-0 mb-2" style={{ fontFamily: "'Reem Kufi', 'Tajawal', sans-serif", fontWeight: 700 }}>
             {SITE_CONFIG.guideTitle}
           </h1>
 

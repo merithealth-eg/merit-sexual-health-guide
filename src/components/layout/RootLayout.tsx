@@ -2,7 +2,6 @@ import { ReactNode, useCallback, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { PepUrgentBar } from './PepUrgentBar';
 import { Navbar } from './Navbar';
-import { MobileSectionStrip } from './MobileSectionStrip';
 import { MobileNavDrawer } from './MobileNavDrawer';
 import { Footer } from './Footer';
 import { FloatingActions } from './FloatingActions';
@@ -77,12 +76,6 @@ export function RootLayout({
       <Navbar
         onOpenSearch={() => openSearch('')}
         onOpenMenu={() => setMenuOpen(true)}
-      />
-
-      <MobileSectionStrip
-        onOpenTocSheet={() => setTocSheetOpen(true)}
-        activeGuideAnchor={activeGuideAnchor}
-        onSelectGuideAnchor={onSelectGuideAnchor}
       />
 
       <main id="main-content" className="flex-1 min-w-0">

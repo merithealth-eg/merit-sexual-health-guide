@@ -1,18 +1,11 @@
-import { AlertCircle, Phone, TriangleAlert } from 'lucide-react';
+import { FormEvent, useMemo, useState } from 'react';
+import { AlertCircle, Phone, Send, TriangleAlert } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { buildWhatsappUrl } from '../utils/whatsapp';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { Callout } from '../components/guide/Callout';
 import { WhatsAppIcon, XLogoIcon } from '../components/ui/BrandIcons';
-
-const URGENT_ITEMS = [
-  'تعرض محتمل لـ HIV خلال 72 ساعة لتقييم PEP، وكلما أبكر كان أفضل.',
-  'ألم مفاجئ أو شديد في الخصية.',
-  'ألم شديد أسفل البطن، أو حمى مع ألم بالحوض.',
-  'تغير مفاجئ في الرؤية أو السمع، أو صداع شديد مع أعراض عصبية.',
-  'اعتداء جنسي حديث: رعاية عاجلة تشمل PEP والوقاية من التهاب الكبد B ومنع الحمل الطارئ.',
-];
 
 const SOON_ITEMS = [
   'إفرازات غير معتادة.',
@@ -24,11 +17,33 @@ const SOON_ITEMS = [
 ];
 
 export default function UrgentHelpPage() {
+  const [exposureTime, setExposureTime] = useState('');
+  const [customExposureTime, setCustomExposureTime] = useState('');
+  const [protectedSex, setProtectedSex] = useState('');
+  const [wounds, setWounds] = useState('');
+  const [exposureType, setExposureType] = useState('');
+
   usePageMeta({
     title: 'متى أطلب المساعدة الطبية؟',
     description:
       'الحالات العاجلة التي تستدعي التوجه الفوري للرعاية الطبية (بما فيها PEP خلال 72 ساعة)، والحالات التي تستدعي حجز تقييم قريب.',
   });
+
+  const whatsappMessage = useMemo(() => {
+    const questions = [
+      `متى تم التعرض: ${exposureTime === 'أكتب منذ متى حصل التعرض' ? (customExposureTime ? `منذ ${customExposureTime}` : 'لم يذكر المدة') : (exposureTime || 'لم يتم الاختيار')}`,
+      `هل كانت العلاقة محمية: ${protectedSex || 'لم يتم الاختيار'}`,
+      `هل حدثت جروح أو كانت هناك جروح سابقة: ${wounds || 'لم يتم الاختيار'}`,
+      `نوع التعرض: ${exposureType || 'لم يتم الاختيار'}`,
+    ];
+
+    return `مرحباً، أريد استبياناً عاجلاً بخصوص تعرض محتمل لـ HIV\n\n${questions.join('\n')}`;
+  }, [exposureTime, customExposureTime, protectedSex, wounds, exposureType]);
+
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    window.open(buildWhatsappUrl(whatsappMessage), '_blank', 'noopener,noreferrer');
+  };
 
   return (
     <div className="max-w-[960px] mx-auto px-4 py-6 sm:py-8 space-y-7">
@@ -60,11 +75,79 @@ export default function UrgentHelpPage() {
               عاجل (اذهب فوراً)
             </h2>
           </div>
-          <ul className="list-disc ps-6 m-0 space-y-2.5 text-[15px] leading-relaxed text-text">
-            {URGENT_ITEMS.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+          <form onSubmit={handleSubmit} className="space-y-5 text-text">
+            <fieldset className="space-y-2">
+              <legend className="text-sm font-bold mb-1">متى تم التعرض؟</legend>
+              <div className="grid grid-cols-2 gap-2">
+                {['أقل من 12 ساعة', 'خلال 24 ساعة', 'خلال 48 ساعة', 'أكتب منذ متى حصل التعرض'].map((option) => (
+                  <label key={option} className="flex items-start gap-2 rounded-xl border border-urgent-border/30 bg-surface px-3 py-2.5 text-[13.5px] cursor-pointer">
+                    <input
+                      type="radio"
+                      name="exposureTime"
+                      value={option}
+                      checked={exposureTime === option}
+                      onChange={(event) => setExposureTime(event.target.value)}
+                      className="mt-1 accent-primary"
+                    />
+                    <span>{option}</span>
+                  </label>
+                ))}
+              </div>
+              {exposureTime === 'أكتب منذ متى حصل التعرض' && (
+                <input
+                  type="text"
+                  value={customExposureTime}
+                  onChange={(event) => setCustomExposureTime(event.target.value)}
+                  placeholder="مثلاً: منذ 3 أيام"
+                  className="w-full mt-2 rounded-xl border border-border bg-surface px-3 py-2.5 text-sm outline-none focus:border-primary"
+                />
+              )}
+            </fieldset>
+
+            <fieldset className="space-y-2">
+              <legend className="text-sm font-bold mb-1">هل كانت العلاقة محمية؟</legend>
+              <div className="grid grid-cols-2 gap-2">
+                {['نعم', 'لا', 'غير متأكد'].map((option) => (
+                  <label key={option} className="flex items-center gap-2 rounded-xl border border-urgent-border/30 bg-surface px-3 py-2.5 text-[13.5px] cursor-pointer">
+                    <input type="radio" name="protectedSex" value={option} checked={protectedSex === option} onChange={(event) => setProtectedSex(event.target.value)} className="accent-primary" />
+                    <span>{option}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset className="space-y-2">
+              <legend className="text-sm font-bold mb-1">هل حدثت جروح أو كانت هناك جروح سابقة؟</legend>
+              <div className="grid grid-cols-2 gap-2">
+                {['نعم - جروح حديثة', 'نعم - جروح سابقة', 'لا', 'غير متأكد'].map((option) => (
+                  <label key={option} className="flex items-center gap-2 rounded-xl border border-urgent-border/30 bg-surface px-3 py-2.5 text-[13.5px] cursor-pointer">
+                    <input type="radio" name="wounds" value={option} checked={wounds === option} onChange={(event) => setWounds(event.target.value)} className="accent-primary" />
+                    <span>{option}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset className="space-y-2">
+              <legend className="text-sm font-bold mb-1">كيف تم التعرض؟</legend>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {['علاقة جنسية', 'وخز بإبرة أو مشاركة إبرة', 'جرح دموي أو تلامس دم', 'اعتداء جنسي / تعرض غير متفق عليه', 'غير متأكد'].map((option) => (
+                  <label key={option} className="flex items-center gap-2 rounded-xl border border-urgent-border/30 bg-surface px-3 py-2.5 text-[13.5px] cursor-pointer">
+                    <input type="radio" name="exposureType" value={option} checked={exposureType === option} onChange={(event) => setExposureType(event.target.value)} className="accent-primary" />
+                    <span>{option}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <button
+              type="submit"
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-wa-green text-[#052E16] text-sm font-bold shadow-soft transition hover:opacity-95"
+            >
+              <Send className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+              <span>إرسال الإجابات عبر واتساب</span>
+            </button>
+          </form>
         </section>
 
         <section
