@@ -306,6 +306,11 @@ h3[id]{scroll-margin-top:88px}
 section.collapsible.is-collapsed .sec-toggle .chev{transform:rotate(-90deg)}
 section.collapsible.is-collapsed .sec-body{display:none}
 @media(prefers-reduced-motion:reduce){.sec-toggle .chev{transition:none}}
+
+/* ملخص سريع أول كل قسم عدوى */
+.quick-summary{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0 6px}
+.quick-summary p{margin:4px 0;font-size:14.5px}
+.quick-summary strong{color:#174c5b}
 </style>
 </head>
 <body>
@@ -445,6 +450,12 @@ section.collapsible.is-collapsed .sec-body{display:none}
  <section class="collapsible card searchable" id="hiv" data-search="HIV فيروس نقص المناعة البشرية الإيدز AIDS مناعة حمى طفح تضخم غدد تعرق ليلي فقدان وزن PrEP PEP نافذة">
   <h2 class="sec-head"><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11.22C11 9.997 10 9 10 8a2 2 0 0 1 4 0c0 1-.998 2.002-2.01 3.22" /><path d="m12 18 2.57-3.5" /><path d="M6.243 9.016a7 7 0 0 1 11.507-.009" /><path d="M9.35 14.53 12 11.22" /><path d="M9.35 14.53C7.728 12.246 6 10.221 6 7a6 5 0 0 1 12 0c-.005 3.22-1.778 5.235-3.43 7.5l3.557 4.527a1 1 0 0 1-.203 1.43l-1.894 1.36a1 1 0 0 1-1.384-.215L12 18l-2.679 3.593a1 1 0 0 1-1.39.213l-1.865-1.353a1 1 0 0 1-.203-1.422z" /></svg>فيروس نقص المناعة البشرية <span class="tagtype">HIV</span> <span class="cat cat-v">فيروس</span><button class="sec-toggle" type="button" aria-expanded="true" aria-controls="body-hiv" aria-label="فتح أو إغلاق القسم"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
   <div class="sec-body" id="body-hiv">
+   <div class="quick-summary">
+    <p><strong>الأعراض:</strong> قد لا تظهر أعراض لسنوات؛ وقد تظهر بعد أسابيع من العدوى أعراض تشبه الإنفلونزا مثل الحمى والطفح وتضخم الغدد.</p>
+    <p><strong>الفحص:</strong> تحليل دم، وتختلف فترة النافذة حسب نوع الاختبار: نحو 10–33 يوماً لاختبار NAT، و18–90 يوماً للاختبار السريع من الإصبع.</p>
+    <p><strong>العلاج:</strong> غير مذكور في هذا القسم.</p>
+    <p><strong>اللقاح:</strong> غير مذكور في هذا القسم؛ الوقاية المذكورة هنا هي PrEP وPEP.</p>
+   </div>
   <div class="card-actions">
    <button class="mini" type="button" data-share="hiv" aria-label="مشاركة رابط قسم hiv"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg> مشاركة</button>
    <button class="mini" type="button" data-copy="HIV — NAT أو مستضد/أجسام مضادة" aria-label="نسخ اسم التحليل"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> نسخ اسم التحليل</button>
@@ -474,6 +485,12 @@ section.collapsible.is-collapsed .sec-body{display:none}
  <section class="collapsible article searchable" id="hbv" data-search="التهاب الكبد B HBV فيروس بي أعراض اصفرار يرقان بول داكن براز فاتح غثيان قيء ألم بطن تعب مفاصل حمى لقاح">
   <h2 class="sec-head"><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg>التهاب الكبد الفيروسي B <span class="tagtype">HBV</span> <span class="cat cat-v">فيروس</span><button class="sec-toggle" type="button" aria-expanded="true" aria-controls="body-hbv" aria-label="فتح أو إغلاق القسم"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
   <div class="sec-body" id="body-hbv">
+   <div class="quick-summary">
+    <p><strong>الأعراض:</strong> كثير من المصابين لا تظهر عليهم أعراض؛ وإذا ظهرت فقد تشمل اصفرار العينين وبولاً داكناً وإرهاقاً وغثياناً وألماً في البطن.</p>
+    <p><strong>الفحص:</strong> تحليل دم مناسب، مع مؤشرات مثل HBsAg وanti-HBc وanti-HBs لتحديد حالة العدوى والمناعة.</p>
+    <p><strong>العلاج:</strong> غير مذكور في هذا القسم.</p>
+    <p><strong>اللقاح:</strong> لقاح التهاب الكبد B هو الوسيلة الأساسية للوقاية، ويُعطى على جرعات وفق جدول يحدده مقدم الرعاية الصحية.</p>
+   </div>
   <div class="card-actions">
    <button class="mini" type="button" data-share="hbv" aria-label="مشاركة رابط قسم hbv"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg> مشاركة</button>
    <button class="mini" type="button" data-copy="HBsAg و anti-HBc و anti-HBs" aria-label="نسخ اسم التحليل"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> نسخ اسم التحليل</button>
@@ -490,6 +507,12 @@ section.collapsible.is-collapsed .sec-body{display:none}
  <section class="collapsible article searchable" id="hcv" data-search="التهاب الكبد C فيروس سي HCV أعراض تعب غثيان ألم بطن بول داكن براز فاتح يرقان دم مشاركة إبر">
   <h2 class="sec-head"><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg>التهاب الكبد الفيروسي C <span class="tagtype">HCV</span> <span class="cat cat-v">فيروس</span><button class="sec-toggle" type="button" aria-expanded="true" aria-controls="body-hcv" aria-label="فتح أو إغلاق القسم"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
   <div class="sec-body" id="body-hcv">
+   <div class="quick-summary">
+    <p><strong>الأعراض:</strong> غالبية المصابين لا يشعرون بأعراض لسنوات؛ وعند ظهورها قد تشمل إرهاقاً وغثياناً وألم بطن واصفرار الجلد والعينين.</p>
+    <p><strong>الفحص:</strong> يبدأ بالأجسام المضادة Anti-HCV، وإذا كانت إيجابية يُستخدم تحليل HCV RNA لمعرفة وجود عدوى نشطة.</p>
+    <p><strong>العلاج:</strong> علاجات فموية حديثة تشفي أكثر من 95% من الحالات في كثير من السياقات.</p>
+    <p><strong>اللقاح:</strong> لا يوجد لقاح معتمد لفيروس C حتى الآن.</p>
+   </div>
   <div class="card-actions">
    <button class="mini" type="button" data-share="hcv" aria-label="مشاركة رابط قسم hcv"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg> مشاركة</button>
    <button class="mini" type="button" data-copy="Anti-HCV ثم HCV RNA" aria-label="نسخ اسم التحليل"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> نسخ اسم التحليل</button>
@@ -506,6 +529,12 @@ section.collapsible.is-collapsed .sec-body{display:none}
  <section class="collapsible article searchable" id="hav" data-search="التهاب الكبد A HAV فيروس أ يرقان غثيان تعب ألم بطن حمى براز فموي لقاح جنس فموي شرجي hepatitis A">
   <h2 class="sec-head"><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg>التهاب الكبد الفيروسي A <span class="tagtype">HAV</span> <span class="cat cat-v">فيروس</span><button class="sec-toggle" type="button" aria-expanded="true" aria-controls="body-hav" aria-label="فتح أو إغلاق القسم"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
   <div class="sec-body" id="body-hav">
+   <div class="quick-summary">
+    <p><strong>الأعراض:</strong> إرهاق وغثيان وألم في البطن وحمى ويرقان وبول داكن؛ والعدوى عادة مؤقتة وتتحسن في أغلب الحالات.</p>
+    <p><strong>الفحص:</strong> غير مذكور في هذا القسم.</p>
+    <p><strong>العلاج:</strong> غير مذكور في هذا القسم.</p>
+    <p><strong>اللقاح:</strong> يوجد لقاح للوقاية من التهاب الكبد A يُعطى وفق التوصيات الصحية.</p>
+   </div>
   <div class="card-actions">
    <button class="mini" type="button" data-share="hav" aria-label="مشاركة رابط قسم hav"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg> مشاركة</button>
   </div>
@@ -523,6 +552,12 @@ section.collapsible.is-collapsed .sec-body{display:none}
  <section class="collapsible article searchable" id="syphilis" data-search="الزهري السفلس Syphilis قرحة غير مؤلمة طفح كف اليد القدم الغدد المرحلة الكامنة أعصاب عين سمع">
   <h2 class="sec-head"><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 2.18a9.9 9.9 0 0 1 3.8 0" /><path d="M17.6 3.71a10 10 0 0 1 2.69 2.7" /><path d="M21.82 10.1a9.9 9.9 0 0 1 0 3.8" /><path d="M20.29 17.6a10 10 0 0 1-2.7 2.69" /><path d="M13.9 21.82a9.9 9.9 0 0 1-3.8 0" /><path d="M6.4 20.29a10 10 0 0 1-2.69-2.7" /><path d="M2.18 13.9a9.9 9.9 0 0 1 0-3.8" /><path d="M3.71 6.4a10 10 0 0 1 2.7-2.69" /><circle cx="12" cy="12" r="1" /></svg>الزهري <span class="tagtype">Syphilis</span> <span class="cat cat-b">بكتيريا</span><button class="sec-toggle" type="button" aria-expanded="true" aria-controls="body-syphilis" aria-label="فتح أو إغلاق القسم"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
   <div class="sec-body" id="body-syphilis">
+   <div class="quick-summary">
+    <p><strong>الأعراض:</strong> قرحة غالباً غير مؤلمة في البداية، ثم طفح قد يظهر على راحتي اليدين وأخمص القدمين؛ والمرحلة الكامنة قد تكون بلا أعراض.</p>
+    <p><strong>الفحص:</strong> تحاليل دم مثل RPR أو VDRL مع اختبار تأكيدي مناسب.</p>
+    <p><strong>العلاج:</strong> البنسلين هو العلاج الأساسي، وتختلف الخطة حسب المرحلة والحمل والحالة الصحية.</p>
+    <p><strong>اللقاح:</strong> غير مذكور في هذا القسم.</p>
+   </div>
   <div class="card-actions">
    <button class="mini" type="button" data-share="syphilis" aria-label="مشاركة رابط قسم syphilis"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg> مشاركة</button>
    <button class="mini" type="button" data-copy="RPR أو VDRL مع اختبار تأكيدي" aria-label="نسخ اسم التحليل"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> نسخ اسم التحليل</button>
@@ -539,6 +574,12 @@ section.collapsible.is-collapsed .sec-body{display:none}
  <section class="collapsible article searchable" id="hpv" data-search="HPV فيروس الورم الحليمي البشري السنط الثآليل التناسلية قرنبيط حبوب زوائد لقاح جارداسيل Gardasil سرطان عنق الرحم">
   <h2 class="sec-head"><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 16 1.5 1.5" /><path d="m14 8-1.5-1.5" /><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993" /><path d="m16.5 10.5 1 1" /><path d="m17 6-2.891-2.891" /><path d="M2 15c6.667-6 13.333 0 20-6" /><path d="m20 9 .891.891" /><path d="M3.109 14.109 4 15" /><path d="m6.5 12.5 1 1" /><path d="m7 18 2.891 2.891" /><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993" /></svg>فيروس الورم الحليمي البشري <span class="tagtype">HPV</span> <span class="cat cat-v">فيروس</span><button class="sec-toggle" type="button" aria-expanded="true" aria-controls="body-hpv" aria-label="فتح أو إغلاق القسم"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
   <div class="sec-body" id="body-hpv">
+   <div class="quick-summary">
+    <p><strong>الأعراض:</strong> غالبية الإصابات بلا أعراض؛ وقد تظهر ثآليل تناسلية، وبعض الأنواع عالية الخطورة قد تتطور إلى سرطانات.</p>
+    <p><strong>الفحص:</strong> لا يوجد اختبار واحد معتمد للكشف عن جميع الأنواع؛ وتُستخدم فحوصات عنق الرحم وفق العمر والإرشادات المحلية.</p>
+    <p><strong>العلاج:</strong> لا يوجد دواء يزيل الفيروس مباشرة؛ وتُعالج الثآليل بالتبريد أو الكي أو أدوية موضعية يصفها الطبيب.</p>
+    <p><strong>اللقاح:</strong> اللقاح مثل Gardasil 9 يقي من أنواع مهمة من HPV، لكنه لا يعالج عدوى موجودة.</p>
+   </div>
   <div class="card-actions">
    <button class="mini" type="button" data-share="hpv" aria-label="مشاركة رابط قسم hpv"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg> مشاركة</button>
    <button class="mini" type="button" data-copy="فحوصات عنق الرحم وفق العمر والإرشادات" aria-label="نسخ اسم التحليل"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> نسخ اسم التحليل</button>
@@ -554,6 +595,12 @@ section.collapsible.is-collapsed .sec-body{display:none}
  <section class="collapsible article searchable" id="herpes" data-search="الهربس HSV herpes simplex هربس فموي تناسلي قرح فقاعات بثور ألم حكة حرقان وخز حرارة غدد">
   <h2 class="sec-head"><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /><circle cx="12" cy="12" r="10" /></svg>الهربس البسيط <span class="tagtype">HSV-1 / HSV-2</span> <span class="cat cat-v">فيروس</span><button class="sec-toggle" type="button" aria-expanded="true" aria-controls="body-herpes" aria-label="فتح أو إغلاق القسم"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
   <div class="sec-body" id="body-herpes">
+   <div class="quick-summary">
+    <p><strong>الأعراض:</strong> فقاعات صغيرة متجمعة ومؤلمة تتحول إلى تقرحات، وقد تتكرر النوبات؛ وكثير من المصابين لا تظهر لديهم أعراض واضحة.</p>
+    <p><strong>الفحص:</strong> الفحص السريري، ومسحة PCR من قرحة أو فقاعة نشطة من أهم وسائل تأكيد التشخيص.</p>
+    <p><strong>العلاج:</strong> مضادات فيروسية مثل acyclovir أو valacyclovir تقلل مدة النوبة وتكرارها، لكنها لا تزيل الفيروس نهائياً.</p>
+    <p><strong>اللقاح:</strong> غير مذكور في هذا القسم.</p>
+   </div>
   <div class="card-actions">
    <button class="mini" type="button" data-share="herpes" aria-label="مشاركة رابط قسم herpes"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg> مشاركة</button>
    <button class="mini" type="button" data-copy="مسحة PCR من قرحة نشطة" aria-label="نسخ اسم التحليل"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> نسخ اسم التحليل</button>
@@ -571,6 +618,12 @@ section.collapsible.is-collapsed .sec-body{display:none}
  <section class="collapsible article searchable" id="mpox" data-search="جدري القرود Mpox monkeypox طفح بثور حويصلات حمى تضخم الغدد الليمفاوية تلامس جلدي حميم لقاح rash">
   <h2 class="sec-head"><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /><circle cx="12" cy="12" r="10" /></svg>جدري القرود <span class="tagtype">Mpox</span> <span class="cat cat-v">فيروس</span><button class="sec-toggle" type="button" aria-expanded="true" aria-controls="body-mpox" aria-label="فتح أو إغلاق القسم"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
   <div class="sec-body" id="body-mpox">
+   <div class="quick-summary">
+    <p><strong>الأعراض:</strong> طفح يبدأ غالباً في موضع التلامس ثم ينتشر ويتحول إلى بثور، مع حمى وتضخم الغدد الليمفاوية وصداع وآلام في العضلات.</p>
+    <p><strong>الفحص:</strong> غير مذكور في هذا القسم.</p>
+    <p><strong>العلاج:</strong> علاج داعم للتعامل مع الألم والحمى يحدده الطبيب، مع رعاية خاصة في الحالات الشديدة.</p>
+    <p><strong>اللقاح:</strong> يوجد لقاح يُعطى لمن تنطبق عليه توصيات الصحة العامة.</p>
+   </div>
   <div class="card-actions">
    <button class="mini" type="button" data-share="mpox" aria-label="مشاركة رابط قسم mpox"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg> مشاركة</button>
   </div>
@@ -593,6 +646,12 @@ section.collapsible.is-collapsed .sec-body{display:none}
  <section class="collapsible article searchable" id="chlamydia" data-search="الكلاميديا Chlamydia إفرازات حرقان التبول ألم الخصية ألم الحوض نزيف بين الدورات ألم المستقيم نزيف شرجي">
   <h2 class="sec-head"><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 2.18a9.9 9.9 0 0 1 3.8 0" /><path d="M17.6 3.71a10 10 0 0 1 2.69 2.7" /><path d="M21.82 10.1a9.9 9.9 0 0 1 0 3.8" /><path d="M20.29 17.6a10 10 0 0 1-2.7 2.69" /><path d="M13.9 21.82a9.9 9.9 0 0 1-3.8 0" /><path d="M6.4 20.29a10 10 0 0 1-2.69-2.7" /><path d="M2.18 13.9a9.9 9.9 0 0 1 0-3.8" /><path d="M3.71 6.4a10 10 0 0 1 2.7-2.69" /><circle cx="12" cy="12" r="1" /></svg>الكلاميديا <span class="tagtype">Chlamydia</span> <span class="cat cat-b">بكتيريا</span><button class="sec-toggle" type="button" aria-expanded="true" aria-controls="body-chlamydia" aria-label="فتح أو إغلاق القسم"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
   <div class="sec-body" id="body-chlamydia">
+   <div class="quick-summary">
+    <p><strong>الأعراض:</strong> كثير من المصابين لا تظهر عليهم أعراض؛ وقد تشمل إفرازات وحرقاناً عند التبول وألماً أسفل البطن، وقد تصيب المستقيم أو الحلق.</p>
+    <p><strong>الفحص:</strong> اختبار تضخيم الحمض النووي NAAT من موضع التعرض المحتمل (بول أو مسحة من عنق الرحم أو المستقيم أو الحلق).</p>
+    <p><strong>العلاج:</strong> مضادات حيوية يحددها الطبيب، مع تقييم الشركاء والامتناع عن الجنس حتى إكمال العلاج.</p>
+    <p><strong>اللقاح:</strong> غير مذكور في هذا القسم.</p>
+   </div>
   <div class="card-actions">
    <button class="mini" type="button" data-share="chlamydia" aria-label="مشاركة رابط قسم chlamydia"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg> مشاركة</button>
    <button class="mini" type="button" data-copy="NAAT من موضع التعرض" aria-label="نسخ اسم التحليل"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> نسخ اسم التحليل</button>
@@ -608,6 +667,12 @@ section.collapsible.is-collapsed .sec-body{display:none}
  <section class="collapsible article searchable" id="gonorrhea" data-search="السيلان Gonorrhea نيسيريا إفرازات صديدية صفراء خضراء حرقان البول الخصية الحوض نزيف شرجي ألم حلق عين">
   <h2 class="sec-head"><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 2.18a9.9 9.9 0 0 1 3.8 0" /><path d="M17.6 3.71a10 10 0 0 1 2.69 2.7" /><path d="M21.82 10.1a9.9 9.9 0 0 1 0 3.8" /><path d="M20.29 17.6a10 10 0 0 1-2.7 2.69" /><path d="M13.9 21.82a9.9 9.9 0 0 1-3.8 0" /><path d="M6.4 20.29a10 10 0 0 1-2.69-2.7" /><path d="M2.18 13.9a9.9 9.9 0 0 1 0-3.8" /><path d="M3.71 6.4a10 10 0 0 1 2.7-2.69" /><circle cx="12" cy="12" r="1" /></svg>السيلان <span class="tagtype">Gonorrhea</span> <span class="cat cat-b">بكتيريا</span><button class="sec-toggle" type="button" aria-expanded="true" aria-controls="body-gonorrhea" aria-label="فتح أو إغلاق القسم"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
   <div class="sec-body" id="body-gonorrhea">
+   <div class="quick-summary">
+    <p><strong>الأعراض:</strong> إفرازات من القضيب أو تغير في الإفرازات المهبلية وحرقان عند التبول، وقد تكون بلا أعراض خصوصاً في الحلق.</p>
+    <p><strong>الفحص:</strong> اختبار NAAT من موضع التعرض المحتمل.</p>
+    <p><strong>العلاج:</strong> يحدده الطبيب وفق أحدث الإرشادات ومقاومة المضادات الحيوية، وقد يلزم فحص الكلاميديا أيضاً.</p>
+    <p><strong>اللقاح:</strong> غير مذكور في هذا القسم.</p>
+   </div>
   <div class="card-actions">
    <button class="mini" type="button" data-share="gonorrhea" aria-label="مشاركة رابط قسم gonorrhea"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg> مشاركة</button>
    <button class="mini" type="button" data-copy="NAAT من موضع التعرض" aria-label="نسخ اسم التحليل"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> نسخ اسم التحليل</button>
@@ -623,6 +688,12 @@ section.collapsible.is-collapsed .sec-body{display:none}
  <section class="collapsible article searchable" id="trich" data-search="التريكوموناس Trichomoniasis طفيلي إفرازات رغوية رائحة سمكية حكة احمرار حرقان البول ألم القذف">
   <h2 class="sec-head"><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v-9" /><path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z" /><path d="M14.12 3.88 16 2" /><path d="M21 21a4 4 0 0 0-3.81-4" /><path d="M21 5a4 4 0 0 1-3.55 3.97" /><path d="M22 13h-4" /><path d="M3 21a4 4 0 0 1 3.81-4" /><path d="M3 5a4 4 0 0 0 3.55 3.97" /><path d="M6 13H2" /><path d="m8 2 1.88 1.88" /><path d="M9 7.13V6a3 3 0 1 1 6 0v1.13" /></svg>التريكوموناس <span class="tagtype">Trichomoniasis</span> <span class="cat cat-p">طفيلي</span><button class="sec-toggle" type="button" aria-expanded="true" aria-controls="body-trich" aria-label="فتح أو إغلاق القسم"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
   <div class="sec-body" id="body-trich">
+   <div class="quick-summary">
+    <p><strong>الأعراض:</strong> إفرازات وحكة وحرقان عند التبول؛ ومعظم المصابين لا تظهر عليهم أعراض.</p>
+    <p><strong>الفحص:</strong> غير مذكور في هذا القسم.</p>
+    <p><strong>العلاج:</strong> دواء مضاد للطفيليات يصفه الطبيب، مع تقييم الشريك أو الشركاء لتجنب إعادة العدوى.</p>
+    <p><strong>اللقاح:</strong> غير مذكور في هذا القسم.</p>
+   </div>
   <div class="card-actions">
    <button class="mini" type="button" data-share="trich" aria-label="مشاركة رابط قسم trich"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg> مشاركة</button>
   </div>
@@ -636,6 +707,12 @@ section.collapsible.is-collapsed .sec-body{display:none}
  <section class="collapsible article searchable" id="mgen" data-search="الميكوبلازما التناسلية Mycoplasma genitalium Mgen إفرازات حرقان التبول نزيف بعد الجنس عنق الرحم مجرى البول">
   <h2 class="sec-head"><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 2.18a9.9 9.9 0 0 1 3.8 0" /><path d="M17.6 3.71a10 10 0 0 1 2.69 2.7" /><path d="M21.82 10.1a9.9 9.9 0 0 1 0 3.8" /><path d="M20.29 17.6a10 10 0 0 1-2.7 2.69" /><path d="M13.9 21.82a9.9 9.9 0 0 1-3.8 0" /><path d="M6.4 20.29a10 10 0 0 1-2.69-2.7" /><path d="M2.18 13.9a9.9 9.9 0 0 1 0-3.8" /><path d="M3.71 6.4a10 10 0 0 1 2.7-2.69" /><circle cx="12" cy="12" r="1" /></svg>الميكوبلازما التناسلية <span class="tagtype">Mycoplasma genitalium</span> <span class="cat cat-b">بكتيريا</span><button class="sec-toggle" type="button" aria-expanded="true" aria-controls="body-mgen" aria-label="فتح أو إغلاق القسم"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
   <div class="sec-body" id="body-mgen">
+   <div class="quick-summary">
+    <p><strong>الأعراض:</strong> إفرازات وحرقان أو ألم عند التبول ونزيف بعد العلاقة وألم بالحوض؛ وكثير من الإصابات بلا أعراض.</p>
+    <p><strong>الفحص:</strong> اختبار جزيئي عند وجود داعٍ طبي.</p>
+    <p><strong>العلاج:</strong> يحدده الطبيب بسبب احتمال المقاومة؛ ولا يُنصح بالعلاج الذاتي.</p>
+    <p><strong>اللقاح:</strong> غير مذكور في هذا القسم.</p>
+   </div>
   <div class="card-actions">
    <button class="mini" type="button" data-share="mgen" aria-label="مشاركة رابط قسم mgen"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg> مشاركة</button>
    <button class="mini" type="button" data-copy="اختبار جزيئي للميكوبلازما التناسلية" aria-label="نسخ اسم التحليل"><svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> نسخ اسم التحليل</button>
@@ -650,6 +727,12 @@ section.collapsible.is-collapsed .sec-body{display:none}
  <section class="collapsible article searchable" id="other" data-search="عدوى أخرى قمل العانة الجرب molluscum contagiosum المليساء chancroid القرحة اللينة LGV lymphogranuloma قرحة تناسلية شرج">
   <h2 class="sec-head">عدوى أخرى قد ترتبط بالتلامس الجنسي<button class="sec-toggle" type="button" aria-expanded="true" aria-controls="body-other" aria-label="فتح أو إغلاق القسم"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
   <div class="sec-body" id="body-other">
+   <div class="quick-summary">
+    <p><strong>الأعراض:</strong> تختلف حسب الحالة: حكة شديدة، أو حبوب صغيرة، أو قرحة مؤلمة.</p>
+    <p><strong>الفحص:</strong> أي قرحة تناسلية تحتاج إلى تقييم طبي؛ فالشكل وحده لا يحدد السبب.</p>
+    <p><strong>العلاج:</strong> مستحضر مخصص أو مضاد حيوي أو علاج متزامن للمخالطين، بحسب الحالة.</p>
+    <p><strong>اللقاح:</strong> غير مذكور في هذا القسم.</p>
+   </div>
   <h3>قمل العانة</h3><p>حشرات صغيرة تعيش في شعر العانة وقد تنتقل بالتلامس الجسدي الحميم أو مشاركة الملابس والفراش أحياناً. أبرز الأعراض حكة شديدة، ووجود حشرات أو بيض صغير ملتصق بالشعر. يحتاج العلاج إلى مستحضر مخصص وتنظيف الملابس والفراش وفق إرشادات الصيدلي أو الطبيب.</p>
   <h3>الجرب</h3><p>ينتج عن عثّ صغير يخترق الطبقة السطحية من الجلد. ينتقل غالباً عبر تلامس جلدي مباشر ومطول، وقد يحدث أثناء العلاقة الجنسية. يسبب حكة شديدة تزداد ليلاً، وطفحاً أو خطوطاً دقيقة بين الأصابع أو حول الرسغ والخصر والأعضاء التناسلية. يحتاج المصاب والمخالطون القريبون إلى تقييم وعلاج متزامن.</p>
   <h3>المليساء المعدية</h3><p>عدوى فيروسية جلدية تسبب حبوباً صغيرة مستديرة وملساء، غالباً لها انخفاض مركزي. قد تنتقل بالتلامس الجلدي المباشر، بما في ذلك التلامس الجنسي، لكنها ليست محصورة في الانتقال الجنسي.</p>
@@ -665,6 +748,12 @@ section.collapsible.is-collapsed .sec-body{display:none}
  <section class="collapsible card searchable" id="similar" data-search="الالتهاب البكتيري المهبلي BV bacterial vaginosis داء المبيضات candida فطريات التهاب المسالك البولية UTI حرقان إفرازات ليست منقولة جنسيا thrush">
   <h2 class="sec-head">حالات تشبه العدوى المنقولة جنسياً<button class="sec-toggle" type="button" aria-expanded="true" aria-controls="body-similar" aria-label="فتح أو إغلاق القسم"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
   <div class="sec-body" id="body-similar">
+   <div class="quick-summary">
+    <p><strong>الأعراض:</strong> إفرازات أو حكة أو حرقان عند التبول أو ألم أسفل البطن.</p>
+    <p><strong>الفحص:</strong> تقييم طبي.</p>
+    <p><strong>العلاج:</strong> مضاد حيوي أو مضاد فطري يحدده الطبيب.</p>
+    <p><strong>اللقاح:</strong> غير مذكور في هذا القسم.</p>
+   </div>
   <p>بعض الحالات التي تشبه أعراض العدوى المنقولة جنسياً ليست بالضرورة عدوى منقولة جنسياً، لكنها قد تحتاج إلى تقييم وعلاج.</p>
   <h3>الالتهاب البكتيري المهبلي <span class="tagtype">BV</span></h3>
   <p>اختلال في توازن البكتيريا الطبيعية في المهبل، يسبب إفرازات رقيقة برائحة ملحوظة، خصوصاً بعد العلاقة، وقد يصاحبه حكة. لا يُعد عدوى منقولة جنسياً بالمعنى التقليدي، لكن النشاط الجنسي من العوامل المرتبطة به، ويحتاج إلى علاج يحدده الطبيب.</p>
@@ -898,6 +987,15 @@ section.collapsible.is-collapsed .sec-body{display:none}
   const sec=document.getElementById(id);
   if(sec&&sec.classList.contains('collapsible')){setOpen(sec,true);}
  }
+ function openAndScroll(id){
+  const sec=document.getElementById(id);
+  if(!sec){return;}
+  if(sec.classList.contains('collapsible')){
+   const was=sec.classList.contains('is-collapsed');
+   setOpen(sec,true);
+   if(was){requestAnimationFrame(function(){sec.scrollIntoView({block:'start',behavior:'auto'});});}
+  }
+ }
  collapsibles.forEach(function(sec){
   const head=sec.querySelector('.sec-head');
   setOpen(sec,false);
@@ -914,8 +1012,8 @@ section.collapsible.is-collapsed .sec-body{display:none}
   const id=(a.getAttribute('href')||'').slice(1);
   if(id){openById(decodeURIComponent(id));}
  });
- window.addEventListener('hashchange',function(){openById(decodeURIComponent(location.hash.slice(1)));});
- if(location.hash.length>1){openById(decodeURIComponent(location.hash.slice(1)));}
+ window.addEventListener('hashchange',function(){openAndScroll(decodeURIComponent(location.hash.slice(1)));});
+ if(location.hash.length>1){openAndScroll(decodeURIComponent(location.hash.slice(1)));}
 
  /* زر العودة إلى الأعلى */
  const toTop=document.getElementById('toTop');
