@@ -5,12 +5,15 @@ import {
   BookCheck,
   BookOpen,
   Bug,
+  Clock,
   HeartPulse,
   MessageCircle,
   Microscope,
   Search,
   ShieldPlus,
   Syringe,
+  TestTube,
+  Thermometer,
   TriangleAlert,
 } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
@@ -168,6 +171,33 @@ export default function HomePage({
               {SITE_CONFIG.lastMedicalReview || 'لم تتم بعد'}
             </span>
           </div>
+        </div>
+      </section>
+
+      {/* Three top entry buttons: اتعرضت من قريب / عندي أعراض / عايز أفحص */}
+      <section className="max-w-[1200px] mx-auto px-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <Link
+            to="/urgent"
+            className="flex items-center justify-center gap-2.5 px-5 py-4 rounded-2xl bg-[#A3271F] text-white font-bold text-[15px] shadow-soft transition hover:opacity-95"
+          >
+            <Clock className="w-5 h-5 shrink-0" strokeWidth={2} aria-hidden="true" />
+            <span>اتعرضت من قريب</span>
+          </Link>
+          <Link
+            to="/guide"
+            className="flex items-center justify-center gap-2.5 px-5 py-4 rounded-2xl bg-[#8A5A13] text-white font-bold text-[15px] shadow-soft transition hover:opacity-95"
+          >
+            <Thermometer className="w-5 h-5 shrink-0" strokeWidth={2} aria-hidden="true" />
+            <span>عندي أعراض</span>
+          </Link>
+          <Link
+            to="/testing"
+            className="flex items-center justify-center gap-2.5 px-5 py-4 rounded-2xl bg-[#0F4F53] text-white font-bold text-[15px] shadow-soft transition hover:opacity-95"
+          >
+            <TestTube className="w-5 h-5 shrink-0" strokeWidth={2} aria-hidden="true" />
+            <span>عايز أفحص</span>
+          </Link>
         </div>
       </section>
 
