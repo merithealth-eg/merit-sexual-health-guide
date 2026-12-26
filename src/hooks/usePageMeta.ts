@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { SITE_CONFIG } from '../config/siteConfig';
+import { useI18n } from '../i18n/I18nProvider';
 
 interface PageMeta {
   title: string;
@@ -7,10 +8,11 @@ interface PageMeta {
 }
 
 export function usePageMeta({ title, description }: PageMeta) {
+  const { t, lang } = useI18n();
   useEffect(() => {
-    document.title = title
-      ? `${title} | ${SITE_CONFIG.initiativeName}`
-      : `${SITE_CONFIG.guideTitle} | ${SITE_CONFIG.initiativeName}`;
+    const initiative = t('site.initiativeName', SITE_CONFIG.initiativeName);
+    const guideTitle = t('site.guideTitle', SITE_CONFIG.guideTitle);
+    document.title = title ? `${title} | ${initiative}` : `${guideTitle} | ${initiative}`;
 
     if (description) {
       let meta = document.querySelector('meta[name="description"]');
@@ -21,5 +23,5 @@ export function usePageMeta({ title, description }: PageMeta) {
       }
       meta.setAttribute('content', description);
     }
-  }, [title, description]);
+  }, [title, description, t, lang]);
 }
