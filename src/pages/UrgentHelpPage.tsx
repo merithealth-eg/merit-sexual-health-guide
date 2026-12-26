@@ -104,7 +104,7 @@ export default function UrgentHelpPage() {
             <fieldset className="space-y-2">
               <legend className="text-sm font-bold mb-1">متى تم التعرض؟</legend>
               <div className="grid grid-cols-2 gap-2">
-                {['أقل من 12 ساعة', 'خلال 24 ساعة', 'خلال 48 ساعة', 'أكتب منذ متى حصل التعرض'].map((option) => (
+                {['خلال 24 ساعة', '24–48 ساعة', '48–72 ساعة', 'أكثر من 72 ساعة', 'أكتب منذ متى حصل التعرض'].map((option) => (
                   <label key={option} className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-3.5 text-[14px] cursor-pointer transition shadow-sm ${exposureTime === option ? 'border-primary bg-accent-soft text-primary font-bold' : 'border-border bg-surface text-text hover:border-primary/60 hover:bg-surface-muted'}`}>
                     <input
                       type="radio"
@@ -164,6 +164,21 @@ export default function UrgentHelpPage() {
                 ))}
               </div>
             </fieldset>
+
+            {['خلال 24 ساعة', '24–48 ساعة', '48–72 ساعة'].includes(exposureTime) && (
+              <p className="m-0 rounded-xl border border-urgent-border bg-urgent-soft px-4 py-3 text-[14px] font-bold text-urgent-text">
+                توجّه فوراً لأقرب خدمة طبية لتقييم PEP، ولا تنتظر الرد على واتساب.
+              </p>
+            )}
+            {exposureTime === 'أكثر من 72 ساعة' && (
+              <p className="m-0 rounded-xl border border-note-border bg-note-bg px-4 py-3 text-[14px] font-bold text-note-text">
+                فات وقت PEP، لكن راجع طبيباً لتحديد مواعيد الفحص.
+              </p>
+            )}
+
+            <p className="m-0 text-[12.5px] text-text-subtle leading-relaxed">
+              إجاباتك لا تُحفظ على الموقع؛ تُرسل عبر واتساب، الذي يُظهر رقم هاتفك للمبادرة.
+            </p>
 
             <button
               type="submit"
