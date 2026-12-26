@@ -1,10 +1,23 @@
 import { NavLink } from 'react-router-dom';
 import { MOBILE_FLOAT_NAV_ITEMS } from '../../config/navigation';
+import { useI18n } from '../../i18n/I18nProvider';
+
+const NAV_LABEL_KEYS: Record<string, string> = {
+  '/': 'nav.home',
+  '/guide': 'nav.guide',
+  '/testing': 'nav.testing',
+  '/prevention': 'nav.prevention',
+  '/urgent': 'nav.urgent',
+  '/contact': 'nav.contact',
+  '/about': 'nav.about',
+};
 
 export function MobileSectionStrip() {
+  const { t } = useI18n();
+
   return (
     <nav
-      aria-label="التنقل السريع"
+      aria-label={t('strip.label', 'التنقل السريع')}
       className="lg:hidden sticky top-[60px] z-30 border-b border-border bg-bg/95 backdrop-blur-md"
     >
       <div className="grid grid-cols-4 h-[44px]">
@@ -23,7 +36,7 @@ export function MobileSectionStrip() {
               }`
             }
           >
-            {item.shortLabel || item.label}
+            {t(NAV_LABEL_KEYS[item.to] ?? item.to, item.shortLabel || item.label)}
           </NavLink>
         ))}
       </div>

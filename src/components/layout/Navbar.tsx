@@ -4,6 +4,18 @@ import { TOP_NAV_ITEMS } from '../../config/navigation';
 import { BrandLogo } from '../ui/BrandLogo';
 import { ThemeToggle } from '../ui/ThemeToggle';
 import { QuickExitButton } from '../ui/QuickExitButton';
+import { LanguageSwitcher } from '../ui/LanguageSwitcher';
+import { useI18n } from '../../i18n/I18nProvider';
+
+const NAV_LABEL_KEYS: Record<string, string> = {
+  '/': 'nav.home',
+  '/guide': 'nav.guide',
+  '/testing': 'nav.testing',
+  '/prevention': 'nav.prevention',
+  '/urgent': 'nav.urgent',
+  '/contact': 'nav.contact',
+  '/about': 'nav.about',
+};
 
 interface NavbarProps {
   onOpenSearch: () => void;
@@ -11,6 +23,8 @@ interface NavbarProps {
 }
 
 export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
+  const { t } = useI18n();
+
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur-md">
       <div className="max-w-[1200px] mx-auto px-3 sm:px-4 h-[60px] lg:h-[68px] grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-3">
@@ -19,14 +33,14 @@ export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
           <button
             type="button"
             onClick={onOpenMenu}
-            aria-label="فتح القائمة"
+            aria-label={t('nav.openMenu', 'فتح القائمة')}
             className="lg:hidden w-10 h-10 rounded-xl inline-flex items-center justify-center text-text hover:bg-surface-muted transition shrink-0"
           >
             <Menu className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
           </button>
 
           <nav
-          aria-label="التنقل الرئيسي"
+          aria-label={t('nav.mainNav', 'التنقل الرئيسي')}
           className="hidden lg:flex items-center gap-0.5 xl:gap-1 overflow-x-auto no-scrollbar h-full min-w-0 px-0.5"
         >
           {TOP_NAV_ITEMS.map((item) => (
@@ -46,7 +60,7 @@ export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
                 }`
               }
             >
-              {item.label}
+              {t(NAV_LABEL_KEYS[item.to] ?? item.to, item.label)}
             </NavLink>
           ))}
           </nav>
@@ -61,16 +75,16 @@ export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
         <div className="flex items-center justify-end gap-1 sm:gap-1.5 min-w-0">
           <NavLink
             to="/about"
-            aria-label="من نحن"
-            title="من نحن"
+            aria-label={t('nav.about', 'من نحن')}
+            title={t('nav.about', 'من نحن')}
             className="hidden sm:inline-flex xl:hidden w-10 h-10 rounded-xl items-center justify-center text-text-muted hover:text-text hover:bg-surface-muted transition"
           >
             <Info className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
           </NavLink>
           <NavLink
             to="/contact"
-            aria-label="تواصل معنا"
-            title="تواصل معنا"
+            aria-label={t('nav.contact', 'تواصل معنا')}
+            title={t('nav.contact', 'تواصل معنا')}
             className="hidden sm:inline-flex xl:hidden w-10 h-10 rounded-xl items-center justify-center text-primary hover:bg-accent-soft transition"
           >
             <MessageCircle className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
@@ -79,15 +93,17 @@ export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
           <button
             type="button"
             onClick={onOpenSearch}
-            aria-label="البحث في الدليل"
+            aria-label={t('nav.search', 'البحث في الدليل')}
             className="inline-flex items-center justify-center gap-2 h-10 px-2.5 lg:px-3.5 rounded-xl border border-border bg-surface text-text-muted hover:text-text hover:border-border-strong text-[13.5px] font-medium transition min-w-[40px]"
           >
             <Search className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
-            <span className="hidden lg:inline">ابحث في الدليل...</span>
+            <span className="hidden lg:inline">{t('nav.searchPlaceholder', 'ابحث في الدليل...')}</span>
             <kbd className="hidden xl:inline-flex items-center px-1.5 py-0.5 text-[11px] font-latin bg-surface-muted border border-border rounded-md text-text-subtle">
               Ctrl+K
             </kbd>
           </button>
+
+          <LanguageSwitcher />
 
           <ThemeToggle />
 

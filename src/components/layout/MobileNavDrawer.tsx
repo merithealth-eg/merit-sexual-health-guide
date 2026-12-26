@@ -16,25 +16,28 @@ import { SITE_CONFIG } from '../../config/siteConfig';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 import { ThemeToggle } from '../ui/ThemeToggle';
 import { QuickExitButton } from '../ui/QuickExitButton';
+import { LanguageSwitcher } from '../ui/LanguageSwitcher';
+import { useI18n } from '../../i18n/I18nProvider';
 
 interface MobileNavDrawerProps {
   open: boolean;
   onClose: () => void;
 }
 
-const DRAWER_LINKS = [
-  { to: '/', label: 'الرئيسية', icon: Home, end: true },
-  { to: '/guide', label: 'دليل العدوى', icon: BookOpen },
-  { to: '/testing', label: 'الفحوصات وفترة النافذة', icon: Microscope },
-  { to: '/prevention', label: 'الوقاية واللقاحات', icon: ShieldPlus },
-  { to: '/urgent', label: 'متى أطلب المساعدة؟ (طوارئ)', icon: TriangleAlert, urgent: true },
-  { to: '/sources', label: 'المراجع الطبية', icon: BookCheck },
-  { to: '/about', label: 'من نحن', icon: Info },
-  { to: '/contact', label: 'تواصل معنا', icon: MessageCircle },
-  { to: '/privacy', label: 'سياسة الخصوصية', icon: Lock },
+const DRAWER_LINKS: { to: string; label: string; icon: typeof Home; end?: boolean; urgent?: boolean; key: string }[] = [
+  { to: '/', label: 'الرئيسية', icon: Home, end: true, key: 'nav.home' },
+  { to: '/guide', label: 'دليل العدوى', icon: BookOpen, key: 'nav.guideFull' },
+  { to: '/testing', label: 'الفحوصات وفترة النافذة', icon: Microscope, key: 'nav.testingFull' },
+  { to: '/prevention', label: 'الوقاية واللقاحات', icon: ShieldPlus, key: 'nav.preventionFull' },
+  { to: '/urgent', label: 'متى أطلب المساعدة؟ (طوارئ)', icon: TriangleAlert, urgent: true, key: 'nav.urgentFull' },
+  { to: '/sources', label: 'المراجع الطبية', icon: BookCheck, key: 'nav.sources' },
+  { to: '/about', label: 'من نحن', icon: Info, key: 'nav.about' },
+  { to: '/contact', label: 'تواصل معنا', icon: MessageCircle, key: 'nav.contact' },
+  { to: '/privacy', label: 'سياسة الخصوصية', icon: Lock, key: 'nav.privacy' },
 ];
 
 export function MobileNavDrawer({ open, onClose }: MobileNavDrawerProps) {
+  const { t } = useI18n();
   useBodyScrollLock(open);
 
   useEffect(() => {
@@ -53,17 +56,17 @@ export function MobileNavDrawer({ open, onClose }: MobileNavDrawerProps) {
       className="fixed inset-0 z-50 flex lg:hidden"
       role="dialog"
       aria-modal="true"
-      aria-label="قائمة التنقل"
+      aria-label={t('nav.menuNavLabel', 'قائمة التنقل')}
     >
       <div className="w-[300px] max-w-[85vw] h-full bg-surface border-e border-border shadow-modal flex flex-col">
         <div className="h-[60px] px-4 border-b border-border flex items-center justify-between">
           <strong className="font-brand font-bold text-xl text-text">
-            {SITE_CONFIG.brandName}
+            {t('site.brandName', SITE_CONFIG.brandName)}
           </strong>
           <button
             type="button"
             onClick={onClose}
-            aria-label="إغلاق القائمة"
+            aria-label={t('nav.closeMenu', 'إغلاق القائمة')}
             className="w-10 h-10 rounded-xl inline-flex items-center justify-center text-text-muted hover:text-text hover:bg-surface-muted transition"
           >
             <X className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
@@ -71,10 +74,10 @@ export function MobileNavDrawer({ open, onClose }: MobileNavDrawerProps) {
         </div>
 
         <nav
-          aria-label="روابط القائمة"
+          aria-label={t('nav.drawerLinks', 'روابط القائمة')}
           className="flex-1 overflow-y-auto thin-scroll py-2 px-2 space-y-0.5"
         >
-          {DRAWER_LINKS.map(({ to, label, icon: Icon, end, urgent }) => (
+          {DRAWER_LINKS.map(({ to, label, icon: Icon, end, urgent, key }) => (
             <NavLink
               key={to}
               to={to}
@@ -93,7 +96,7 @@ export function MobileNavDrawer({ open, onClose }: MobileNavDrawerProps) {
               }
             >
               <Icon className="w-5 h-5 shrink-0" strokeWidth={2} aria-hidden="true" />
-              <span>{label}</span>
+              <span>{t(key, label)}</span>
             </NavLink>
           ))}
         </nav>
@@ -101,20 +104,26 @@ export function MobileNavDrawer({ open, onClose }: MobileNavDrawerProps) {
         <div className="p-4 border-t border-border bg-band space-y-3">
           <div>
             <span className="block text-xs font-bold text-text-muted mb-2">
-              مظهر الموقع
+              {t('nav.theme', 'مظهر الموقع')}
             </span>
             <ThemeToggle variant="segmented" />
           </div>
+          <div>
+            <span className="block text-xs font-bold text-text-muted mb-2">
+              {t('switcher.label', 'اللغة')}
+            </span>
+            <LanguageSwitcher variant="full" />
+          </div>
           <QuickExitButton withLabel />
           <p className="m-0 text-xs text-text-subtle leading-relaxed">
-            جميع خدمات مبادرة ميريت مجانية وبسرية تامة.
+            {t('nav.allFree', 'جميع خدمات مبادرة ميريت مجانية وبسرية تامة.')}
           </p>
         </div>
       </div>
 
       <button
         type="button"
-        aria-label="إغلاق القائمة"
+        aria-label={t('nav.closeMenu', 'إغلاق القائمة')}
         className="flex-1 bg-black/45 cursor-default"
         onClick={onClose}
       />

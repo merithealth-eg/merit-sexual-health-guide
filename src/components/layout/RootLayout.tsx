@@ -9,6 +9,7 @@ import { FloatingActions } from './FloatingActions';
 import { SearchModal } from '../search/SearchModal';
 import { GuideTocSheet } from '../guide/GuideTocSheet';
 import { List } from 'lucide-react';
+import { useI18n } from '../../i18n/I18nProvider';
 
 interface RootLayoutProps {
   children: ReactNode;
@@ -23,6 +24,7 @@ export function RootLayout({
   onSelectGuideAnchor,
   onOpenSearchRef,
 }: RootLayoutProps) {
+  const { t } = useI18n();
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchInitial, setSearchInitial] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -70,7 +72,7 @@ export function RootLayout({
   return (
     <div className="min-h-screen flex flex-col bg-bg text-text">
       <a href="#main-content" className="skip-link">
-        تخطَّ إلى المحتوى الرئيسي
+        {t('root.skip', 'تخطَّ إلى المحتوى الرئيسي')}
       </a>
 
       <PepUrgentBar />
@@ -92,11 +94,11 @@ export function RootLayout({
         <button
           type="button"
           onClick={() => setTocSheetOpen(true)}
-          aria-label="فتح فهرس الدليل"
+          aria-label={t('root.toc', 'فتح فهرس الدليل')}
           className="lg:hidden fixed bottom-24 start-4 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-primary text-primary-ink text-[13px] font-bold shadow-soft"
         >
           <List className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
-          <span>الفهرس</span>
+          <span>{t('root.tocShort', 'الفهرس')}</span>
         </button>
       )}
 
