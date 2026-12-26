@@ -99,8 +99,14 @@ export default function HomePage({
       {/* Friendly Calm Hero */}
       <section className="max-w-[1200px] mx-auto px-4 pt-6 sm:pt-8">
         <div className="hero-gradient rounded-3xl px-6 sm:px-10 py-9 sm:py-12 text-white shadow-soft">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[13px] font-bold mb-5 bg-white/15">
-            {SITE_CONFIG.initiativeName} · محتوى تثقيفي مجاني وسري
+          <div className="text-center mb-6">
+            <p className="font-brand font-extrabold text-[34px] sm:text-[46px] leading-tight m-0">
+              {SITE_CONFIG.brandName}
+            </p>
+            <p className="m-0 mt-1.5 text-[13px] font-bold text-[#CDEAEA]">
+              محتوى تثقيفي مجاني وسري
+            </p>
+            <div className="mx-auto mt-4 h-px w-20 bg-white/25" aria-hidden="true" />
           </div>
 
           <h1 className="font-brand font-extrabold text-3xl sm:text-[42px] leading-[1.55] m-0 mb-2">
