@@ -13,7 +13,7 @@ interface NavbarProps {
 export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur-md">
-      <div className="max-w-[1200px] mx-auto px-3 sm:px-4 h-[60px] lg:h-[68px] grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3">
+      <div className="max-w-[1200px] mx-auto px-3 sm:px-4 h-[60px] lg:h-[68px] grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-3">
         {/* Start side (Right in RTL): Menu button (mobile) + desktop nav tabs */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
           <button
@@ -27,7 +27,7 @@ export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
 
           <nav
           aria-label="التنقل الرئيسي"
-          className="hidden lg:flex items-center gap-1 overflow-x-auto no-scrollbar h-full min-w-0 px-1"
+          className="hidden lg:flex items-center gap-0.5 xl:gap-1 overflow-x-auto no-scrollbar h-full min-w-0 px-0.5"
         >
           {TOP_NAV_ITEMS.map((item) => (
             <NavLink
@@ -35,7 +35,7 @@ export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
               to={item.to}
               end={item.end}
               className={({ isActive }) =>
-                `h-full inline-flex items-center px-3 text-[15px] whitespace-nowrap border-b-[3px] transition ${
+                `h-full inline-flex items-center px-2 xl:px-3 text-[13.5px] xl:text-[15px] whitespace-nowrap border-b-[3px] transition ${
                   isActive
                     ? 'border-primary text-primary font-bold'
                     : item.to === '/urgent'
