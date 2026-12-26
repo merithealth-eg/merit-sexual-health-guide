@@ -137,8 +137,10 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
               ['الفحص', QUICK_SUMMARIES[section.slug].testing],
               [QUICK_SUMMARIES[section.slug].treatmentLabel ?? 'العلاج', QUICK_SUMMARIES[section.slug].treatment],
               ['اللقاح', QUICK_SUMMARIES[section.slug].vaccine],
-            ] as const
-          ).map(([label, value]) => (
+            ] as [string, string | undefined][]
+          )
+            .filter(([, value]) => Boolean(value && value.trim()))
+            .map(([label, value]) => (
             <p key={label} className="m-0">
               <strong className="text-primary font-bold">{label}: </strong>
               <span className="text-text">{value}</span>
