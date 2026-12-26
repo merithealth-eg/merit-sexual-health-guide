@@ -13,22 +13,19 @@ interface NavbarProps {
 export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur-md">
-      <div className="max-w-[1200px] mx-auto px-3 sm:px-4 h-[60px] lg:h-[68px] flex items-center justify-between gap-2 sm:gap-3">
-        {/* Start side (Right in RTL): Menu button (mobile) + BrandLogo */}
-        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+      <div className="max-w-[1200px] mx-auto px-3 sm:px-4 h-[60px] lg:h-[68px] grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3">
+        {/* Start side (Right in RTL): Menu button (mobile) + desktop nav tabs */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
           <button
             type="button"
             onClick={onOpenMenu}
             aria-label="فتح القائمة"
-            className="lg:hidden w-10 h-10 rounded-xl inline-flex items-center justify-center text-text hover:bg-surface-muted transition"
+            className="lg:hidden w-10 h-10 rounded-xl inline-flex items-center justify-center text-text hover:bg-surface-muted transition shrink-0"
           >
             <Menu className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
           </button>
-          <BrandLogo compact />
-        </div>
 
-        {/* Center: Desktop scrollable nav tabs (NO 18-item فهرس inside navbar) */}
-        <nav
+          <nav
           aria-label="التنقل الرئيسي"
           className="hidden lg:flex items-center gap-1 overflow-x-auto no-scrollbar h-full min-w-0 px-1"
         >
@@ -50,10 +47,16 @@ export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
               {item.label}
             </NavLink>
           ))}
-        </nav>
+          </nav>
+        </div>
+
+        {/* Center: wordmark, always centred on desktop and phone */}
+        <div className="justify-self-center shrink-0">
+          <BrandLogo compact />
+        </div>
 
         {/* End side (Left in RTL): Actions */}
-        <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+        <div className="flex items-center justify-end gap-1 sm:gap-1.5 min-w-0">
           <NavLink
             to="/about"
             aria-label="من نحن"
