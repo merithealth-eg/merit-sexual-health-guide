@@ -1,7 +1,9 @@
 import { useMemo } from 'react';
-import { GUIDE_SECTIONS, CATEGORY_META } from '../data/guideSections';
 import { SEARCH_SYNONYMS } from '../data/searchSynonyms';
 import { buildSnippet, normalizeArabic } from '../utils/normalizeArabic';
+import { useContent } from '../i18n/useContent';
+import { useI18n } from '../i18n/I18nProvider';
+import { STATIC_PAGES_EN } from '../i18n/content/en/search';
 
 export interface SearchResult {
   id: string;
@@ -15,14 +17,7 @@ export interface SearchResult {
   isPage?: boolean;
 }
 
-const STATIC_PAGES: {
-  id: string;
-  title: string;
-  subtitle: string;
-  route: string;
-  text: string;
-  keywords: string;
-}[] = [
+const STATIC_PAGES = [
   {
     id: 'testing',
     title: 'الفحص وفترة النافذة',
@@ -76,12 +71,24 @@ const STATIC_PAGES: {
     title: 'من نحن — مبادرة ميريت',
     subtitle: 'صفحة مخصصة',
     route: '/about',
-    text: 'مبادرة ميريت. دليل الصحة الجنسية بلغة مبسطة وبلا وصم.',
+    text: 'مبادرة ميريت. دليل الصحة الجنسية بلغة مبسطة وبلا وصب.',
     keywords: 'من نحن مبادرة ميريت',
   },
 ];
 
-function buildGuideFullText(section: (typeof GUIDE_SECTIONS)[number]): string {
+function buildGuideFullText(section: {
+  summary: string;
+  paragraphs?: string[];
+  transmitYes?: string[];
+  transmitNo?: string[];
+  subsections?: {
+    title: string;
+    paragraphs?: string[];
+    bullets?: string[];
+    note?: { text: string };
+  }[];
+  callout?: { text: string };
+}): string {
   const parts: string[] = [
     section.summary,
     ...(section.paragraphs || []),
@@ -98,47 +105,51 @@ function buildGuideFullText(section: (typeof GUIDE_SECTIONS)[number]): string {
   return parts.join(' ');
 }
 
-const INDEXED_ITEMS = [
-  ...GUIDE_SECTIONS.map((s) => {
-    const fullText = buildGuideFullText(s);
-    const meta = CATEGORY_META[s.category];
-    return {
-      id: s.id,
-      title: s.title,
-      subtitle: meta.label,
-      englishTag: s.englishTag,
-      route: `/guide/${s.slug}`,
-      fullText,
-      titleNorm: normalizeArabic(s.title),
-      tagNorm: normalizeArabic(s.englishTag || ''),
-      keywordsNorm: normalizeArabic(s.searchKeywords),
-      bodyNorm: normalizeArabic(fullText),
-      categoryLabel: meta.label,
-      isPage: false,
-    };
-  }),
-  ...STATIC_PAGES.map((p) => ({
-    id: p.id,
-    title: p.title,
-    subtitle: p.subtitle,
-    englishTag: undefined,
-    route: p.route,
-    fullText: p.text,
-    titleNorm: normalizeArabic(p.title),
-    tagNorm: '',
-    keywordsNorm: normalizeArabic(p.keywords),
-    bodyNorm: normalizeArabic(p.text),
-    categoryLabel: 'صفحة',
-    isPage: true,
-  })),
-];
-
 export function useSearch(query: string): SearchResult[] {
+  const { lang, t } = useI18n();
+  const { guideSections, categoryMeta } = useContent();
+
+  const indexedItems = useMemo(() => {
+    const pageLabel = t('search.pageLabel', 'صفحة');
+    const guideItems = guideSections.map((s) => {
+      const fullText = buildGuideFullText(s);
+      const meta = categoryMeta[s.category];
+      return {
+        id: s.id,
+        title: s.title,
+        subtitle: meta.label,
+        englishTag: s.englishTag,
+        route: `/guide/${s.slug}`,
+        fullText,
+        titleNorm: normalizeArabic(s.title),
+        tagNorm: normalizeArabic(s.englishTag || ''),
+        keywordsNorm: normalizeArabic(s.searchKeywords),
+        bodyNorm: normalizeArabic(fullText),
+        categoryLabel: meta.label,
+        isPage: false,
+      };
+    });
+    const pages = (lang === 'en' ? STATIC_PAGES_EN : STATIC_PAGES).map((p) => ({
+      id: p.id,
+      title: p.title,
+      subtitle: p.subtitle,
+      englishTag: undefined as string | undefined,
+      route: p.route,
+      fullText: p.text,
+      titleNorm: normalizeArabic(p.title),
+      tagNorm: '',
+      keywordsNorm: normalizeArabic(p.keywords),
+      bodyNorm: normalizeArabic(p.text),
+      categoryLabel: pageLabel,
+      isPage: true,
+    }));
+    return [...guideItems, ...pages];
+  }, [guideSections, categoryMeta, lang, t]);
+
   return useMemo(() => {
     const q = normalizeArabic(query);
     if (!q) return [];
 
-    // Find boosted IDs from synonyms
     const boostedIds = new Set<string>();
     SEARCH_SYNONYMS.forEach((syn) => {
       const matched = syn.terms.some((term) => {
@@ -151,7 +162,7 @@ export function useSearch(query: string): SearchResult[] {
     });
 
     const scored: SearchResult[] = [];
-    for (const item of INDEXED_ITEMS) {
+    for (const item of indexedItems) {
       let score = 0;
       if (item.titleNorm === q || item.tagNorm === q) score += 120;
       else if (item.titleNorm.includes(q)) score += 70;
@@ -176,5 +187,5 @@ export function useSearch(query: string): SearchResult[] {
     }
 
     return scored.sort((a, b) => b.score - a.score);
-  }, [query]);
+  }, [query, indexedItems]);
 }
