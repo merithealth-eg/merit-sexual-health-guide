@@ -80,7 +80,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       dir,
       setLang,
       t,
-      hasContent: lang === 'ar' || lang === 'en',
+      hasContent: getLanguage(lang).translated,
     }),
     [lang, dir, setLang, t],
   );
