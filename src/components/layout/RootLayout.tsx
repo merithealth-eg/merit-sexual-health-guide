@@ -8,6 +8,7 @@ import { Footer } from './Footer';
 import { FloatingActions } from './FloatingActions';
 import { SearchModal } from '../search/SearchModal';
 import { GuideTocSheet } from '../guide/GuideTocSheet';
+import { List } from 'lucide-react';
 
 interface RootLayoutProps {
   children: ReactNode;
@@ -86,6 +87,18 @@ export function RootLayout({
       </main>
 
       <Footer />
+
+      {pathname.startsWith('/guide') && (
+        <button
+          type="button"
+          onClick={() => setTocSheetOpen(true)}
+          aria-label="فتح فهرس الدليل"
+          className="lg:hidden fixed bottom-24 start-4 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-primary text-primary-ink text-[13px] font-bold shadow-soft"
+        >
+          <List className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+          <span>الفهرس</span>
+        </button>
+      )}
 
       <FloatingActions />
 
