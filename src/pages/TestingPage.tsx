@@ -61,7 +61,7 @@ export default function TestingPage() {
         </div>
 
         <div className="space-y-3 pt-2">
-          <h3 className="text-base font-bold text-text m-0">اختبار الحمض النووي (NAT) — نوع اختبار مختلف</h3>
+          <h3 className="text-base font-bold text-text m-0">PCR (NAT) — نوع اختبار مختلف</h3>
           <p className="m-0 text-[14px] text-text-muted">
             ليس من تقسيم الأجيال أعلاه، ويُذكر هنا كنوع اختبار مستقل:
           </p>
