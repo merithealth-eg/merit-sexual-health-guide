@@ -1,11 +1,13 @@
 import { Monitor, Moon, Sun } from 'lucide-react';
 import { ThemeMode, useTheme } from '../../hooks/useTheme';
+import { useI18n } from '../../i18n/I18nProvider';
 
 export function ThemeToggle({
   variant = 'icon',
 }: {
   variant?: 'icon' | 'segmented';
 }) {
+  const { t } = useI18n();
   const { mode, resolvedTheme, setMode, toggleTheme } = useTheme();
 
   if (variant === 'segmented') {
@@ -17,7 +19,7 @@ export function ThemeToggle({
     return (
       <div
         role="group"
-        aria-label="اختيار مظهر الموقع"
+        aria-label={t('theme.choose', 'اختيار مظهر الموقع')}
         className="inline-flex rounded-xl border border-border bg-surface-muted p-0.5 gap-0.5 w-full"
       >
         {options.map(({ value, label, icon: Icon }) => {
@@ -35,7 +37,7 @@ export function ThemeToggle({
               }`}
             >
               <Icon className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{label}</span>
+              <span>{t('theme.opt.' + value, label)}</span>
             </button>
           );
         })}
@@ -48,9 +50,13 @@ export function ThemeToggle({
       type="button"
       onClick={toggleTheme}
       aria-label={
-        resolvedTheme === 'dark' ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن'
+        resolvedTheme === 'dark'
+        ? t('theme.toLight', 'التبديل إلى الوضع الفاتح')
+        : t('theme.toDark', 'التبديل إلى الوضع الداكن')
       }
-      title={resolvedTheme === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن'}
+      title={
+        resolvedTheme === 'dark' ? t('theme.light', 'الوضع الفاتح') : t('theme.dark', 'الوضع الداكن')
+      }
       className="w-10 h-10 rounded-xl inline-flex items-center justify-center text-text-muted hover:text-text hover:bg-surface-muted transition"
     >
       {resolvedTheme === 'dark' ? (
