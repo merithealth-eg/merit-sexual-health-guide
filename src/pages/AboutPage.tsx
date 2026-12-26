@@ -32,7 +32,7 @@ export default function AboutPage() {
   usePageMeta({
     title: 'من نحن',
     description:
-      'تعرف على مبادرة ميريت ورسالة علي همام، مؤسس المبادرة، في تقديم دليل الصحة الجنسية مجاناً وبسرية تامة.',
+      'تعرف على مبادرة ميريت ورسالتها في تقديم دليل الصحة الجنسية مجاناً وبسرية تامة.',
   });
 
   return (
@@ -55,10 +55,10 @@ export default function AboutPage() {
       </div>
 
       <section className="merit-card p-6 sm:p-7 space-y-3 text-[15.5px] leading-[1.95] text-text">
-        <h2 className="text-xl font-bold m-0 text-primary">رسالة المؤسس</h2>
+        <h2 className="text-xl font-bold m-0 text-primary">رسالتنا</h2>
         <p className="m-0">
-          قررتُ أنا <strong>{SITE_CONFIG.founderName}</strong>، مؤسس{' '}
-          {SITE_CONFIG.initiativeName}، بعد تلقي أسئلة متكررة حول ماهية العدوى
+          قررنا نحن <strong>{SITE_CONFIG.initiativeName}</strong>، بعد تلقي أسئلة
+          متكررة حول ماهية العدوى
           المنقولة جنسياً وطرق انتقالها والفرق بين العدوى والمرض، إعداد هذا الدليل
           بلغة مبسطة؛ حتى يسهل الوصول إلى المعلومات الصحية وفهمها.
         </p>
