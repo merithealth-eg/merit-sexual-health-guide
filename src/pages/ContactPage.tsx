@@ -72,8 +72,8 @@ export default function ContactPage() {
         </div>
 
         <p className="m-0 text-xs text-text-subtle leading-relaxed">
-          حساب X ({SITE_CONFIG.xHandle}) قيد التأكيد النهائي من إدارة المبادرة.
-          لا يوجد نموذج لإدخال البيانات على هذا الموقع حمايةً لخصوصيتك.
+          لا يُخزَّن أي شيء تكتبه على هذا الموقع؛ استبيان صفحة الطوارئ يُرسل إجاباتك
+          عبر واتساب مباشرة، وواتساب يُظهر رقم هاتفك للمبادرة.
         </p>
       </section>
 
