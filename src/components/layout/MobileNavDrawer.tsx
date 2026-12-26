@@ -73,6 +73,10 @@ export function MobileNavDrawer({ open, onClose }: MobileNavDrawerProps) {
           </button>
         </div>
 
+        <div className="p-3 border-b border-border bg-band">
+          <QuickExitButton withLabel tone="danger" />
+        </div>
+
         <nav
           aria-label={t('nav.drawerLinks', 'روابط القائمة')}
           className="flex-1 overflow-y-auto thin-scroll py-2 px-2 space-y-0.5"
@@ -114,7 +118,6 @@ export function MobileNavDrawer({ open, onClose }: MobileNavDrawerProps) {
             </span>
             <LanguageSwitcher variant="full" />
           </div>
-          <QuickExitButton withLabel />
           <p className="m-0 text-xs text-text-subtle leading-relaxed">
             {t('nav.allFree', 'جميع خدمات مبادرة ميريت مجانية وبسرية تامة.')}
           </p>

@@ -2,7 +2,13 @@ import { LogOut } from 'lucide-react';
 import { SITE_CONFIG } from '../../config/siteConfig';
 import { useI18n } from '../../i18n/I18nProvider';
 
-export function QuickExitButton({ withLabel = false }: { withLabel?: boolean }) {
+export function QuickExitButton({
+  withLabel = false,
+  tone = 'default',
+}: {
+  withLabel?: boolean;
+  tone?: 'default' | 'danger';
+}) {
   const { t } = useI18n();
   const handleExit = () => {
     window.location.replace(SITE_CONFIG.quickExitUrl);
@@ -13,7 +19,11 @@ export function QuickExitButton({ withLabel = false }: { withLabel?: boolean }) 
       <button
         type="button"
         onClick={handleExit}
-        className="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border border-border bg-surface text-text-muted hover:text-urgent-text hover:border-urgent-border text-sm font-bold transition"
+        className={`w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border text-sm font-bold transition ${
+          tone === 'danger'
+            ? 'border-urgent-bg bg-urgent-bg text-white hover:bg-[#9F3935] shadow-soft'
+            : 'border-border bg-surface text-text-muted hover:text-urgent-text hover:border-urgent-border'
+        }`}
       >
         <LogOut className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
         <span>{t('quickExit.label', 'خروج سريع للخصوصية')}</span>
