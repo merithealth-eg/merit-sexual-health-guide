@@ -378,6 +378,10 @@ export const en: StringDict = {
   'about.metaDescription':
     'Learn about the Merit Initiative and its mission to provide a sexual health guide free of charge and in full confidence.',
   'about.kicker': 'About the initiative',
+  'about.missionBody.0':
+    'After receiving repeated questions about what sexually transmitted infections are, how they spread, and the difference between an infection and a disease, the Merit Initiative prepared this guide in simple language, so that health information is easier to reach and understand.',
+  'about.missionBody.1':
+    'This guide aims to provide reliable initial knowledge that helps the reader understand infections, recognise possible symptoms, and know when testing or medical advice is needed, without alarmist language or stigma.',
   'about.mission': 'Our mission',
   'about.values': 'Our core values',
   'about.value.0.title': 'Simplified scientific information',

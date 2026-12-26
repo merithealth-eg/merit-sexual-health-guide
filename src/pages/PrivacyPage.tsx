@@ -60,7 +60,7 @@ export default function PrivacyPage() {
           {t('privacy.title', 'سياسة الخصوصية')}
         </h1>
         <p className="text-[15px] text-text-muted m-0">
-          {SITE_CONFIG.privacySummary}
+          {t('site.privacySummary', SITE_CONFIG.privacySummary)}
         </p>
       </div>
 
