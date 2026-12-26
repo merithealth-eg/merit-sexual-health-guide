@@ -28,6 +28,11 @@ import { QUICK_SUMMARIES_FR } from './fr/quickSummaries';
 import { GENERATION_WINDOWS_FR, HIV_WINDOW_PERIODS_FR, TESTING_METHODS_FR } from './fr/testingData';
 import { SOURCES_FR } from './fr/sources';
 import { MOBILE_GUIDE_CHIPS_FR, TOC_GROUPS_FR } from './fr/navigation';
+import { GUIDE_SECTIONS_ES, CATEGORY_META_ES, SYMPTOM_FILTER_CHIPS_ES } from './es/guideSections';
+import { QUICK_SUMMARIES_ES } from './es/quickSummaries';
+import { GENERATION_WINDOWS_ES, HIV_WINDOW_PERIODS_ES, TESTING_METHODS_ES } from './es/testingData';
+import { SOURCES_ES } from './es/sources';
+import { MOBILE_GUIDE_CHIPS_ES, TOC_GROUPS_ES } from './es/navigation';
 
 export interface ContentBundle {
   guideSections: GuideSection[];
@@ -114,6 +119,19 @@ export const CONTENT_FR: ContentBundle = build(
   MOBILE_GUIDE_CHIPS_FR,
 );
 
+export const CONTENT_ES: ContentBundle = build(
+  GUIDE_SECTIONS_ES,
+  CATEGORY_META_ES,
+  SYMPTOM_FILTER_CHIPS_ES,
+  QUICK_SUMMARIES_ES,
+  HIV_WINDOW_PERIODS_ES,
+  GENERATION_WINDOWS_ES,
+  TESTING_METHODS_ES,
+  SOURCES_ES,
+  TOC_GROUPS_ES,
+  MOBILE_GUIDE_CHIPS_ES,
+);
+
 /**
  * Fill any missing translated piece from the Arabic source. Guide sections,
  * quick summaries and references are matched by slug/id, so a language that has
@@ -140,6 +158,7 @@ function withArabicFallback(bundle: ContentBundle): ContentBundle {
 export function getContent(lang: LangCode): ContentBundle {
   if (lang === 'en') return withArabicFallback(CONTENT_EN);
   if (lang === 'fr') return withArabicFallback(CONTENT_FR);
+  if (lang === 'es') return withArabicFallback(CONTENT_ES);
   return CONTENT_AR;
 }
 

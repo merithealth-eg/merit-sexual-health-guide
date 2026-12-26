@@ -17,7 +17,7 @@ export const LANGUAGES: LanguageMeta[] = [
   { code: 'ar', label: 'العربية', dir: 'rtl', short: 'AR', translated: true },
   { code: 'en', label: 'English', dir: 'ltr', short: 'EN', translated: true },
   { code: 'fr', label: 'Français', dir: 'ltr', short: 'FR', translated: true },
-  { code: 'es', label: 'Español', dir: 'ltr', short: 'ES', translated: false },
+  { code: 'es', label: 'Español', dir: 'ltr', short: 'ES', translated: true },
   { code: 'de', label: 'Deutsch', dir: 'ltr', short: 'DE', translated: false },
   { code: 'tr', label: 'Türkçe', dir: 'ltr', short: 'TR', translated: false },
   { code: 'ur', label: 'اردو', dir: 'rtl', short: 'UR', translated: false },

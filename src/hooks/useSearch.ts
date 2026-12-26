@@ -5,6 +5,7 @@ import { useContent } from '../i18n/useContent';
 import { useI18n } from '../i18n/I18nProvider';
 import { STATIC_PAGES_EN } from '../i18n/content/en/search';
 import { STATIC_PAGES_FR } from '../i18n/content/fr/search';
+import { STATIC_PAGES_ES } from '../i18n/content/es/search';
 
 export interface SearchResult {
   id: string;
@@ -130,7 +131,14 @@ export function useSearch(query: string): SearchResult[] {
         isPage: false,
       };
     });
-    const pageSet = lang === 'en' ? STATIC_PAGES_EN : lang === 'fr' ? STATIC_PAGES_FR : STATIC_PAGES;
+    const pageSet =
+      lang === 'en'
+        ? STATIC_PAGES_EN
+        : lang === 'fr'
+          ? STATIC_PAGES_FR
+          : lang === 'es'
+            ? STATIC_PAGES_ES
+            : STATIC_PAGES;
     const pages = pageSet.map((p) => ({
       id: p.id,
       title: p.title,
