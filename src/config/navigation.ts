@@ -34,7 +34,7 @@ export const TOC_GROUPS: TocGroup[] = [
         label: 'المقدمة',
         route: '/guide/intro',
         anchorId: 'intro',
-        keywords: 'مقدمة علي همام مؤسس مبادرة ميريت',
+        keywords: 'مقدمة مبادرة ميريت',
       },
       {
         id: 'sexual-health',

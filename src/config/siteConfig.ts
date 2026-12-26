@@ -3,7 +3,6 @@ export const SITE_CONFIG = {
   initiativeName: 'مبادرة ميريت',
   guideTitle: 'دليل الصحة الجنسية',
   slogan: 'معلومة موثوقة… بسرية تامة وبلا وصم',
-  founderName: 'علي همام',
   statusBadge: 'محتوى تثقيفي — قيد المراجعة الطبية',
   lastPrepared: 'ديسمبر 2026',
   lastMedicalReview: '', // يُترك فارغاً حتى تتم المراجعة الطبية الفعلية
