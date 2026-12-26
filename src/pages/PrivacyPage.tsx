@@ -1,5 +1,6 @@
 import { Lock } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
+import { useI18n } from '../i18n/I18nProvider';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 
@@ -31,25 +32,32 @@ const PRIVACY_POINTS = [
 ];
 
 export default function PrivacyPage() {
+  const { t } = useI18n();
   usePageMeta({
-    title: 'سياسة الخصوصية',
+    title: t('privacy.title', 'سياسة الخصوصية'),
     description:
-      'التزام مبادرة ميريت بالسرية وتقليل البيانات وكيفية تعامل الموقع مع خصوصية المستفيدين.',
+      t(
+        'privacy.metaDescription',
+        'التزام مبادرة ميريت بالسرية وتقليل البيانات وكيفية تعامل الموقع مع خصوصية المستفيدين.',
+      ),
   });
 
   return (
     <div className="max-w-[860px] mx-auto px-4 py-6 sm:py-8 space-y-6">
       <Breadcrumb
-        items={[{ label: 'الرئيسية', to: '/' }, { label: 'سياسة الخصوصية' }]}
+        items={[
+      { label: t('crumb.home', 'الرئيسية'), to: '/' },
+      { label: t('privacy.title', 'سياسة الخصوصية') },
+    ]}
       />
 
       <div className="space-y-2 pb-4 border-b border-border">
         <div className="inline-flex items-center gap-2 text-sm font-bold text-primary">
           <Lock className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
-          <span>السرية وحماية الخصوصية</span>
+          <span>{t('privacy.kicker', 'السرية وحماية الخصوصية')}</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
-          سياسة الخصوصية
+          {t('privacy.title', 'سياسة الخصوصية')}
         </h1>
         <p className="text-[15px] text-text-muted m-0">
           {SITE_CONFIG.privacySummary}
@@ -60,13 +68,13 @@ export default function PrivacyPage() {
           في بيانات PRIVACY_POINTS بحقل confirmNote ولا تُعرض على الموقع. */}
 
       <div className="space-y-4">
-        {PRIVACY_POINTS.map((pt) => (
+        {PRIVACY_POINTS.map((pt, i) => (
           <section key={pt.title} className="merit-card p-5 sm:p-6 space-y-2">
             <h2 className="text-[17px] font-bold text-primary m-0">
-              {pt.title}
+              {t(`privacy.point.${i}.title`, pt.title)}
             </h2>
             <p className="m-0 text-[15px] text-text leading-relaxed">
-              {pt.text}
+              {t(`privacy.point.${i}.text`, pt.text)}
             </p>
             {/* confirmNote داخلي: لا يُعرض للزوار. */}
           </section>

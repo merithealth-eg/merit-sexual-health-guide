@@ -1,15 +1,20 @@
 import { BookCheck, ExternalLink } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
-import { SOURCES } from '../data/sources';
+import { useContent } from '../i18n/useContent';
+import { useI18n } from '../i18n/I18nProvider';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { Callout } from '../components/guide/Callout';
 
 export default function SourcesPage() {
+  const { t } = useI18n();
+  const { sources: SOURCES } = useContent();
   usePageMeta({
-    title: 'المراجع الطبية',
-    description:
+    title: t('sources.title', 'المراجع الطبية'),
+    description: t(
+      'sources.metaDescription',
       'قائمة المراجع الطبية المعتمدة من منظمة الصحة العالمية (WHO) ومراكز السيطرة على الأمراض (CDC).',
+    ),
   });
 
   const whoSources = SOURCES.filter((s) => s.org === 'WHO');
@@ -48,33 +53,41 @@ export default function SourcesPage() {
   return (
     <div className="max-w-[960px] mx-auto px-4 py-6 sm:py-8 space-y-6">
       <Breadcrumb
-        items={[{ label: 'الرئيسية', to: '/' }, { label: 'المراجع الطبية' }]}
+        items={[
+          { label: t('crumb.home', 'الرئيسية'), to: '/' },
+          { label: t('sources.title', 'المراجع الطبية') },
+        ]}
       />
 
       <div className="space-y-2 pb-4 border-b border-border">
         <div className="inline-flex items-center gap-2 text-sm font-bold text-primary">
           <BookCheck className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
-          <span>المصادر العلمية</span>
+          <span>{t('sources.kicker', 'المصادر العلمية')}</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
-          المراجع الطبية ({SOURCES.length} مرجعاً)
+          {t('sources.title', 'المراجع الطبية')} ({SOURCES.length}{' '}
+          {t('sources.countSuffix', 'مرجعاً')})
         </h1>
         <p className="text-[15px] text-text-muted m-0">
-          {SITE_CONFIG.statusBadge} · آخر إعداد: {SITE_CONFIG.lastPrepared} ·
-          تاريخ آخر مراجعة طبية:{' '}
-          {SITE_CONFIG.lastMedicalReview || 'لم تتم بعد'}
+          {t('site.statusBadge', SITE_CONFIG.statusBadge)} ·{' '}
+          {t('footer.lastPrepared', 'آخر إعداد')}: {t('site.lastPrepared', SITE_CONFIG.lastPrepared)} ·{' '}
+          {t('sources.lastReview', 'تاريخ آخر مراجعة طبية:')}{' '}
+          {SITE_CONFIG.lastMedicalReview || t('sources.notReviewedYet', 'لم تتم بعد')}
         </p>
       </div>
 
       <Callout tone="note">
-        هذه النسخة تستند إلى صفحات وإرشادات منظمة الصحة العالمية ومراكز السيطرة
-        على الأمراض. يجب أن يراجع طبيب متخصص المحتوى الطبي، وبالأخص تفاصيل
-        التشخيص والعلاج واللقاحات وإتاحة الخدمات في مصر، قبل اعتماد النسخة للنشر
-        النهائي.
+        {t(
+          'sources.callout',
+          'هذه النسخة تستند إلى صفحات وإرشادات منظمة الصحة العالمية ومراكز السيطرة على الأمراض. يجب أن يراجع طبيب متخصص المحتوى الطبي، وبالأخص تفاصيل التشخيص والعلاج واللقاحات وإتاحة الخدمات في مصر، قبل اعتماد النسخة للنشر النهائي.',
+        )}
       </Callout>
 
-      {renderGroup('منظمة الصحة العالمية (WHO)', whoSources)}
-      {renderGroup('مراكز السيطرة على الأمراض والوقاية منها (CDC)', cdcSources)}
+      {renderGroup(t('sources.whoGroup', 'منظمة الصحة العالمية (WHO)'), whoSources)}
+      {renderGroup(
+        t('sources.cdcGroup', 'مراكز السيطرة على الأمراض والوقاية منها (CDC)'),
+        cdcSources,
+      )}
     </div>
   );
 }

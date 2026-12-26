@@ -1,33 +1,48 @@
 import { Clock, FlaskConical, RotateCcw, TestTube2 } from 'lucide-react';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { Callout } from '../components/guide/Callout';
-import { GENERATION_WINDOWS, HIV_WINDOW_PERIODS, TESTING_METHODS } from '../data/testingData';
+import { useContent } from '../i18n/useContent';
+import { useI18n } from '../i18n/I18nProvider';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { buildWhatsappUrl } from '../utils/whatsapp';
 
 export default function TestingPage() {
+  const { t } = useI18n();
+  const {
+    windowPeriods: HIV_WINDOW_PERIODS,
+    generationWindows: GENERATION_WINDOWS,
+    testingMethods: TESTING_METHODS,
+  } = useContent();
   usePageMeta({
-    title: 'الفحص وفترة النافذة',
-    description:
+    title: t('testing.title', 'الفحص وفترة النافذة'),
+    description: t(
+      'testing.metaDescription',
       'معلومات مبسطة عن فحوصات العدوى وفترات النافذة المختلفة واختلاف نتائج HIV حسب نوع الاختبار.',
+    ),
   });
 
   return (
     <div className="max-w-[960px] mx-auto px-4 py-6 sm:py-8 space-y-7">
       <Breadcrumb
-        items={[{ label: 'الرئيسية', to: '/' }, { label: 'الفحص وفترة النافذة' }]}
+        items={[
+      { label: t('crumb.home', 'الرئيسية'), to: '/' },
+      { label: t('testing.title', 'الفحص وفترة النافذة') },
+    ]}
       />
 
       <div className="space-y-2 pb-4 border-b border-border">
         <div className="inline-flex items-center gap-2 text-sm font-bold text-primary">
           <FlaskConical className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
-          <span>الفحص وفترة النافذة</span>
+          <span>{t('testing.title', 'الفحص وفترة النافذة')}</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
-          متى تُفيد النتيجة؟
+          {t('testing.whenUseful', 'متى تُفيد النتيجة؟')}
         </h1>
         <p className="m-0 text-[15px] text-text-muted">
-          يختلف توقيت ظهور العدوى في الفحص بحسب الفيروس ونوع الاختبار وموضع التعرض.
+          {t(
+          'testing.whenUsefulBody',
+          'يختلف توقيت ظهور العدوى في الفحص بحسب الفيروس ونوع الاختبار وموضع التعرض.',
+        )}
         </p>
       </div>
 
@@ -35,14 +50,17 @@ export default function TestingPage() {
         <div className="flex items-center gap-2">
           <Clock className="w-5 h-5 text-primary" strokeWidth={2} aria-hidden="true" />
           <h2 id="hiv-window-heading" className="text-xl font-bold text-text m-0">
-            فترة نافذة فيروس <bdi dir="ltr">HIV</bdi>
+            {t('testing.hivWindowTitle', 'فترة نافذة فيروس')} <bdi dir="ltr">HIV</bdi>
           </h2>
         </div>
 
         <div className="space-y-3">
-          <h3 className="text-base font-bold text-text m-0">حسب جيل الاختبار</h3>
+          <h3 className="text-base font-bold text-text m-0">{t('testing.byGeneration', 'حسب جيل الاختبار')}</h3>
           <p className="m-0 text-[14px] text-text-muted">
-            تختلف المدة التي تُفيد بعدها النتيجة بحسب جيل الاختبار:
+            {t(
+          'testing.byGenerationBody',
+          'تختلف المدة التي تُفيد بعدها النتيجة بحسب جيل الاختبار:',
+        )}
           </p>
           <ul className="m-0 p-0 list-none grid gap-2">
             {GENERATION_WINDOWS.map((item) => (
@@ -61,9 +79,14 @@ export default function TestingPage() {
         </div>
 
         <div className="space-y-3 pt-2">
-          <h3 className="text-base font-bold text-text m-0">PCR (NAT) — نوع اختبار مختلف</h3>
+          <h3 className="text-base font-bold text-text m-0">
+          PCR (NAT) — {t('testing.differentTestType', 'نوع اختبار مختلف')}
+        </h3>
           <p className="m-0 text-[14px] text-text-muted">
-            ليس من تقسيم الأجيال أعلاه، ويُذكر هنا كنوع اختبار مستقل:
+            {t(
+          'testing.differentTestTypeBody',
+          'ليس من تقسيم الأجيال أعلاه، ويُذكر هنا كنوع اختبار مستقل:',
+        )}
           </p>
         <div className="grid gap-3">
           {HIV_WINDOW_PERIODS.map((item) => {
@@ -100,14 +123,20 @@ export default function TestingPage() {
 
         </div>
 
-        <Callout tone="note" title="نتيجة سلبية مبكرة ليست دائماً استبعاداً نهائياً">
-          اتبع برنامج إعادة الفحص الذي يحدده مقدم الرعاية حسب نوع الاختبار وتاريخ التعرض.
+        <Callout
+          tone="note"
+          title={t('testing.earlyNegativeTitle', 'نتيجة سلبية مبكرة ليست دائماً استبعاداً نهائياً')}
+        >
+          {t(
+            'testing.earlyNegativeBody',
+            'اتبع برنامج إعادة الفحص الذي يحدده مقدم الرعاية حسب نوع الاختبار وتاريخ التعرض.',
+          )}
         </Callout>
       </section>
 
       <section className="space-y-4" aria-labelledby="testing-methods-heading">
         <h2 id="testing-methods-heading" className="text-xl font-bold text-text m-0">
-          أنواع العينات والفحوصات
+          {t('testing.sampleTypes', 'أنواع العينات والفحوصات')}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {TESTING_METHODS.map((method) => (
@@ -130,16 +159,22 @@ export default function TestingPage() {
 
       <section className="merit-card p-5 sm:p-6 bg-band flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="m-0 text-lg font-bold text-text">هل تريد فحصاً مجانياً؟</h2>
-          <p className="m-0 mt-1 text-sm text-text-muted">تواصل بسرية لمعرفة الخدمة المناسبة.</p>
+          <h2 className="m-0 text-lg font-bold text-text">
+            {t('testing.freeTestTitle', 'هل تريد فحصاً مجانياً؟')}
+          </h2>
+          <p className="m-0 mt-1 text-sm text-text-muted">
+            {t('testing.freeTestBody', 'تواصل بسرية لمعرفة الخدمة المناسبة.')}
+          </p>
         </div>
         <a
-          href={buildWhatsappUrl('مرحباً، أريد الاستفسار عن تحليل مجاني وفحص مناسب لحالتي.')}
+          href={buildWhatsappUrl(
+        t('testing.waMessage', 'مرحباً، أريد الاستفسار عن تحليل مجاني وفحص مناسب لحالتي.'),
+      )}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex px-5 py-3 rounded-xl bg-wa-green text-[#052E16] text-sm font-bold"
         >
-          تواصل عبر واتساب
+          {t('testing.waCta', 'تواصل عبر واتساب')}
         </a>
       </section>
     </div>

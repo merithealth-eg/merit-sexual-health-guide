@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Info } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
+import { useI18n } from '../i18n/I18nProvider';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { Callout } from '../components/guide/Callout';
@@ -29,22 +30,29 @@ const VALUES = [
 ];
 
 export default function AboutPage() {
+  const { t } = useI18n();
   usePageMeta({
-    title: 'من نحن',
+    title: t('about.title', 'من نحن'),
     description:
-      'تعرف على مبادرة ميريت ورسالتها في تقديم دليل الصحة الجنسية مجاناً وبسرية تامة.',
+      t(
+        'about.metaDescription',
+        'تعرف على مبادرة ميريت ورسالتها في تقديم دليل الصحة الجنسية مجاناً وبسرية تامة.',
+      ),
   });
 
   return (
     <div className="max-w-[860px] mx-auto px-4 py-6 sm:py-8 space-y-7">
       <Breadcrumb
-        items={[{ label: 'الرئيسية', to: '/' }, { label: 'من نحن' }]}
+        items={[
+      { label: t('crumb.home', 'الرئيسية'), to: '/' },
+      { label: t('about.title', 'من نحن') },
+    ]}
       />
 
       <div className="space-y-2 pb-4 border-b border-border">
         <div className="inline-flex items-center gap-2 text-sm font-bold text-primary">
           <Info className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
-          <span>عن المبادرة</span>
+          <span>{t('about.kicker', 'عن المبادرة')}</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
           {SITE_CONFIG.initiativeName}
@@ -55,7 +63,7 @@ export default function AboutPage() {
       </div>
 
       <section className="merit-card p-6 sm:p-7 space-y-3 text-[15.5px] leading-[1.95] text-text">
-        <h2 className="text-xl font-bold m-0 text-primary">رسالتنا</h2>
+        <h2 className="text-xl font-bold m-0 text-primary">{t('about.mission', 'رسالتنا')}</h2>
         <p className="m-0">
           قررنا نحن <strong>{SITE_CONFIG.initiativeName}</strong>، بعد تلقي أسئلة
           متكررة حول ماهية العدوى
@@ -70,26 +78,31 @@ export default function AboutPage() {
       </section>
 
       <section className="merit-card p-6 space-y-1 divide-y divide-border">
-        <h2 className="text-lg font-bold text-text m-0 pb-3">قيمنا الأساسية</h2>
-        {VALUES.map((v) => (
+        <h2 className="text-lg font-bold text-text m-0 pb-3">{t('about.values', 'قيمنا الأساسية')}</h2>
+        {VALUES.map((v, i) => (
           <div
             key={v.title}
             className="py-3.5 grid grid-cols-1 sm:grid-cols-[210px_1fr] gap-1 text-[14.5px]"
           >
-            <strong className="text-primary">{v.title}</strong>
-            <span className="text-text-muted leading-relaxed">{v.text}</span>
+            <strong className="text-primary">{t(`about.value.${i}.title`, v.title)}</strong>
+            <span className="text-text-muted leading-relaxed">
+              {t(`about.value.${i}.text`, v.text)}
+            </span>
           </div>
         ))}
       </section>
 
-      <Callout tone="note" title="حالة المراجعة الطبية">
+      <Callout tone="note" title={t('about.reviewTitle', 'حالة المراجعة الطبية')}>
         <p className="m-0">
-          <strong>الحالة:</strong> {SITE_CONFIG.statusBadge}
+          <strong>{t('about.statusLabel', 'الحالة:')}</strong>{' '}
+          {t('site.statusBadge', SITE_CONFIG.statusBadge)}
           <br />
-          <strong>تاريخ آخر إعداد:</strong> {SITE_CONFIG.lastPrepared}
+          <strong>{t('about.preparedLabel', 'تاريخ آخر إعداد:')}</strong>{' '}
+          {t('site.lastPrepared', SITE_CONFIG.lastPrepared)}
           <br />
-          <strong>تاريخ آخر مراجعة طبية:</strong>{' '}
-          {SITE_CONFIG.lastMedicalReview || 'لم تتم بعد (يُحدّث بعد مراجعة طبيب متخصص)'}
+          <strong>{t('about.reviewLabel', 'تاريخ آخر مراجعة طبية:')}</strong>{' '}
+          {SITE_CONFIG.lastMedicalReview ||
+            t('about.notReviewed', 'لم تتم بعد (يُحدّث بعد مراجعة طبيب متخصص)')}
         </p>
       </Callout>
 
@@ -98,14 +111,14 @@ export default function AboutPage() {
           to="/contact"
           className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-primary text-primary-ink text-sm font-bold hover:bg-primary-hover transition"
         >
-          <span>تواصل معنا بسرية</span>
+          <span>{t('about.contactCta', 'تواصل معنا بسرية')}</span>
           <ArrowLeft className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
         </Link>
         <Link
           to="/privacy"
           className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-border bg-surface text-text text-sm font-bold hover:border-primary transition"
         >
-          <span>سياسة الخصوصية</span>
+          <span>{t('about.privacyCta', 'سياسة الخصوصية')}</span>
         </Link>
       </div>
     </div>

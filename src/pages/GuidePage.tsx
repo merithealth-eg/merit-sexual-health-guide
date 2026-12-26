@@ -1,11 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { ListTree, SlidersHorizontal } from 'lucide-react';
-import {
-  CATEGORY_META,
-  GUIDE_SECTIONS,
-  SYMPTOM_FILTER_CHIPS,
-} from '../data/guideSections';
+import { useContent } from '../i18n/useContent';
+import { useI18n } from '../i18n/I18nProvider';
 import { GuideCategory } from '../data/types';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useScrollSpy } from '../hooks/useScrollSpy';
@@ -27,6 +24,12 @@ export default function GuidePage({
 }: {
   onActiveAnchorChange?: (id: string) => void;
 }) {
+  const { t } = useI18n();
+  const {
+    categoryMeta: CATEGORY_META,
+    guideSections: GUIDE_SECTIONS,
+    symptomChips: SYMPTOM_FILTER_CHIPS,
+  } = useContent();
   const [searchParams, setSearchParams] = useSearchParams();
   const location = useLocation();
   const initialCat = (searchParams.get('category') as 'all' | GuideCategory) || 'all';
@@ -39,9 +42,11 @@ export default function GuidePage({
   const [tocCollapsed, setTocCollapsed] = useState(false);
 
   usePageMeta({
-    title: 'دليل العدوى المنقولة جنسياً',
-    description:
+    title: t('guide.metaTitle', 'دليل العدوى المنقولة جنسياً'),
+    description: t(
+      'guide.metaDescription',
       'دليل شامل ومبسط لكل العدوى المنقولة جنسياً، طرق الانتقال، الأعراض، التشخيص، والحالات المشابهة.',
+    ),
   });
 
   // Sync category from URL query string
@@ -108,16 +113,22 @@ export default function GuidePage({
   return (
     <div className="max-w-[1200px] mx-auto px-4 py-6 sm:py-8">
       <Breadcrumb
-        items={[{ label: 'الرئيسية', to: '/' }, { label: 'دليل العدوى' }]}
+        items={[
+          { label: t('crumb.home', 'الرئيسية'), to: '/' },
+          { label: t('crumb.guide', 'دليل العدوى') },
+        ]}
       />
 
       <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
-            دليل العدوى المنقولة جنسياً
+            {t('guide.title', 'دليل العدوى المنقولة جنسياً')}
           </h1>
           <p className="text-sm sm:text-[15px] text-text-muted m-0 mt-1.5">
-            معلومات مبسطة وموثوقة عن العدوى الفيروسية والبكتيرية والطفيلية والحالات المشابهة.
+            {t(
+              'guide.subtitle',
+              'معلومات مبسطة وموثوقة عن العدوى الفيروسية والبكتيرية والطفيلية والحالات المشابهة.',
+            )}
           </p>
         </div>
 
@@ -128,7 +139,7 @@ export default function GuidePage({
             className="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-border bg-surface text-primary text-sm font-bold hover:border-primary transition"
           >
             <ListTree className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
-            <span>إظهار الفهرس</span>
+            <span>{t('guide.showToc', 'إظهار الفهرس')}</span>
           </button>
         )}
       </div>
@@ -173,7 +184,7 @@ export default function GuidePage({
                         aria-hidden="true"
                       />
                     )}
-                    <span>{tab.label}</span>
+                    <span>{t('guide.tab.' + tab.key, tab.label)}</span>
                   </button>
                 );
               })}
@@ -189,15 +200,15 @@ export default function GuidePage({
                 }`}
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
-                <span>تصفية بالأعراض</span>
+                <span>{t('guide.filterBySymptom', 'تصفية بالأعراض')}</span>
               </button>
             </div>
 
             {showSymptoms && (
               <div className="merit-card p-4 space-y-2.5 bg-band">
                 <p className="m-0 text-[12.5px] text-text-muted">
-                  تُستخدم هذه الفلاتر للوصول السريع للمعلومات فقط،{' '}
-                  <strong className="text-text">ولا تُعد تشخيصاً طبياً</strong>.
+                  {t('guide.filterNote', 'تُستخدم هذه الفلاتر للوصول السريع للمعلومات فقط،')}{' '}
+                  <strong className="text-text">{t('guide.filterNoteStrong', 'ولا تُعد تشخيصاً طبياً')}</strong>.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {SYMPTOM_FILTER_CHIPS.map((chip) => {
@@ -226,7 +237,7 @@ export default function GuidePage({
                       onClick={() => setSelectedSymptom(null)}
                       className="px-3 py-1.5 text-[13px] font-bold text-primary hover:underline"
                     >
-                      مسح الفلتر
+                      {t('guide.clearFilter', 'مسح الفلتر')}
                     </button>
                   )}
                 </div>
@@ -238,7 +249,7 @@ export default function GuidePage({
           {filteredSections.length === 0 ? (
             <div className="merit-card p-8 text-center space-y-3">
               <p className="m-0 text-base font-bold text-text">
-                لا توجد أقسام مطابقة للفلاتر الحالية
+                {t('guide.noResults', 'لا توجد أقسام مطابقة للفلاتر الحالية')}
               </p>
               <button
                 type="button"
@@ -249,7 +260,7 @@ export default function GuidePage({
                 }}
                 className="px-5 py-2.5 rounded-xl bg-primary text-primary-ink text-sm font-bold"
               >
-                عرض جميع الأقسام
+                {t('guide.showAll', 'عرض جميع الأقسام')}
               </button>
             </div>
           ) : (

@@ -1,7 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Clock, ListTree } from 'lucide-react';
 import { useState } from 'react';
-import { GUIDE_MAP, GUIDE_SECTIONS } from '../data/guideSections';
+import { useContent } from '../i18n/useContent';
+import { useI18n } from '../i18n/I18nProvider';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { buildWhatsappUrl } from '../utils/whatsapp';
 import { GuideCard } from '../components/guide/GuideCard';
@@ -10,6 +11,8 @@ import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { WhatsAppIcon } from '../components/ui/BrandIcons';
 
 export default function TopicDetailPage() {
+  const { t } = useI18n();
+  const { guideMap: GUIDE_MAP, guideSections: GUIDE_SECTIONS } = useContent();
   const { slug } = useParams<{ slug: string }>();
   const [tocCollapsed, setTocCollapsed] = useState(false);
 
@@ -28,7 +31,7 @@ export default function TopicDetailPage() {
       ? section.englishTag
         ? `${section.title} (${section.englishTag})`
         : section.title
-      : 'موضوع غير موجود',
+      : t('topic.notFoundMeta', 'موضوع غير موجود'),
     description: section?.summary,
   });
 
@@ -36,16 +39,19 @@ export default function TopicDetailPage() {
     return (
       <div className="max-w-[720px] mx-auto px-4 py-16 text-center space-y-4">
         <h1 className="text-2xl font-bold text-text m-0">
-          لم نجد هذا الموضوع في الدليل
+          {t('topic.notFound', 'لم نجد هذا الموضوع في الدليل')}
         </h1>
         <p className="text-text-muted m-0">
-          يمكنك العودة إلى دليل العدوى الكامل أو استخدام البحث.
+          {t(
+            'topic.notFoundBody',
+            'يمكنك العودة إلى دليل العدوى الكامل أو استخدام البحث.',
+          )}
         </p>
         <Link
           to="/guide"
           className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-primary text-primary-ink font-bold"
         >
-          <span>فتح دليل العدوى</span>
+          <span>{t('topic.openGuide', 'فتح دليل العدوى')}</span>
           <ArrowLeft className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
         </Link>
       </div>
@@ -57,8 +63,8 @@ export default function TopicDetailPage() {
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <Breadcrumb
           items={[
-            { label: 'الرئيسية', to: '/' },
-            { label: 'دليل العدوى', to: '/guide' },
+            { label: t('crumb.home', 'الرئيسية'), to: '/' },
+            { label: t('crumb.guide', 'دليل العدوى'), to: '/guide' },
             { label: section.title },
           ]}
         />
@@ -66,7 +72,10 @@ export default function TopicDetailPage() {
         <div className="flex items-center gap-3 mb-4">
           <span className="inline-flex items-center gap-1.5 text-xs text-text-subtle font-medium">
             <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>قراءة {section.readingMinutes} دقيقة</span>
+            <span>
+              {t('topic.readingTime', 'قراءة')} {section.readingMinutes}{' '}
+              {t('topic.minutes', 'دقيقة')}
+            </span>
           </span>
           {tocCollapsed && (
             <button
@@ -75,7 +84,7 @@ export default function TopicDetailPage() {
               className="hidden lg:inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline"
             >
               <ListTree className="w-4 h-4" aria-hidden="true" />
-              <span>إظهار الفهرس</span>
+              <span>{t('guide.showToc', 'إظهار الفهرس')}</span>
             </button>
           )}
         </div>
@@ -110,7 +119,7 @@ export default function TopicDetailPage() {
                 />
                 <div className="min-w-0">
                   <span className="block text-[12px] text-text-subtle font-medium">
-                    القسم السابق
+                    {t('topic.prev', 'القسم السابق')}
                   </span>
                   <strong className="block text-[15px] text-text truncate">
                     {prevSection.title}
@@ -128,7 +137,7 @@ export default function TopicDetailPage() {
               >
                 <div className="min-w-0">
                   <span className="block text-[12px] text-text-subtle font-medium">
-                    القسم التالي
+                    {t('topic.next', 'القسم التالي')}
                   </span>
                   <strong className="block text-[15px] text-text truncate">
                     {nextSection.title}
@@ -147,22 +156,25 @@ export default function TopicDetailPage() {
           <div className="merit-card bg-band p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
               <strong className="block text-[16px] text-text mb-1">
-                لديك سؤال حول {section.shortLabel}؟
+                {t('topic.questionAbout', 'لديك سؤال حول')} {section.shortLabel}؟
               </strong>
               <p className="m-0 text-sm text-text-muted">
-                يمكنك طلب استشارة سرية أو تحليل مجاني عبر واتساب.
+                {t(
+                  'topic.questionBody',
+                  'يمكنك طلب استشارة سرية أو تحليل مجاني عبر واتساب.',
+                )}
               </p>
             </div>
             <a
               href={buildWhatsappUrl(
-                `مرحباً، أريد الاستفسار بسرية بخصوص: ${section.title}.`,
+                `${t('topic.waMessage', 'مرحباً، أريد الاستفسار بسرية بخصوص:')} ${section.title}.`,
               )}
               target="_blank"
               rel="noopener noreferrer"
               className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-wa-green text-[#052E16] text-sm font-bold transition hover:opacity-95"
             >
               <WhatsAppIcon className="w-5 h-5" />
-              <span>تواصل سري عبر واتساب</span>
+              <span>{t('topic.waCta', 'تواصل سري عبر واتساب')}</span>
             </a>
           </div>
         </div>

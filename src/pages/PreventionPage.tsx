@@ -9,6 +9,7 @@ import {
   Syringe,
 } from 'lucide-react';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { useI18n } from '../i18n/I18nProvider';
 import { buildWhatsappUrl } from '../utils/whatsapp';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { Callout } from '../components/guide/Callout';
@@ -54,12 +55,16 @@ const PILLARS = [
 ];
 
 export default function PreventionPage() {
+  const { t } = useI18n();
   const { hash } = useLocation();
 
   usePageMeta({
-    title: 'الوقاية واللقاحات وPrEP/PEP',
+    title: t('prevention.title', 'الوقاية واللقاحات وPrEP/PEP'),
     description:
-      'خطوات عملية للوقاية من العدوى المنقولة جنسياً: الواقي، اللقاحات، PrEP، PEP، ومبدأ U=U.',
+      t(
+        'prevention.metaDescription',
+        'خطوات عملية للوقاية من العدوى المنقولة جنسياً: الواقي، اللقاحات، PrEP، PEP، ومبدأ U=U.',
+      ),
   });
 
   useEffect(() => {
@@ -71,27 +76,36 @@ export default function PreventionPage() {
   return (
     <div className="max-w-[960px] mx-auto px-4 py-6 sm:py-8 space-y-7">
       <Breadcrumb
-        items={[{ label: 'الرئيسية', to: '/' }, { label: 'الوقاية واللقاحات' }]}
+        items={[
+      { label: t('crumb.home', 'الرئيسية'), to: '/' },
+      { label: t('prevention.crumb', 'الوقاية واللقاحات') },
+    ]}
       />
 
       <div className="space-y-2 pb-4 border-b border-border">
         <div className="inline-flex items-center gap-2 text-sm font-bold text-primary">
           <ShieldPlus className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
-          <span>خطوات عملية بلا وصم</span>
+          <span>{t('prevention.kicker', 'خطوات عملية بلا وصم')}</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
-          الوقاية وتقليل احتمالات انتقال العدوى
+          {t('prevention.heading', 'الوقاية وتقليل احتمالات انتقال العدوى')}
         </h1>
       </div>
 
-      <Callout tone="safe" title="مبدأ U=U (غير قابل للكشف = لا ينتقل جنسياً)">
-        العلاج المنتظم للشخص المتعايش مع <bdi dir="ltr">HIV</bdi> قد يخفض الحمل
-        الفيروسي إلى مستوى غير قابل للكشف؛ وعند استمرار عدم الكشف لا يحدث انتقال
-        جنسي للفيروس.
+      <Callout
+        tone="safe"
+        title={t('prevention.uuTitle', 'مبدأ U=U (غير قابل للكشف = لا ينتقل جنسياً)')}
+      >
+        {t('prevention.uuBodyBefore', 'العلاج المنتظم للشخص المتعايش مع')}{' '}
+        <bdi dir="ltr">HIV</bdi>{' '}
+        {t(
+          'prevention.uuBodyAfter',
+          'قد يخفض الحمل الفيروسي إلى مستوى غير قابل للكشف؛ وعند استمرار عدم الكشف لا يحدث انتقال جنسي للفيروس.',
+        )}
       </Callout>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {PILLARS.map(({ id, icon: Icon, title, text }) => (
+        {PILLARS.map(({ id, icon: Icon, title, text }, i) => (
           <section
             key={id}
             id={id}
@@ -101,10 +115,12 @@ export default function PreventionPage() {
               <span className="w-10 h-10 rounded-2xl bg-accent-soft flex items-center justify-center shrink-0">
                 <Icon className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
               </span>
-              <h2 className="text-[16.5px] font-bold text-text m-0">{title}</h2>
+              <h2 className="text-[16.5px] font-bold text-text m-0">
+                {t(`prevention.pillar.${i}.title`, title)}
+              </h2>
             </div>
             <p className="m-0 text-[14.5px] text-text-muted leading-relaxed">
-              {text}
+              {t(`prevention.pillar.${i}.text`, text)}
             </p>
           </section>
         ))}
@@ -113,29 +129,35 @@ export default function PreventionPage() {
       <div className="merit-card bg-band p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <strong className="block text-[17px] text-text mb-1">
-            اطلب حزمة وقائية مجانية
+            {t('prevention.packTitle', 'اطلب حزمة وقائية مجانية')}
           </strong>
           <p className="m-0 text-sm text-text-muted">
-            تقدم مبادرة ميريت حزمة وقائية مجانية وبسرية تامة دون مشاركة بياناتك.
+            {t(
+            'prevention.packBody',
+            'تقدم مبادرة ميريت حزمة وقائية مجانية وبسرية تامة دون مشاركة بياناتك.',
+          )}
           </p>
         </div>
         <div className="flex flex-wrap gap-2.5 shrink-0">
           <a
             href={buildWhatsappUrl(
-              'مرحباً، أريد التواصل بخصوص طلب حزمة وقائية مجانية من مبادرة ميريت.',
+              t(
+        'prevention.waMessage',
+        'مرحباً، أريد التواصل بخصوص طلب حزمة وقائية مجانية من مبادرة ميريت.',
+      ),
             )}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-wa-green text-[#052E16] text-sm font-bold hover:opacity-95 transition"
           >
             <WhatsAppIcon className="w-5 h-5" />
-            <span>واتساب</span>
+            <span>{t('prevention.waCta', 'واتساب')}</span>
           </a>
           <Link
             to="/urgent"
             className="inline-flex items-center gap-1.5 px-5 py-3 rounded-xl border border-urgent-border bg-urgent-soft text-urgent-text text-sm font-bold hover:opacity-95 transition"
           >
-            <span>تعرض خلال 72 ساعة؟</span>
+            <span>{t('prevention.urgentCta', 'تعرض خلال 72 ساعة؟')}</span>
             <ArrowLeft className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
           </Link>
         </div>
