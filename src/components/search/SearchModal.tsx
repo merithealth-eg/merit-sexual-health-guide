@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Search, X } from 'lucide-react';
+import { Search, X } from 'lucide-react';
+import { ForwardArrow } from '../ui/DirIcon';
 import { useSearch } from '../../hooks/useSearch';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 import { useI18n } from '../../i18n/I18nProvider';
@@ -199,10 +200,9 @@ export function SearchModal({
                       {r.snippet}
                     </p>
                   </div>
-                  <ArrowLeft
+                  <ForwardArrow
                     className="w-4 h-4 text-primary shrink-0"
                     strokeWidth={2}
-                    aria-hidden="true"
                   />
                 </button>
               ))}

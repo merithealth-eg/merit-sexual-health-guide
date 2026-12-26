@@ -1,7 +1,6 @@
 import { FormEvent, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowLeft,
   BookCheck,
   BookOpen,
   Bug,
@@ -15,6 +14,7 @@ import {
   Thermometer,
   TriangleAlert,
 } from 'lucide-react';
+import { ForwardArrow } from '../components/ui/DirIcon';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { useContent } from '../i18n/useContent';
 import { useI18n } from '../i18n/I18nProvider';
@@ -290,7 +290,7 @@ export default function HomePage({
                 }`}
               >
                 {t('home.learnMore', 'اعرف أكثر')}
-                <ArrowLeft className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+                <ForwardArrow className="w-4 h-4" strokeWidth={2} />
               </span>
             </Link>
           ))}
@@ -308,7 +308,7 @@ export default function HomePage({
             className="text-sm font-bold text-primary hover:underline underline-offset-4 inline-flex items-center gap-1"
           >
             {t('home.openFullGuide', 'فتح الدليل الكامل')}
-            <ArrowLeft className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+            <ForwardArrow className="w-4 h-4" strokeWidth={2} />
           </Link>
         </div>
 
@@ -405,7 +405,7 @@ export default function HomePage({
             className="text-primary font-bold hover:underline underline-offset-4 inline-flex items-center gap-1"
           >
             {t('home.readAbout', 'اقرأ عن المبادرة')}
-            <ArrowLeft className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+            <ForwardArrow className="w-4 h-4" strokeWidth={2} />
           </Link>
         </div>
       </section>

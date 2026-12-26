@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Copy, ExternalLink, Link2 } from 'lucide-react';
+import { Copy, ExternalLink, Link2 } from 'lucide-react';
+import { ForwardArrow } from '../ui/DirIcon';
 import { GuideSection } from '../../data/types';
 import { useContent } from '../../i18n/useContent';
 import { useI18n } from '../../i18n/I18nProvider';
@@ -127,7 +128,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
               className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-border bg-surface hover:border-primary text-primary text-[12.5px] font-bold transition"
             >
               <span>{t('card.standalone', 'صفحة مستقلة')}</span>
-              <ArrowLeft className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
+              <ForwardArrow className="w-3.5 h-3.5" strokeWidth={2} />
             </Link>
           )}
         </div>

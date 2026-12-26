@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ChevronLeft } from 'lucide-react';
+import { ForwardChevron } from './DirIcon';
 import { useI18n } from '../../i18n/I18nProvider';
 
 export interface BreadcrumbItem {
@@ -29,9 +29,8 @@ export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
                 </span>
               )}
               {!isLast && (
-                <ChevronLeft
+                <ForwardChevron
                   className="w-3.5 h-3.5 text-text-subtle shrink-0"
-                  aria-hidden="true"
                 />
               )}
             </li>

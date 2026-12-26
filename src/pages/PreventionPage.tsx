@@ -1,13 +1,13 @@
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
-  ArrowLeft,
   Clock,
   HeartHandshake,
   ShieldCheck,
   ShieldPlus,
   Syringe,
 } from 'lucide-react';
+import { ForwardArrow } from '../components/ui/DirIcon';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useI18n } from '../i18n/I18nProvider';
 import { buildWhatsappUrl } from '../utils/whatsapp';
@@ -158,7 +158,7 @@ export default function PreventionPage() {
             className="inline-flex items-center gap-1.5 px-5 py-3 rounded-xl border border-urgent-border bg-urgent-soft text-urgent-text text-sm font-bold hover:opacity-95 transition"
           >
             <span>{t('prevention.urgentCta', 'تعرض خلال 72 ساعة؟')}</span>
-            <ArrowLeft className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+            <ForwardArrow className="w-4 h-4" strokeWidth={2} />
           </Link>
         </div>
       </div>
