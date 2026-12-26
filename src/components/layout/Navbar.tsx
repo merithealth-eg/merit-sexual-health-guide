@@ -35,7 +35,7 @@ export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
               to={item.to}
               end={item.end}
               className={({ isActive }) =>
-                `h-full inline-flex items-center px-2 xl:px-3 text-[13.5px] xl:text-[15px] whitespace-nowrap border-b-[3px] transition ${
+                `h-full inline-flex items-center px-2 2xl:px-3 text-[13.5px] 2xl:text-[15px] whitespace-nowrap border-b-[3px] transition ${
                   item.to === '/about' || item.to === '/contact' ? 'hidden xl:inline-flex ' : ''
                 }${
                   isActive
