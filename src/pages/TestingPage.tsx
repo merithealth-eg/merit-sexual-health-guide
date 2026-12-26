@@ -1,7 +1,7 @@
 import { Clock, FlaskConical, RotateCcw, TestTube2 } from 'lucide-react';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { Callout } from '../components/guide/Callout';
-import { HIV_WINDOW_PERIODS, TESTING_METHODS } from '../data/testingData';
+import { GENERATION_WINDOWS, HIV_WINDOW_PERIODS, TESTING_METHODS } from '../data/testingData';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { buildWhatsappUrl } from '../utils/whatsapp';
 
@@ -39,6 +39,32 @@ export default function TestingPage() {
           </h2>
         </div>
 
+        <div className="space-y-3">
+          <h3 className="text-base font-bold text-text m-0">حسب جيل الاختبار</h3>
+          <p className="m-0 text-[14px] text-text-muted">
+            تختلف المدة التي تُفيد بعدها النتيجة بحسب جيل الاختبار:
+          </p>
+          <ul className="m-0 p-0 list-none grid gap-2">
+            {GENERATION_WINDOWS.map((item) => (
+              <li
+                key={item.id}
+                className="flex flex-wrap items-baseline justify-between gap-2 rounded-xl bg-surface-muted border border-border px-4 py-3"
+              >
+                <span className="text-[14.5px] font-bold text-text">
+                  {item.name}{' '}
+                  <span className="font-latin text-xs text-primary">({item.englishName})</span>
+                </span>
+                <span className="text-[14.5px] font-bold text-primary">{item.daysLabel}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="space-y-3 pt-2">
+          <h3 className="text-base font-bold text-text m-0">اختبار الحمض النووي (NAT) — نوع اختبار مختلف</h3>
+          <p className="m-0 text-[14px] text-text-muted">
+            ليس من تقسيم الأجيال أعلاه، ويُذكر هنا كنوع اختبار مستقل:
+          </p>
         <div className="grid gap-3">
           {HIV_WINDOW_PERIODS.map((item) => {
             const startWidth = Math.max(12, (item.minDays / 90) * 100);
@@ -70,6 +96,8 @@ export default function TestingPage() {
               </article>
             );
           })}
+        </div>
+
         </div>
 
         <Callout tone="note" title="نتيجة سلبية مبكرة ليست دائماً استبعاداً نهائياً">
