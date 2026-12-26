@@ -74,7 +74,7 @@ export function MobileNavDrawer({ open, onClose }: MobileNavDrawerProps) {
         </div>
 
         <div className="p-3 border-b border-border bg-band">
-          <QuickExitButton withLabel tone="danger" />
+          <QuickExitButton withLabel />
         </div>
 
         <nav
