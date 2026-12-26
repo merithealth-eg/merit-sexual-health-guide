@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useRef, useState } from 'react';
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import { ThemeProvider } from './hooks/useTheme';
 import { ToastProvider } from './hooks/useToast';
+import { I18nProvider } from './i18n/I18nProvider';
 import { RootLayout } from './components/layout/RootLayout';
 
 const HomePage = lazy(() => import('./pages/HomePage'));
@@ -52,8 +53,9 @@ export default function App() {
   }, []);
 
   return (
-    <ThemeProvider>
-      <ToastProvider>
+    <I18nProvider>
+      <ThemeProvider>
+        <ToastProvider>
         <HashRouter>
           <RootLayout
             activeGuideAnchor={activeGuideAnchor}
@@ -88,7 +90,8 @@ export default function App() {
             </Suspense>
           </RootLayout>
         </HashRouter>
-      </ToastProvider>
-    </ThemeProvider>
+        </ToastProvider>
+      </ThemeProvider>
+    </I18nProvider>
   );
 }
