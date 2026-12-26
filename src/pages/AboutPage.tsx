@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Info } from 'lucide-react';
+import { Info } from 'lucide-react';
+import { ForwardArrow } from '../components/ui/DirIcon';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { useI18n } from '../i18n/I18nProvider';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -112,7 +113,7 @@ export default function AboutPage() {
           className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-primary text-primary-ink text-sm font-bold hover:bg-primary-hover transition"
         >
           <span>{t('about.contactCta', 'تواصل معنا بسرية')}</span>
-          <ArrowLeft className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+          <ForwardArrow className="w-4 h-4" strokeWidth={2} />
         </Link>
         <Link
           to="/privacy"

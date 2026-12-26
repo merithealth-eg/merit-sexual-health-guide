@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Clock, ListTree } from 'lucide-react';
+import { Clock, ListTree } from 'lucide-react';
+import { BackArrow, ForwardArrow } from '../components/ui/DirIcon';
 import { useState } from 'react';
 import { useContent } from '../i18n/useContent';
 import { useI18n } from '../i18n/I18nProvider';
@@ -52,7 +53,7 @@ export default function TopicDetailPage() {
           className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-primary text-primary-ink font-bold"
         >
           <span>{t('topic.openGuide', 'فتح دليل العدوى')}</span>
-          <ArrowLeft className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+          <ForwardArrow className="w-4 h-4" strokeWidth={2} />
         </Link>
       </div>
     );
@@ -112,10 +113,9 @@ export default function TopicDetailPage() {
                 to={`/guide/${prevSection.slug}`}
                 className="merit-card p-4 flex items-center gap-3 hover:border-primary transition"
               >
-                <ArrowRight
+                <BackArrow
                   className="w-5 h-5 text-primary shrink-0"
                   strokeWidth={2}
-                  aria-hidden="true"
                 />
                 <div className="min-w-0">
                   <span className="block text-[12px] text-text-subtle font-medium">
@@ -143,10 +143,9 @@ export default function TopicDetailPage() {
                     {nextSection.title}
                   </strong>
                 </div>
-                <ArrowLeft
+                <ForwardArrow
                   className="w-5 h-5 text-primary shrink-0"
                   strokeWidth={2}
-                  aria-hidden="true"
                 />
               </Link>
             )}

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ChevronDown, ChevronLeft, PanelRightClose, Search } from 'lucide-react';
+import { ChevronDown, PanelRightClose, Search } from 'lucide-react';
+import { ForwardChevron } from '../ui/DirIcon';
 import { useContent } from '../../i18n/useContent';
 import { useI18n } from '../../i18n/I18nProvider';
 import { SITE_CONFIG } from '../../config/siteConfig';
@@ -99,7 +100,7 @@ export function GuideTocSidebar({
               >
                 <span>{group.title}</span>
                 {isCollapsed ? (
-                  <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                  <ForwardChevron className="w-3.5 h-3.5" />
                 ) : (
                   <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
                 )}
