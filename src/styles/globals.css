@@ -2,6 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  /* أرقام غربية (0-9) في كل الموقع: تعطيل الأشكال المحلية للخط حتى لا يستبدل
+     الجهاز الأرقام الغربية بأرقام عربية-هندية (٠١٢٣). */
+  html {
+    font-feature-settings: 'locl' 0;
+    font-variant-numeric: lining-nums;
+  }
+}
+
 :root,
 [data-theme='light'] {
   --bg: #f4f8f7;
