@@ -1,9 +1,8 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Copy, ExternalLink, Link2 } from 'lucide-react';
-import { CATEGORY_META } from '../../data/guideSections';
-import { SOURCE_MAP } from '../../data/sources';
 import { GuideSection } from '../../data/types';
-import { QUICK_SUMMARIES } from '../../data/quickSummaries';
+import { useContent } from '../../i18n/useContent';
+import { useI18n } from '../../i18n/I18nProvider';
 import { useToast } from '../../hooks/useToast';
 import { GuideIcon } from '../ui/GuideIcon';
 import { Callout } from './Callout';
@@ -16,24 +15,30 @@ interface GuideCardProps {
 
 export function GuideCard({ section, standalone = false }: GuideCardProps) {
   const { showToast } = useToast();
+  const { t } = useI18n();
+  const {
+    categoryMeta: CATEGORY_META,
+    sourceMap: SOURCE_MAP,
+    quickSummaries: QUICK_SUMMARIES,
+  } = useContent();
   const cat = CATEGORY_META[section.category];
 
   const handleCopyLink = async () => {
     const url = `${window.location.origin}${window.location.pathname}#/guide/${section.slug}`;
     try {
       await navigator.clipboard.writeText(url);
-      showToast('تم نسخ رابط القسم');
+      showToast(t('card.copiedLink', 'تم نسخ رابط القسم'));
     } catch {
-      showToast(`رابط القسم: /guide/${section.slug}`);
+      showToast(`${t('card.linkLabel', 'رابط القسم')}: /guide/${section.slug}`);
     }
   };
 
   const handleCopyTestName = async (value: string) => {
     try {
       await navigator.clipboard.writeText(value);
-      showToast(`تم نسخ اسم التحليل: ${value}`);
+      showToast(`${t('card.copiedTestName', 'تم نسخ اسم التحليل')}: ${value}`);
     } catch {
-      showToast(`اسم التحليل: ${value}`);
+      showToast(`${t('card.testName', 'اسم التحليل')}: ${value}`);
     }
   };
 
@@ -109,11 +114,11 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
           <button
             type="button"
             onClick={handleCopyLink}
-            aria-label={`مشاركة رابط ${section.title}`}
+            aria-label={`${t('card.shareLink', 'مشاركة رابط')} ${section.title}`}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-border bg-surface-muted hover:bg-accent-soft text-text-muted hover:text-primary text-[12.5px] font-bold transition"
           >
             <Link2 className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
-            <span>نسخ الرابط</span>
+            <span>{t('card.copyLink', 'نسخ الرابط')}</span>
           </button>
 
           {!standalone && (
@@ -121,7 +126,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
               to={`/guide/${section.slug}`}
               className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-border bg-surface hover:border-primary text-primary text-[12.5px] font-bold transition"
             >
-              <span>صفحة مستقلة</span>
+              <span>{t('card.standalone', 'صفحة مستقلة')}</span>
               <ArrowLeft className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
             </Link>
           )}
@@ -133,10 +138,13 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
         <div className="rounded-2xl bg-surface-muted border border-border p-4 space-y-1.5 text-[14.5px] leading-relaxed max-w-[70ch]">
           {(
             [
-              ['الأعراض', QUICK_SUMMARIES[section.slug].symptoms],
-              ['الفحص', QUICK_SUMMARIES[section.slug].testing],
-              [QUICK_SUMMARIES[section.slug].treatmentLabel ?? 'العلاج', QUICK_SUMMARIES[section.slug].treatment],
-              ['اللقاح', QUICK_SUMMARIES[section.slug].vaccine],
+              [t('quick.symptoms', 'الأعراض'), QUICK_SUMMARIES[section.slug].symptoms],
+              [t('quick.testing', 'الفحص'), QUICK_SUMMARIES[section.slug].testing],
+              [
+                QUICK_SUMMARIES[section.slug].treatmentLabel ?? t('quick.treatment', 'العلاج'),
+                QUICK_SUMMARIES[section.slug].treatment,
+              ],
+              [t('quick.vaccine', 'اللقاح'), QUICK_SUMMARIES[section.slug].vaccine],
             ] as [string, string | undefined][]
           )
             .filter(([, value]) => Boolean(value && value.trim()))
@@ -209,7 +217,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
       {section.testNameCopy && section.testNameCopy.length > 0 && (
         <div className="pt-2 flex flex-wrap items-center gap-2 max-w-[70ch]">
           <span className="text-[13px] font-bold text-text-muted">
-            نسخ اسم التحليل:
+            {t('card.copyTestNameLabel', 'نسخ اسم التحليل:')}
           </span>
           {section.testNameCopy.map((t) => (
             <button
@@ -232,7 +240,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
       {resolvedSources.length > 0 && (
         <div className="pt-3 border-t border-border/80 flex flex-col gap-2 text-[13px] text-text-muted">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-            <strong className="text-text font-bold">المراجع:</strong>
+            <strong className="text-text font-bold">{t('card.sources', 'المراجع:')}</strong>
             {resolvedSources.map((src) => (
               <a
                 key={src.id}
@@ -247,8 +255,10 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
             ))}
           </div>
           <span className="text-[12px] text-text-subtle">
-            تاريخ المراجعة الطبية للقسم:{' '}
-            {section.reviewDate ? section.reviewDate : 'قيد المراجعة الطبية'}
+            {t('card.reviewDateLabel', 'تاريخ المراجعة الطبية للقسم:')}{' '}
+            {section.reviewDate
+              ? section.reviewDate
+              : t('card.underReview', 'قيد المراجعة الطبية')}
           </span>
         </div>
       )}

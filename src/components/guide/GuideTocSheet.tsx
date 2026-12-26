@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
-import { TOC_GROUPS } from '../../config/navigation';
+import { useContent } from '../../i18n/useContent';
+import { useI18n } from '../../i18n/I18nProvider';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 import { normalizeArabic } from '../../utils/normalizeArabic';
 
@@ -18,6 +19,8 @@ export function GuideTocSheet({
   activeId,
   onSelectAnchor,
 }: GuideTocSheetProps) {
+  const { t } = useI18n();
+  const { tocGroups: TOC_GROUPS } = useContent();
   const [filter, setFilter] = useState('');
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -42,7 +45,7 @@ export function GuideTocSheet({
       className="fixed inset-0 z-50 flex flex-col justify-end lg:hidden bg-black/45"
       role="dialog"
       aria-modal="true"
-      aria-label="فهرس الدليل"
+      aria-label={t('toc.label', 'فهرس الدليل')}
     >
       <button
         type="button"
@@ -53,11 +56,11 @@ export function GuideTocSheet({
 
       <div className="bg-surface border-t border-border rounded-t-3xl max-h-[80vh] flex flex-col shadow-modal overflow-hidden">
         <div className="px-4 py-3.5 border-b border-border flex items-center justify-between">
-          <strong className="text-base font-bold text-text">فهرس الدليل</strong>
+          <strong className="text-base font-bold text-text">{t('toc.label', 'فهرس الدليل')}</strong>
           <button
             type="button"
             onClick={onClose}
-            aria-label="إغلاق الفهرس"
+            aria-label={t('toc.close', 'إغلاق الفهرس')}
             className="w-9 h-9 rounded-xl inline-flex items-center justify-center text-text-muted hover:bg-surface-muted transition"
           >
             <X className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
@@ -75,8 +78,8 @@ export function GuideTocSheet({
               type="search"
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
-              placeholder="صفّي أقسام الفهرس..."
-              aria-label="تصفية أقسام الفهرس"
+              placeholder={t('toc.filterSectionsPlaceholder', 'صفّي أقسام الفهرس...')}
+              aria-label={t('toc.filterAria', 'تصفية أقسام الفهرس')}
               className="w-full ps-10 pe-3.5 py-2.5 rounded-xl border border-border bg-surface text-sm text-text placeholder:text-text-subtle outline-none focus:border-primary"
             />
           </div>

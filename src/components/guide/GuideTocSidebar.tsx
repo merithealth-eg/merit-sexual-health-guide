@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ChevronDown, ChevronLeft, PanelRightClose, Search } from 'lucide-react';
-import { TOC_GROUPS } from '../../config/navigation';
+import { useContent } from '../../i18n/useContent';
+import { useI18n } from '../../i18n/I18nProvider';
 import { SITE_CONFIG } from '../../config/siteConfig';
 import { normalizeArabic } from '../../utils/normalizeArabic';
 import { ReadingProgress } from './ReadingProgress';
@@ -17,6 +18,8 @@ export function GuideTocSidebar({
   onSelectAnchor,
   onCollapse,
 }: GuideTocSidebarProps) {
+  const { t } = useI18n();
+  const { tocGroups: TOC_GROUPS } = useContent();
   const [filter, setFilter] = useState('');
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
   const navigate = useNavigate();
@@ -30,31 +33,31 @@ export function GuideTocSidebar({
 
   return (
     <aside
-      aria-label="فهرس الدليل"
+      aria-label={t('toc.label', 'فهرس الدليل')}
       className="hidden lg:flex flex-col sticky top-[84px] self-start max-h-[calc(100vh-104px)] rounded-2xl border border-border bg-surface shadow-soft overflow-hidden"
     >
       <div className="p-4 border-b border-border space-y-3">
         <div className="flex items-center justify-between gap-2">
           <strong className="text-[15px] font-bold text-text">
-            فهرس الدليل
+            {t('toc.label', 'فهرس الدليل')}
           </strong>
           {onCollapse && (
             <button
               type="button"
               onClick={onCollapse}
-              aria-label="إخفاء الفهرس الجانبي"
-              title="إخفاء الفهرس"
+              aria-label={t('toc.hideAria', 'إخفاء الفهرس الجانبي')}
+              title={t('toc.hideTitle', 'إخفاء الفهرس')}
               className="inline-flex items-center gap-1 text-xs font-bold text-text-muted hover:text-primary transition"
             >
               <PanelRightClose className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
-              <span>إخفاء</span>
+              <span>{t('toc.hide', 'إخفاء')}</span>
             </button>
           )}
         </div>
 
         <div className="space-y-1">
           <div className="flex items-center justify-between text-[11.5px] text-text-subtle">
-            <span>تقدم القراءة</span>
+            <span>{t('toc.readingProgress', 'تقدم القراءة')}</span>
           </div>
           <ReadingProgress />
         </div>
@@ -69,14 +72,14 @@ export function GuideTocSidebar({
             type="search"
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
-            placeholder="صفّي الفهرس..."
-            aria-label="تصفية أقسام الفهرس"
+            placeholder={t('toc.filterPlaceholder', 'صفّي الفهرس...')}
+            aria-label={t('toc.filterAria', 'تصفية أقسام الفهرس')}
             className="w-full ps-9 pe-3 py-2 rounded-xl border border-border bg-surface-muted text-[13px] text-text placeholder:text-text-subtle outline-none focus:border-primary transition"
           />
         </div>
       </div>
 
-      <nav className="flex-1 overflow-y-auto thin-scroll p-2.5 space-y-2" aria-label="أقسام الدليل">
+      <nav className="flex-1 overflow-y-auto thin-scroll p-2.5 space-y-2" aria-label={t('toc.sectionsAria', 'أقسام الدليل')}>
         {TOC_GROUPS.map((group) => {
           const items = group.items.filter(
             (it) =>
@@ -154,7 +157,7 @@ export function GuideTocSidebar({
             ),
           ) && (
             <p className="text-center text-xs text-text-muted py-4 m-0">
-              لا توجد أقسام مطابقة.
+              {t('toc.noMatches', 'لا توجد أقسام مطابقة.')}
             </p>
           )}
       </nav>
@@ -168,7 +171,7 @@ export function GuideTocSidebar({
           onClick={() => navigate('/contact')}
           className="text-primary font-bold hover:underline underline-offset-4 block"
         >
-          تحتاج استشارة أو تحليلاً مجانياً؟
+          {t('toc.needHelp', 'تحتاج استشارة أو تحليلاً مجانياً؟')}
         </button>
       </div>
     </aside>
