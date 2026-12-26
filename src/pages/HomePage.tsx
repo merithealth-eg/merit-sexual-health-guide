@@ -377,8 +377,8 @@ export default function HomePage({
 
         <div className="flex flex-wrap items-center justify-between gap-3 px-1 text-sm text-text-muted">
           <span>
-            أُعدَّ هذا الدليل بواسطة <strong className="text-text">{SITE_CONFIG.founderName}</strong>،
-            مؤسس {SITE_CONFIG.initiativeName}.
+            أُعدَّ هذا الدليل بواسطة{' '}
+            <strong className="text-text">{SITE_CONFIG.initiativeName}</strong>.
           </span>
           <Link
             to="/about"
