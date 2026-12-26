@@ -2,7 +2,6 @@ import { Lock } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
-import { Callout } from '../components/guide/Callout';
 
 const PRIVACY_POINTS = [
   {
@@ -17,7 +16,7 @@ const PRIVACY_POINTS = [
   },
   {
     title: 'جمع أقل قدر من البيانات',
-    text: 'هذا الموقع لا يضم نماذج لإدخال البيانات الصحية أو الشخصية، ولا يستخدم أدوات تتبع إعلاني أو تحليلات طرف ثالث على استعلامات البحث.',
+    text: 'الموقع نفسه لا يحفظ أي بيانات صحية أو شخصية. استبيان صفحة الطوارئ لا يُخزَّن على الموقع: إجاباتك تُرسل عبر واتساب، وواتساب يُظهر رقم هاتفك لمن تستقبل الرسالة. ولا يستخدم الموقع أدوات تتبع إعلاني أو تحليلات طرف ثالث.',
   },
   {
     title: 'طريقة حفظ بيانات التواصل وحذفها',
@@ -57,11 +56,8 @@ export default function PrivacyPage() {
         </p>
       </div>
 
-      <Callout tone="note" title="تنويه بالشفافية">
-        التزاماً بعدم كتابة وعود غير مؤكدة عملياً، جرى تعليم البنود التي تتعلق
-        بإجراءات الفريق الداخلية خارج الموقع لتأكيدها ومراجعتها من قِبل صاحب
-        المبادرة قبل الاعتماد النهائي.
-      </Callout>
+      {/* تنويه داخلي مخفي عن الزوار: البنود التي تحتاج تأكيد صاحب المبادرة معلَّمة
+          في بيانات PRIVACY_POINTS بحقل confirmNote ولا تُعرض على الموقع. */}
 
       <div className="space-y-4">
         {PRIVACY_POINTS.map((pt) => (
@@ -72,11 +68,7 @@ export default function PrivacyPage() {
             <p className="m-0 text-[15px] text-text leading-relaxed">
               {pt.text}
             </p>
-            {pt.confirmNote && (
-              <p className="m-0 text-[12.5px] text-text-subtle font-medium">
-                {pt.confirmNote}
-              </p>
-            )}
+            {/* confirmNote داخلي: لا يُعرض للزوار. */}
           </section>
         ))}
       </div>
