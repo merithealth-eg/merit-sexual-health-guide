@@ -9,37 +9,29 @@ export const HIV_WINDOW_PERIODS: WindowPeriodItem[] = [
     minDays: 10,
     maxDays: 33,
     description:
-      'يبحث مباشرة عن المادة الوراثية للفيروس في الدم، وعادةً ما يكون الأسرع في الكشف عن العدوى الحديثة.',
+      'يبحث مباشرة عن المادة الوراثية للفيروس في الدم، وعادةً ما يكون الأسرع في الكشف عن العدوى الحديثة. وهو نوع اختبار مختلف، وليس من تقسيم الأجيال.',
+  },
+];
+
+// فترات النافذة حسب جيل الاختبار — أرقام مقدَّمة من فريق المبادرة، مكتوبة بالأيام.
+export const GENERATION_WINDOWS = [
+  {
+    id: 'rapid-4th',
+    name: 'الاختبار السريع من الجيل الرابع',
+    englishName: 'Rapid 4th generation',
+    daysLabel: '14 يومًا',
   },
   {
-    id: 'lab-ag-ab',
-    name: 'مستضد / أجسام مضادة مخبري من الوريد',
-    englishName: 'Lab Ag/Ab (4th Gen)',
-    rangeLabel: '18–45 يوماً',
-    minDays: 18,
-    maxDays: 45,
-    description:
-      'يكشف عن الأجسام المضادة ومستضد p24 معاً عبر عينة دم تُسحب من الوريد وتُحلل في المختبر.',
+    id: 'gen-3',
+    name: 'اختبار الجيل الثالث',
+    englishName: '3rd generation',
+    daysLabel: '28 يومًا',
   },
   {
-    id: 'rapid-ag-ab',
-    name: 'الاختبار السريع المشترك من الإصبع',
-    englishName: 'Rapid Ag/Ab',
-    rangeLabel: '18–90 يوماً',
-    minDays: 18,
-    maxDays: 90,
-    description:
-      'اختبار سريع من وخز الإصبع يكشف المستضد والأجسام المضادة، لكنه يحتاج فترة أطول من المخبري للاستبعاد الكامل.',
-  },
-  {
-    id: 'antibody-home',
-    name: 'الأجسام المضادة (ومنها أغلب الاختبارات المنزلية)',
-    englishName: 'Antibody / Self-test',
-    rangeLabel: '23–90 يوماً',
-    minDays: 23,
-    maxDays: 90,
-    description:
-      'تبحث عن الأجسام المضادة فقط (من الدم أو مسحة الفم في بعض الاختبارات المنزلية)، وقد تحتاج حتى 90 يوماً لإعطاء نتيجة قطعية.',
+    id: 'gen-2',
+    name: 'اختبار الجيل الثاني',
+    englishName: '2nd generation',
+    daysLabel: '56 يومًا',
   },
 ];
 
