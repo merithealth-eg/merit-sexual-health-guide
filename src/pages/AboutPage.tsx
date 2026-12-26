@@ -56,7 +56,7 @@ export default function AboutPage() {
           <span>{t('about.kicker', 'عن المبادرة')}</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
-          {SITE_CONFIG.initiativeName}
+          {t('site.initiativeName', SITE_CONFIG.initiativeName)}
         </h1>
         <p className="text-lg font-bold text-primary m-0">
           «{t('site.slogan', SITE_CONFIG.slogan)}»
