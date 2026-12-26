@@ -27,6 +27,18 @@ export const SOURCES: SourceItem[] = [
     url: 'https://www.who.int/news-room/fact-sheets/detail/mpox',
   },
   {
+    id: 'who-hbv-treatment',
+    org: 'WHO',
+    title: 'منظمة الصحة العالمية: التهاب الكبد B — العلاج',
+    url: 'https://www.who.int/news-room/fact-sheets/detail/hepatitis-b',
+  },
+  {
+    id: 'who-hbv-2024',
+    org: 'WHO',
+    title: 'منظمة الصحة العالمية: إرشادات 2024 لالتهاب الكبد B المزمن',
+    url: 'https://www.who.int/publications/i/item/9789240087645',
+  },
+  {
     id: 'who-hav',
     org: 'WHO',
     title: 'منظمة الصحة العالمية: التهاب الكبد A (Hepatitis A)',
