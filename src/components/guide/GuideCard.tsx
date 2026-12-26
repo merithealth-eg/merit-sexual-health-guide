@@ -135,7 +135,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
             [
               ['الأعراض', QUICK_SUMMARIES[section.slug].symptoms],
               ['الفحص', QUICK_SUMMARIES[section.slug].testing],
-              ['العلاج', QUICK_SUMMARIES[section.slug].treatment],
+              [QUICK_SUMMARIES[section.slug].treatmentLabel ?? 'العلاج', QUICK_SUMMARIES[section.slug].treatment],
               ['اللقاح', QUICK_SUMMARIES[section.slug].vaccine],
             ] as const
           ).map(([label, value]) => (
