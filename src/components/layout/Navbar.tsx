@@ -36,6 +36,8 @@ export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
               end={item.end}
               className={({ isActive }) =>
                 `h-full inline-flex items-center px-2 xl:px-3 text-[13.5px] xl:text-[15px] whitespace-nowrap border-b-[3px] transition ${
+                  item.to === '/about' || item.to === '/contact' ? 'hidden xl:inline-flex ' : ''
+                }${
                   isActive
                     ? 'border-primary text-primary font-bold'
                     : item.to === '/urgent'
@@ -61,7 +63,7 @@ export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
             to="/about"
             aria-label="من نحن"
             title="من نحن"
-            className="hidden sm:inline-flex lg:hidden w-10 h-10 rounded-xl items-center justify-center text-text-muted hover:text-text hover:bg-surface-muted transition"
+            className="hidden sm:inline-flex xl:hidden w-10 h-10 rounded-xl items-center justify-center text-text-muted hover:text-text hover:bg-surface-muted transition"
           >
             <Info className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
           </NavLink>
@@ -69,7 +71,7 @@ export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
             to="/contact"
             aria-label="تواصل معنا"
             title="تواصل معنا"
-            className="hidden sm:inline-flex lg:hidden w-10 h-10 rounded-xl items-center justify-center text-primary hover:bg-accent-soft transition"
+            className="hidden sm:inline-flex xl:hidden w-10 h-10 rounded-xl items-center justify-center text-primary hover:bg-accent-soft transition"
           >
             <MessageCircle className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
           </NavLink>
