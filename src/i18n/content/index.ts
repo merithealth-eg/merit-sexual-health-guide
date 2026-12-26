@@ -23,6 +23,11 @@ import {
 } from './en/testingData';
 import { SOURCES_EN } from './en/sources';
 import { MOBILE_GUIDE_CHIPS_EN, TOC_GROUPS_EN } from './en/navigation';
+import { GUIDE_SECTIONS_FR, CATEGORY_META_FR, SYMPTOM_FILTER_CHIPS_FR } from './fr/guideSections';
+import { QUICK_SUMMARIES_FR } from './fr/quickSummaries';
+import { GENERATION_WINDOWS_FR, HIV_WINDOW_PERIODS_FR, TESTING_METHODS_FR } from './fr/testingData';
+import { SOURCES_FR } from './fr/sources';
+import { MOBILE_GUIDE_CHIPS_FR, TOC_GROUPS_FR } from './fr/navigation';
 
 export interface ContentBundle {
   guideSections: GuideSection[];
@@ -96,8 +101,23 @@ export const CONTENT_EN: ContentBundle = build(
   MOBILE_GUIDE_CHIPS_EN,
 );
 
+export const CONTENT_FR: ContentBundle = build(
+  GUIDE_SECTIONS_FR,
+  CATEGORY_META_FR,
+  SYMPTOM_FILTER_CHIPS_FR,
+  QUICK_SUMMARIES_FR,
+  HIV_WINDOW_PERIODS_FR,
+  GENERATION_WINDOWS_FR,
+  TESTING_METHODS_FR,
+  SOURCES_FR,
+  TOC_GROUPS_FR,
+  MOBILE_GUIDE_CHIPS_FR,
+);
+
 export function getContent(lang: LangCode): ContentBundle {
-  return lang === 'en' ? CONTENT_EN : CONTENT_AR;
+  if (lang === 'en') return CONTENT_EN;
+  if (lang === 'fr') return CONTENT_FR;
+  return CONTENT_AR;
 }
 
 // Keep the Arabic maps referenced so tree-shaking never drops them.
