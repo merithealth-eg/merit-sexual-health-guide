@@ -378,6 +378,10 @@ export const fr: StringDict = {
   'about.metaDescription':
     'Découvrez l\u2019Initiative Merit et sa mission : offrir un guide de santé sexuelle gratuitement et en toute confidentialité.',
   'about.kicker': 'À propos de l\u2019initiative',
+  'about.missionBody.0':
+    'Après avoir reçu des questions répétées sur ce que sont les infections sexuellement transmissibles, leurs modes de transmission et la différence entre une infection et une maladie, l\u2019Initiative Merit a préparé ce guide en langage simple, afin que l\u2019information de santé soit plus facile d\u2019accès et de compréhension.',
+  'about.missionBody.1':
+    'Ce guide vise à fournir un savoir initial fiable qui aide le lecteur à comprendre les infections, à reconnaître des symptômes possibles et à savoir quand un dépistage ou un avis médical est nécessaire, sans discours alarmiste ni stigmatisation.',
   'about.mission': 'Notre mission',
   'about.values': 'Nos valeurs essentielles',
   'about.value.0.title': 'Une information scientifique simplifiée',

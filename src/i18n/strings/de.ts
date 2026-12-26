@@ -378,6 +378,10 @@ export const de: StringDict = {
   'about.metaDescription':
     'Lernen Sie die Merit-Initiative und ihre Aufgabe kennen: einen Leitfaden zur sexuellen Gesundheit kostenlos und vollständig vertraulich bereitzustellen.',
   'about.kicker': 'Über die Initiative',
+  'about.missionBody.0':
+    'Nach wiederholten Fragen dazu, was sexuell übertragbare Infektionen sind, wie sie übertragen werden und worin der Unterschied zwischen einer Infektion und einer Krankheit besteht, hat die Merit-Initiative diesen Leitfaden in einfacher Sprache erstellt, damit Gesundheitsinformationen leichter zugänglich und verständlich sind.',
+  'about.missionBody.1':
+    'Dieser Leitfaden soll verlässliches Grundwissen vermitteln, das Leserinnen und Lesern hilft, Infektionen zu verstehen, mögliche Symptome zu erkennen und zu wissen, wann ein Test oder eine ärztliche Beratung nötig ist — ohne Alarmismus und ohne Stigma.',
   'about.mission': 'Unsere Aufgabe',
   'about.values': 'Unsere Grundwerte',
   'about.value.0.title': 'Vereinfachtes wissenschaftliches Wissen',

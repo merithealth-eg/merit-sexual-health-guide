@@ -6,6 +6,7 @@ import { useI18n } from '../i18n/I18nProvider';
 import { STATIC_PAGES_EN } from '../i18n/content/en/search';
 import { STATIC_PAGES_FR } from '../i18n/content/fr/search';
 import { STATIC_PAGES_ES } from '../i18n/content/es/search';
+import { STATIC_PAGES_DE } from '../i18n/content/de/search';
 
 export interface SearchResult {
   id: string;
@@ -138,7 +139,9 @@ export function useSearch(query: string): SearchResult[] {
           ? STATIC_PAGES_FR
           : lang === 'es'
             ? STATIC_PAGES_ES
-            : STATIC_PAGES;
+            : lang === 'de'
+              ? STATIC_PAGES_DE
+              : STATIC_PAGES;
     const pages = pageSet.map((p) => ({
       id: p.id,
       title: p.title,

@@ -59,22 +59,17 @@ export default function AboutPage() {
           {SITE_CONFIG.initiativeName}
         </h1>
         <p className="text-lg font-bold text-primary m-0">
-          «{SITE_CONFIG.slogan}»
+          «{t('site.slogan', SITE_CONFIG.slogan)}»
         </p>
       </div>
 
       <section className="merit-card p-6 sm:p-7 space-y-3 text-[15.5px] leading-[1.95] text-text">
         <h2 className="text-xl font-bold m-0 text-primary">{t('about.mission', 'رسالتنا')}</h2>
         <p className="m-0">
-          قررنا نحن <strong>{SITE_CONFIG.initiativeName}</strong>، بعد تلقي أسئلة
-          متكررة حول ماهية العدوى
-          المنقولة جنسياً وطرق انتقالها والفرق بين العدوى والمرض، إعداد هذا الدليل
-          بلغة مبسطة؛ حتى يسهل الوصول إلى المعلومات الصحية وفهمها.
+          {t('about.missionBody.0', 'قررنا نحن مبادرة ميريت، بعد تلقي أسئلة متكررة حول ماهية العدوى المنقولة جنسياً وطرق انتقالها والفرق بين العدوى والمرض، إعداد هذا الدليل بلغة مبسطة؛ حتى يسهل الوصول إلى المعلومات الصحية وفهمها.')}
         </p>
         <p className="m-0">
-          يهدف هذا الدليل إلى تقديم معرفة أولية موثوقة تساعد القارئ على فهم
-          العدوى، والتعرف إلى الأعراض المحتملة، ومعرفة متى يحتاج إلى الفحص أو
-          الاستشارة الطبية، بعيداً عن التخويف والوصم.
+          {t('about.missionBody.1', 'يهدف هذا الدليل إلى تقديم معرفة أولية موثوقة تساعد القارئ على فهم العدوى، والتعرف إلى الأعراض المحتملة، ومعرفة متى يحتاج إلى الفحص أو الاستشارة الطبية، بعيداً عن التخويف والوصم.')}
         </p>
       </section>
 
