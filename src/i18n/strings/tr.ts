@@ -1,7 +1,426 @@
 import type { StringDict } from './index';
 
-/**
- * Turc — interface strings not written yet.
- * Every key falls back to the Arabic source text until this file is filled.
- */
-export const tr: StringDict = {};
+export const tr: StringDict = {
+  // ---- site identity -------------------------------------------------------
+  'site.brandName': 'Merit',
+  'site.initiativeName': 'Merit Girişimi',
+  'site.guideTitle': 'Cinsel Sağlık Rehberi',
+  'site.slogan': 'Güvenilir bilgi… tam bir gizlilik içinde ve damgalamadan',
+  'site.statusBadge': 'Eğitim içeriği — tıbbi inceleme sürüyor',
+  'site.lastPrepared': 'Aralık 2026',
+  'site.privacySummary':
+    'Merit Girişimi’nin tüm hizmetleri tamamen ücretsizdir. Gizliliğe ve başvuran kişilerin özel hayatına kesin biçimde saygı gösterilerek sunulur; verileri veya iletişim bilgileri onamları olmadan paylaşılmaz.',
+  'site.disclaimer':
+    'Bu rehber ilk sağlık eğitimi içindir; ne hekimin ne de testin yerini tutar. Bir enfeksiyon yalnızca belirtilere bakılarak teşhis edilemez; kendi başınıza tedaviye veya antibiyotiğe başlamayın.',
+  'site.footerDisclaimer':
+    'Bu site başlangıç düzeyinde eğitim materyalidir; kendi kendine teşhis veya tedavi yazılması için değildir. Acil bir durumda ya da yakın zamanda bir maruz kalma olduysa doğrudan tıbbi yardıma başvurun.',
+  'site.free.0': 'Ücretsiz test',
+  'site.free.1': 'Ücretsiz koruma kiti',
+  'site.free.2': 'Ücretsiz ve gizli danışmanlık',
+
+  // ---- navigation ----------------------------------------------------------
+  'nav.home': 'Ana sayfa',
+  'nav.guide': 'Enfeksiyonlar',
+  'nav.testing': 'Testler',
+  'nav.prevention': 'Korunma',
+  'nav.urgent': 'Acil',
+  'nav.contact': 'İletişim',
+  'nav.about': 'Hakkında',
+  'nav.guideFull': 'Enfeksiyon rehberi',
+  'nav.testingFull': 'Testler ve pencere dönemi',
+  'nav.preventionFull': 'Korunma ve aşılar',
+  'nav.urgentFull': 'Ne zaman hekime gitmeli? (acil)',
+  'nav.sources': 'Tıbbi kaynaklar',
+  'nav.privacy': 'Gizlilik politikası',
+  'nav.openMenu': 'Menüyü aç',
+  'nav.closeMenu': 'Menüyü kapat',
+  'nav.menuNavLabel': 'Gezinme menüsü',
+  'nav.mainNav': 'Ana gezinme',
+  'nav.drawerLinks': 'Menü bağlantıları',
+  'nav.theme': 'Görünüm',
+  'nav.search': 'Rehberde ara',
+  'nav.searchPlaceholder': 'Rehberde ara...',
+  'nav.allFree': 'Merit Girişimi’nin tüm hizmetleri ücretsizdir ve tamamen gizlidir.',
+  'strip.label': 'Hızlı gezinme',
+  'root.skip': 'Ana içeriğe geç',
+  'root.toc': 'Rehberin içindekiler bölümünü aç',
+  'root.tocShort': 'İçindekiler',
+  'switcher.label': 'Dil',
+  'switcher.soon': 'Yakında',
+  'crumb.label': 'Sayfa yolu',
+  'crumb.home': 'Ana sayfa',
+  'crumb.guide': 'Enfeksiyon rehberi',
+
+  // ---- footer --------------------------------------------------------------
+  'footer.sections': 'Rehber bölümleri',
+  'footer.guide': 'Enfeksiyon rehberi',
+  'footer.testing': 'Testler ve pencere dönemleri',
+  'footer.prevention': 'Korunma ve aşılar',
+  'footer.urgent': 'Ne zaman hekime gitmeli?',
+  'footer.sources': 'Tıbbi kaynaklar',
+  'footer.about': 'Hakkında',
+  'footer.contact': 'İletişim',
+  'footer.privacy': 'Gizlilik politikası',
+  'footer.contactConfidential': 'Gizli iletişim',
+  'footer.whatsapp': 'WhatsApp',
+  'footer.phone': 'Telefon',
+  'footer.x': 'X (Twitter)',
+  'footer.lastPrepared': 'Son hazırlanma',
+
+  // ---- shared UI -----------------------------------------------------------
+  'common.scrollTop': 'Sayfanın başına dön',
+  'common.top': 'Başa dön',
+  'common.waLabel': 'WhatsApp üzerinden gizli iletişim',
+  'common.waTitle': 'Bize WhatsApp’tan yazın',
+  'quickExit.label': 'Gizlilik için hızlı çıkış',
+  'theme.choose': 'Sitenin görünümünü seçin',
+  'theme.toLight': 'Açık moda geç',
+  'theme.toDark': 'Koyu moda geç',
+  'theme.light': 'Açık mod',
+  'theme.dark': 'Koyu mod',
+  'theme.opt.light': 'Açık',
+  'theme.opt.dark': 'Koyu',
+  'theme.opt.system': 'Otomatik',
+  'pep.regionLabel': 'Maruz kalma ve yardım isteme konusunda acil uyarı',
+  'pep.titleBefore': 'Son 72 saat içinde olası',
+  'pep.titleAfter': 'maruz kalma mı var?',
+  'pep.bodyBefore': 'Her saat önemlidir: Bir',
+  'pep.bodyAfter': 'değerlendirmesi mümkün olan en kısa sürede başlamalıdır.',
+  'pep.cta': 'Şimdi ne yapmalıyım?',
+  'pep.dismiss': 'PEP uyarısını gizle',
+  'quick.symptoms': 'Belirtiler',
+  'quick.testing': 'Testler',
+  'quick.treatment': 'Tedavi',
+  'quick.vaccine': 'Aşı',
+  'transmit.yes': 'Bilinen bulaşma yolları',
+  'transmit.no': 'Şunlarla bulaşmaz',
+
+  // ---- home ----------------------------------------------------------------
+  'home.metaDescription':
+    'Cinsel yolla bulaşan enfeksiyonlar, testler, korunma ve ne zaman hekime gidileceği konusunda sade ve güvenilir bir rehber — Merit Girişimi.',
+  'home.badge': 'Ücretsiz ve gizli eğitim içeriği',
+  'home.heroBody':
+    'Enfeksiyonlar, bulaşma yolları, belirtileri, testler ve korunma hakkında sade bilgiler. Sağlık bilgisi bilinçli karar vermeye yardımcı olur ve tıbbi tanının yerini tutmaz.',
+  'home.cta.recentExposure': 'Yakın zamanda maruz kaldım',
+  'home.cta.symptoms': 'Belirtilerim var',
+  'home.cta.wantTest': 'Test yaptırmak istiyorum',
+  'home.searchPlaceholder': 'Bir enfeksiyon veya belirti arayın...',
+  'home.searchAria': 'Cinsel sağlık rehberinde ara',
+  'home.searchNow': 'Ara',
+  'home.try': 'Deneyin:',
+  'home.whereToStart': 'Nereden başlamalı?',
+  'home.learnMore': 'Daha fazla bilgi',
+  'home.browseByCategory': 'Rehbere kategoriye göre göz atın',
+  'home.openFullGuide': 'Tam rehberi aç',
+  'home.contactTitle': 'Ücretsiz ve tamamen gizli biçimde bize ulaşın',
+  'home.contactBody': 'Ücretsiz test, ücretsiz koruma kiti veya her türlü danışmanlık.',
+  'home.waCta': 'Bize WhatsApp’tan yazın',
+  'home.onX': 'X üzerinde',
+  'home.disclaimerTitle': 'Nazik bir tıbbi not',
+  'home.preparedBy': 'Bu rehberi hazırlayan',
+  'home.readAbout': 'Girişim hakkında daha fazla bilgi',
+  'home.chip.burning': 'İdrar yaparken yanma',
+  'home.chip.discharge': 'Akıntı',
+  'home.chip.hiv': 'HIV',
+  'home.chip.hpv': 'HPV',
+  'home.chip.syphilis': 'Sifiliz',
+  'home.chip.mpox': 'Mpox',
+  'home.icon.intro': 'Giriş',
+  'home.icon.prevention': 'Korunma',
+  'home.icon.testing': 'Testler',
+  'home.icon.infections': 'Enfeksiyonlar',
+  'home.icon.vaccines': 'Aşılar',
+  'home.icon.sexualHealth': 'Cinsel sağlık',
+  'home.icon.urgent': 'Acil',
+  'home.icon.contact': 'İletişim',
+  'home.icon.sources': 'Kaynaklar',
+  'home.intent.urgent.kicker': 'Acil',
+  'home.intent.urgent.title': 'Son 72 saat içinde olası maruz kalma mı oldu?',
+  'home.intent.urgent.sub': 'Mümkün olan en kısa sürede PEP değerlendirmesi — her saat önemlidir.',
+  'home.intent.guide.kicker': 'Buradan başlayın',
+  'home.intent.guide.title': 'Bir enfeksiyon veya belirti hakkında bilgi arıyorum',
+  'home.intent.guide.sub': 'Enfeksiyon rehberini sade bir dille, damgalamadan inceleyin.',
+  'home.intent.testing.kicker': 'Testler',
+  'home.intent.testing.title': 'Testleri ve pencere dönemini anlamak istiyorum',
+  'home.intent.testing.sub': 'NAT · Laboratuvar Ag/Ab · hızlı · evde.',
+  'home.intent.prevention.kicker': 'Korunma',
+  'home.intent.prevention.title': 'Korunma, aşılar ve PrEP/PEP',
+  'home.intent.prevention.sub': 'Net pratik adımlar ve I=I ilkesi.',
+
+  // ---- guide ---------------------------------------------------------------
+  'guide.metaTitle': 'Cinsel yolla bulaşan enfeksiyonlar rehberi',
+  'guide.metaDescription':
+    'Cinsel yolla bulaşan enfeksiyonlar için kapsamlı ve sade bir rehber: bulaşma, belirtiler, tanı ve benzer durumlar.',
+  'guide.title': 'Cinsel yolla bulaşan enfeksiyonlar rehberi',
+  'guide.subtitle':
+    'Viral, bakteriyel ve paraziter enfeksiyonlar ile benzer durumlar hakkında sade ve güvenilir bilgiler.',
+  'guide.showToc': 'İçindekileri göster',
+  'guide.filterBySymptom': 'Belirtiye göre filtrele',
+  'guide.filterNote': 'Bu filtreler yalnızca bilgiye hızlı erişim içindir,',
+  'guide.filterNoteStrong': 'tıbbi tanı yerine geçmez',
+  'guide.clearFilter': 'Filtreyi temizle',
+  'guide.noResults': 'Geçerli filtrelerle eşleşen bölüm yok',
+  'guide.showAll': 'Tüm bölümleri göster',
+  'guide.tab.all': 'Tümü',
+  'guide.tab.basics': 'Temel bilgiler',
+  'guide.tab.viral': 'Viral',
+  'guide.tab.bacterial': 'Bakteriyel',
+  'guide.tab.parasitic': 'Paraziter ve deri',
+  'guide.tab.lookalikes': 'Benzer durumlar',
+
+  // ---- guide card ----------------------------------------------------------
+  'card.copiedLink': 'Bölüm bağlantısı kopyalandı',
+  'card.linkLabel': 'Bölüm bağlantısı',
+  'card.copiedTestName': 'Test adı kopyalandı',
+  'card.testName': 'Test adı',
+  'card.shareLink': 'Bağlantıyı paylaş:',
+  'card.copyLink': 'Bağlantıyı kopyala',
+  'card.standalone': 'Ayrı sayfa',
+  'card.copyTestNameLabel': 'Test adını kopyala:',
+  'card.sources': 'Kaynaklar:',
+  'card.reviewDateLabel': 'Bu bölümün tıbbi inceleme tarihi:',
+  'card.underReview': 'Tıbbi inceleme sürüyor',
+
+  // ---- guide index ---------------------------------------------------------
+  'toc.label': 'İçindekiler',
+  'toc.close': 'İçindekileri kapat',
+  'toc.hideAria': 'Yan içindekileri gizle',
+  'toc.hideTitle': 'İçindekileri gizle',
+  'toc.hide': 'Gizle',
+  'toc.readingProgress': 'Okuma ilerlemesi',
+  'toc.filterPlaceholder': 'İçindekileri filtrele...',
+  'toc.filterSectionsPlaceholder': 'İçindekiler bölümlerini filtrele...',
+  'toc.filterAria': 'İçindekiler bölümlerini filtrele',
+  'toc.sectionsAria': 'Rehber bölümleri',
+  'toc.noMatches': 'Eşleşen bölüm yok.',
+  'toc.needHelp': 'Danışmanlık veya ücretsiz test ister misiniz?',
+
+  // ---- topic page ----------------------------------------------------------
+  'topic.notFoundMeta': 'Konu bulunamadı',
+  'topic.notFound': 'Bu konuyu rehberde bulamadık',
+  'topic.notFoundBody': 'Tam enfeksiyon rehberine dönebilir veya aramayı kullanabilirsiniz.',
+  'topic.openGuide': 'Enfeksiyon rehberini aç',
+  'topic.readingTime': 'Okuma',
+  'topic.minutes': 'dakika',
+  'topic.prev': 'Önceki bölüm',
+  'topic.next': 'Sonraki bölüm',
+  'topic.questionAbout': 'Sorunuz mu var:',
+  'topic.questionBody':
+    'WhatsApp üzerinden gizli danışmanlık veya ücretsiz test isteyebilirsiniz.',
+  'topic.waMessage': 'Merhaba, şu konuda gizli bir soru sormak istiyorum:',
+  'topic.waCta': 'WhatsApp üzerinden gizli iletişim',
+
+  // ---- search --------------------------------------------------------------
+  'search.pageLabel': 'Sayfa',
+  'search.placeholder': 'Bir enfeksiyon veya belirti arayın...',
+  'search.inputAria': 'Arama terimi',
+  'search.clear': 'Aramayı temizle',
+  'search.close': 'Kapat',
+  'search.suggestions': 'Öneriler:',
+  'search.hintBefore': 'Bir enfeksiyonun adını (sifiliz veya',
+  'search.hintAfter':
+    ' gibi), bir belirtiyi (idrar yaparken yanma veya bir ülser gibi) ya da hızlı erişim için İngilizce kısaltmayı yazın.',
+  'search.noResults': 'Sonuç yok',
+  'search.tryAnotherBefore': 'Başka bir kelimeyi veya İngilizce terimi deneyin (',
+  'search.tryAnotherMid': 'veya',
+  'search.tryAnotherAfter': ' gibi).',
+  'search.count': 'Sonuç sayısı:',
+  'search.chip.pep': 'PEP',
+  'search.chip.bv': 'BV',
+
+  // ---- testing page --------------------------------------------------------
+  'testing.title': 'Testler ve pencere dönemi',
+  'testing.metaDescription':
+    'Enfeksiyon testleri, farklı pencere dönemleri ve HIV sonuçlarının test türüne göre nasıl değiştiği hakkında sade bilgiler.',
+  'testing.whenUseful': 'Bir sonuç ne zaman işe yarar?',
+  'testing.whenUsefulBody':
+    'Bir enfeksiyonun testte görünmeye başladığı zaman, virüse, test türüne ve maruz kalınan bölgeye göre değişir.',
+  'testing.hivWindowTitle': 'HIV pencere dönemi',
+  'testing.byGeneration': 'Test nesline göre',
+  'testing.byGenerationBody':
+    'Bir sonucun işe yarar hale geldiği süre test nesline göre değişir:',
+  'testing.differentTestType': 'farklı bir test türü',
+  'testing.differentTestTypeBody':
+    'Yukarıdaki nesil sınıflandırmasına girmez ve burada ayrı bir test türü olarak sunulur:',
+  'testing.earlyNegativeTitle': 'Erken negatif sonuç enfeksiyonu her zaman dışlamaz',
+  'testing.earlyNegativeBody':
+    'Sağlık uzmanınızın belirlediği tekrar test takvimini izleyin; bu, test türüne ve maruz kalma tarihine bağlıdır.',
+  'testing.sampleTypes': 'Örnek türleri ve testler',
+  'testing.freeTestTitle': 'Ücretsiz test ister misiniz?',
+  'testing.freeTestBody': 'Size uygun hizmeti öğrenmek için gizli biçimde bize ulaşın.',
+  'testing.waMessage': 'Merhaba, ücretsiz test ve durumuma uygun testler hakkında bilgi almak istiyorum.',
+  'testing.waCta': 'WhatsApp’tan iletişime geç',
+
+  // ---- prevention page -----------------------------------------------------
+  'prevention.title': 'Korunma, aşılar ve PrEP/PEP',
+  'prevention.metaDescription':
+    'Cinsel yolla bulaşan enfeksiyonlardan korunmak için pratik adımlar: prezervatif, aşılar, PrEP, PEP ve I=I ilkesi.',
+  'prevention.crumb': 'Korunma ve aşılar',
+  'prevention.kicker': 'Damgalamadan pratik adımlar',
+  'prevention.heading': 'Korunmak ve bulaşma riskini azaltmak',
+  'prevention.pillar.0.title': 'Prezervatif ve oral bariyerler',
+  'prevention.pillar.0.text':
+    'Her ilişkide doğru kullanıldığında bulaşmayı belirgin biçimde azaltır; ancak örtülmeyen deri yoluyla bulaşan enfeksiyonların (herpes, HPV, sifiliz ve mpox gibi) hepsini önlemez.',
+  'prevention.pillar.1.title': 'Aşılar ve aşılanma (HBV / HAV / HPV / Mpox)',
+  'prevention.pillar.1.text':
+    'Hepatit B’ye karşı aşılanma onu önlemenin en önemli yoludur; ayrıca HPV (Gardasil gibi — korur, var olan enfeksiyonu tedavi etmez), hepatit A ve tıbbi önerilere göre bazı gruplar için mpox aşısı vardır.',
+  'prevention.pillar.2.title': 'Temastan önce korunma (PrEP)',
+  'prevention.pillar.2.text':
+    'Olası bir HIV maruziyetinden önce, bundan yararlanabilecek kişilerin aldığı koruyucu ilaçlar. Günlük şemalar ve ilaca ve önerilere bağlı şemalar vardır. 2-1-1 şeması herkese ve her maruziyet türüne uygun değildir ve uzman görüşü olmadan kullanılmamalıdır.',
+  'prevention.pillar.3.title': 'Temastan sonra acil korunma (PEP)',
+  'prevention.pillar.3.text':
+    'Olası bir HIV maruziyetinden sonra hemen hekime başvurulmalı ve tedaviye mümkün olan en kısa sürede başlanmalıdır; önerilere göre başlangıç 72 saati geçmemelidir ve tedavi genellikle 28 gün sürer.',
+  'prevention.pillar.4.title': 'İğneleri ve kesici aletleri paylaşmamak',
+  'prevention.pillar.4.text':
+    'İğneleri, enjektörleri veya kesici aletleri paylaşmamak ve dövme ile piercing malzemesinin steril ve güvenli olduğunu kontrol etmek HIV ile hepatit B ve C’yi önler.',
+  'prevention.pillar.5.title': 'Test yaptırmak ve partnerle damgalamadan konuşmak',
+  'prevention.pillar.5.text':
+    'Uygun testleri yapmak ve partnerle testleri suçlamadan, damgalamadan konuşmak. Enfeksiyon tanısı konursa hekimin tedavi konusundaki önerilerine uymak ve ilgili partnerleri güvenli biçimde bilgilendirmek.',
+  'prevention.uuTitle': 'I=I ilkesi (saptanamayan = cinsel yolla bulaşmayan)',
+  'prevention.uuBodyBefore': 'HIV ile yaşayan bir kişide düzenli tedavi,',
+  'prevention.uuBodyAfter':
+    'viral yükü saptanamayan düzeye indirebilir; saptanamazlık sürdüğü sürece virüs cinsel yolla bulaşmaz.',
+  'prevention.packTitle': 'Ücretsiz koruma kiti isteyin',
+  'prevention.packBody':
+    'Merit Girişimi, verilerinizi paylaşmadan, tam bir gizlilik içinde ücretsiz koruma kiti sunar.',
+  'prevention.waMessage':
+    'Merhaba, Merit Girişimi’nden ücretsiz koruma kiti istemek için bilgi almak istiyorum.',
+  'prevention.waCta': 'WhatsApp',
+  'prevention.urgentCta': 'Son 72 saat içinde maruz kalma mı oldu?',
+
+  // ---- urgent page ---------------------------------------------------------
+  'urgent.title': 'Ne zaman hekime gitmeli?',
+  'urgent.metaDescription':
+    'Derhal tıbbi yardım gerektiren acil durumlar (72 saat içinde PEP dahil) ve kısa sürede randevu gerektiren durumlar.',
+  'urgent.crumb': 'Ne zaman hekime gitmeli?',
+  'urgent.kicker': 'Acil durum yönergeleri ve tıbbi değerlendirme',
+  'urgent.item.0': 'PEP değerlendirmesi için 72 saat içinde olası HIV maruziyeti; ne kadar erken olursa o kadar iyi.',
+  'urgent.item.1': 'Ani veya şiddetli testis ağrısı, şiddetli alt karın ağrısı ya da pelvik ağrıyla birlikte ateş.',
+  'urgent.item.2': 'Görmede veya işitmede ani değişiklik ya da nörolojik belirtilerle birlikte şiddetli baş ağrısı.',
+  'urgent.item.3': 'Yakın zamanda cinsel saldırı: PEP, hepatit B korunması ve acil doğum kontrolünü içeren acil bakım.',
+  'urgent.soon.0': 'Olağandışı akıntı.',
+  'urgent.soon.1': 'Sürekli idrar yaparken yanma.',
+  'urgent.soon.2': 'Yeni bir genital ülser veya döküntü.',
+  'urgent.soon.3': 'Makat çevresinde kaşıntı, ülser veya ağrı.',
+  'urgent.soon.4': 'Olası maruz kalmayla birlikte gebelik.',
+  'urgent.soon.5': 'Belirti olmadan olası maruz kalma.',
+  'urgent.form.title': 'Maruz kalma hakkında kısa anket (isteğe bağlı)',
+  'urgent.form.subtitle':
+    'Yanıtlarınızı hızlı yönergelerle WhatsApp üzerinden gönderebilmemiz için aşağıdaki soruları yanıtlayın.',
+  'urgent.form.when': 'Maruz kalma ne zaman oldu?',
+  'urgent.form.protected': 'İlişki korumalı mıydı?',
+  'urgent.form.wounds': 'Yara var mıydı ya da önceden yara var mıydı?',
+  'urgent.form.type': 'Maruz kalma nasıl oldu?',
+  'urgent.form.customPlaceholder': 'Örneğin: 3 gün önce',
+  'urgent.form.within72': 'PEP değerlendirmesi için hemen en yakın sağlık kuruluşuna gidin ve WhatsApp’tan yanıt beklemeyin.',
+  'urgent.form.over72': 'PEP süresi geçmiş, ancak test takvimini belirlemek için bir hekime başvurun.',
+  'urgent.form.privacy':
+    'Yanıtlarınız sitede kaydedilmez; WhatsApp üzerinden gönderilir ve WhatsApp telefon numaranızı girişime gösterir.',
+  'urgent.form.submit': 'Yanıtları WhatsApp’tan gönder',
+  'urgent.form.intro': 'Merhaba, olası bir HIV maruziyeti hakkında acil anket istiyorum',
+  'urgent.form.notChosen': 'belirtilmedi',
+  'urgent.form.noDuration': 'süre belirtilmedi',
+  'urgent.form.since': 'önce:',
+  'urgent.bookSoon': 'Kısa sürede randevu alın',
+  'urgent.waNow': 'Şimdi WhatsApp',
+  'opt.خلال 24 ساعة': '24 saat içinde',
+  'opt.24–48 ساعة': '24–48 saat',
+  'opt.48–72 ساعة': '48–72 saat',
+  'opt.أكثر من 72 ساعة': '72 saatten fazla',
+  'opt.أكتب منذ متى حصل التعرض': 'Maruz kalmanın ne zaman olduğunu yazıyorum',
+  'opt.نعم': 'Evet',
+  'opt.لا': 'Hayır',
+  'opt.غير متأكد': 'Emin değilim',
+  'opt.نعم - جروح حديثة': 'Evet — yeni yaralar',
+  'opt.نعم - جروح سابقة': 'Evet — önceki yaralar',
+  'opt.علاقة جنسية': 'Cinsel ilişki',
+  'opt.وخز بإبرة أو مشاركة إبرة': 'İğne batması veya iğne paylaşımı',
+  'opt.جرح دموي أو تلامس دم': 'Kanayan yara veya kanla temas',
+  'opt.اعتداء جنسي / تعرض غير متفق عليه': 'Cinsel saldırı / rıza dışı maruz kalma',
+
+  // ---- contact page --------------------------------------------------------
+  'contact.title': 'İletişim',
+  'contact.metaDescription':
+    'Ücretsiz test, ücretsiz koruma kiti veya her türlü danışmanlık. WhatsApp, telefon veya X üzerinden tam gizlilikle.',
+  'contact.lead': 'Ücretsiz test, ücretsiz koruma kiti veya her türlü danışmanlık. Tam gizlilikle.',
+  'contact.body':
+    'Aşağıdaki WhatsApp düğmesini kullanabilir veya istediğiniz zaman doğrudan arayabilirsiniz. Merit Girişimi’nin tüm hizmetleri tamamen ücretsizdir ve tam bir gizlilikle sunulur.',
+  'contact.whatsapp': 'WhatsApp',
+  'contact.x': 'X (Twitter)',
+  'contact.privacyLine':
+    'Bu siteye yazdığınız hiçbir şey kaydedilmez; acil sayfasındaki anket yanıtlarınızı doğrudan WhatsApp üzerinden gönderir ve WhatsApp telefon numaranızı girişime gösterir.',
+  'contact.privacyTitle': 'Önce gizliliğiniz',
+  'contact.readPrivacy': 'Gizlilik politikasını oku',
+
+  // ---- privacy page --------------------------------------------------------
+  'privacy.title': 'Gizlilik politikası',
+  'privacy.metaDescription':
+    'Merit Girişimi’nin gizlilik ve veri asgariliği taahhüdü ve sitenin başvuran kişilerin özel hayatını nasıl ele aldığı.',
+  'privacy.kicker': 'Gizlilik ve özel hayatın korunması',
+  'privacy.point.0.title': 'Gerekli olmadıkça gerçek adı istememek',
+  'privacy.point.0.text':
+    'Eğitim bilgisi veya ilk danışmanlık isterken gerçek adınızı açıklamanız istenmez; ancak belirli bir sağlık kuruluşu veya laboratuvar bunu gerektirirse istenir.',
+  'privacy.point.1.title': 'Test sonuçlarını yayımlamamak veya paylaşmamak',
+  'privacy.point.1.text':
+    'Test sonuçlarının gizliliğine saygı gösterilir ve açık onamınız olmadan üçüncü kişilerle paylaşılmaz veya yayımlanmaz.',
+  'privacy.point.2.title': 'Mümkün olan en az veriyi toplamak',
+  'privacy.point.2.text':
+    'Sitenin kendisi hiçbir sağlık veya kişisel veri kaydetmez. Acil sayfasındaki anket sitede saklanmaz: yanıtlarınız WhatsApp üzerinden gönderilir ve WhatsApp telefon numaranızı alıcıya gösterir. Site reklam izleyicileri veya üçüncü taraf analiz araçları kullanmaz.',
+  'privacy.point.3.title': 'İletişim verilerinin saklanması ve silinmesi',
+  'privacy.point.3.text':
+    'WhatsApp, telefon veya X üzerinden bize ulaşmayı seçerseniz, mesajların saklanması ve silinmesi bu platformların politikalarına da bağlıdır. Bu sitede görünüm seçimi (açık/koyu/otomatik) yalnızca tarayıcınızda yerel olarak saklanır (localStorage).',
+  'privacy.point.4.title': 'Kanun açıklama gerektirdiğinde gizliliğin sınırları',
+  'privacy.point.4.text':
+    'Girişim mümkün olan en yüksek gizliliği taahhüt eder; aynı zamanda kanunun belirli istisnai durumlarda bilgi açıklanmasını isteyebileceği yasal sınırları da kabul eder.',
+
+  // ---- about page ----------------------------------------------------------
+  'about.title': 'Hakkında',
+  'about.metaDescription':
+    'Merit Girişimi’ni ve amacını tanıyın: cinsel sağlık rehberini ücretsiz ve tam gizlilikle sunmak.',
+  'about.kicker': 'Girişim hakkında',
+  'about.mission': 'Amacımız',
+  'about.values': 'Temel değerlerimiz',
+  'about.value.0.title': 'Sadeleştirilmiş bilimsel bilgi',
+  'about.value.0.text':
+    'Karmaşıklık ve korku dili olmadan açık ve güvenilir başlangıç bilgisi sunmak.',
+  'about.value.1.title': 'Tam gizlilik ve özel hayat',
+  'about.value.1.text':
+    'Başvuran kişilerin özel hayatına saygı göstermek ve verilerini veya iletişim bilgilerini onamları olmadan paylaşmamak.',
+  'about.value.2.title': 'Tamamen ücretsiz',
+  'about.value.2.text':
+    'Merit Girişimi’nin tüm hizmetleri tamamen ücretsizdir — testler, koruma kiti ve danışmanlık.',
+  'about.value.3.title': 'Damgalamaya ve korkuya karşı',
+  'about.value.3.text':
+    'Saygılı ve insani bir dil kullanmak ve damgalayıcı sözcükler yerine «cinsel yolla bulaşan enfeksiyon» terimini kullanmak.',
+  'about.value.4.title': 'Güvenlik ve şeffaflık',
+  'about.value.4.text':
+    'Tıbbi incelemenin durumunu açıkça belirtmek ve rehberi hekimin yerine geçen bir şey olarak sunmamak.',
+  'about.reviewTitle': 'Tıbbi inceleme durumu',
+  'about.statusLabel': 'Durum:',
+  'about.preparedLabel': 'Son hazırlanma:',
+  'about.reviewLabel': 'Son tıbbi inceleme:',
+  'about.notReviewed': 'Henüz yapılmadı (bir uzman hekimin incelemesinden sonra güncellenecek)',
+  'about.contactCta': 'Gizli iletişim',
+  'about.privacyCta': 'Gizlilik politikası',
+
+  // ---- sources page --------------------------------------------------------
+  'sources.title': 'Tıbbi kaynaklar',
+  'sources.metaDescription':
+    'Dünya Sağlık Örgütü (WHO) ve Centers for Disease Control and Prevention (CDC) tıbbi kaynaklarının listesi.',
+  'sources.kicker': 'Bilimsel kaynaklar',
+  'sources.countSuffix': 'kaynak',
+  'sources.lastReview': 'Son tıbbi inceleme:',
+  'sources.notReviewedYet': 'Henüz yapılmadı',
+  'sources.callout':
+    'Bu sürüm Dünya Sağlık Örgütü ile Centers for Disease Control and Prevention bilgi notlarına ve önerilerine dayanır. Sürümün son yayın için onaylanmasından önce bir uzman hekimin tıbbi içeriği, özellikle tanı, tedavi, aşılar ve Mısır’daki hizmetlerin mevcudiyeti ayrıntılarını incelemesi gerekir.',
+  'sources.whoGroup': 'Dünya Sağlık Örgütü (WHO)',
+  'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
+
+  // ---- not found -----------------------------------------------------------
+  'nf.title': 'Sayfa bulunamadı',
+  'nf.heading': 'Aradığınız sayfa yok',
+  'nf.body':
+    'Bağlantı değişmiş veya eksik olabilir. Rehberde arama yapabilir ya da ana sayfaya dönebilirsiniz.',
+  'nf.home': 'Ana sayfaya dön',
+  'nf.search': 'Ara',
+};
