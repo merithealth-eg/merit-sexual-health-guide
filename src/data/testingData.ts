@@ -3,8 +3,8 @@ import { WindowPeriodItem } from './types';
 export const HIV_WINDOW_PERIODS: WindowPeriodItem[] = [
   {
     id: 'nat',
-    name: 'اختبار الحمض النووي',
-    englishName: 'NAT',
+    name: 'اختبار PCR (تفاعل البلمرة المتسلسل)',
+    englishName: 'PCR (NAT)',
     rangeLabel: '10–33 يوماً',
     minDays: 10,
     maxDays: 33,
