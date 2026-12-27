@@ -117,6 +117,7 @@ export const zh: StringDict = {
   "transmit.no": "不通过",
   "home.metaDescription": "关于性传播感染、检测、预防以及何时寻求医疗帮助的简化、可靠的指南 — Merit Initiative。",
   "home.badge": "免费且保密的教育内容",
+  "home.trustLine": "经医学审核 · 100% 保密",
   "home.heroBody": "有关感染、感染方式、症状、检测和预防的简化信息。健康知识可以帮助您做出明智的决定，但不能取代医疗诊断。",
   "home.cta.recentExposure": "我最近被曝光了",
   "home.cta.symptoms": "我有症状",

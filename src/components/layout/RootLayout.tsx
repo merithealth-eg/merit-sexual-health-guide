@@ -32,6 +32,7 @@ export function RootLayout({
   const [menuOpen, setMenuOpen] = useState(false);
   const [tocSheetOpen, setTocSheetOpen] = useState(false);
   const { pathname, hash } = useLocation();
+  const isHome = pathname === '/';
 
   const openSearch = useCallback((initial = '') => {
     setSearchInitial(initial);
@@ -94,10 +95,12 @@ export function RootLayout({
         onOpenMenu={() => setMenuOpen(true)}
       />
 
-      <MobileSectionStrip
-        showToc={pathname.startsWith('/guide')}
-        onOpenToc={() => setTocSheetOpen(true)}
-      />
+      {!isHome && (
+        <MobileSectionStrip
+          showToc={pathname.startsWith('/guide')}
+          onOpenToc={() => setTocSheetOpen(true)}
+        />
+      )}
 
       {loadError && (
         <div

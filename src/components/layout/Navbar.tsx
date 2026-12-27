@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { Info, Menu, MessageCircle, Search } from 'lucide-react';
 import { TOP_NAV_ITEMS } from '../../config/navigation';
 import { BrandLogo } from '../ui/BrandLogo';
@@ -24,6 +24,9 @@ interface NavbarProps {
 }
 
 export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
+  const { pathname } = useLocation();
+  const isHome = pathname === '/';
+
   const { t } = useI18n();
 
   return (
@@ -95,7 +98,7 @@ export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
             type="button"
             onClick={onOpenSearch}
             aria-label={t('nav.search', 'البحث في الدليل')}
-            className="inline-flex items-center justify-center gap-2 h-10 px-2.5 lg:px-3.5 rounded-xl border border-border bg-surface text-text-muted hover:text-text hover:border-border-strong text-[13.5px] font-medium transition min-w-[40px]"
+            className={`${isHome ? 'hidden sm:inline-flex' : 'inline-flex'} items-center justify-center gap-2 h-10 px-2.5 lg:px-3.5 rounded-xl border border-border bg-surface text-text-muted hover:text-text hover:border-border-strong text-[13.5px] font-medium transition min-w-[40px]`}
           >
             <Search className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
             <span className="hidden lg:inline">{t('nav.searchPlaceholder', 'ابحث في الدليل...')}</span>

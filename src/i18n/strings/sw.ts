@@ -116,6 +116,7 @@ export const sw: StringDict = {
   "transmit.no": "Haisambazwi kupitia",
   "home.metaDescription": "Mwongozo uliorahisishwa, unaotegemeka wa maambukizi ya magonjwa ya zinaa, upimaji, uzuiaji, na wakati wa kutafuta usaidizi wa matibabu — Merit Initiative.",
   "home.badge": "Maudhui ya kielimu bila malipo na ya siri",
+  "home.trustLine": "Imepitiwa kimatibabu · 100% ya siri",
   "home.heroBody": "Maelezo yaliyorahisishwa kuhusu maambukizi, jinsi yanavyoenea, dalili zao, upimaji na kinga. Ujuzi wa afya hukusaidia kufanya uamuzi sahihi, na hauchukui nafasi ya utambuzi wa matibabu.",
   "home.cta.recentExposure": "Nilifichuliwa hivi majuzi",
   "home.cta.symptoms": "Nina dalili",

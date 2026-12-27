@@ -38,11 +38,8 @@ const ICON_GRID_ITEMS: { to: string; label: string; icon: typeof BookOpen; urgen
 
 const QUICK_CHIPS: { key: string; ar: string }[] = [
   { key: 'home.chip.burning', ar: 'حرقان البول' },
-  { key: 'home.chip.discharge', ar: 'إفرازات' },
   { key: 'home.chip.hiv', ar: 'HIV' },
-  { key: 'home.chip.hpv', ar: 'HPV' },
-  { key: 'home.chip.syphilis', ar: 'الزهري' },
-  { key: 'home.chip.mpox', ar: 'Mpox' },
+  { key: 'home.chip.syphilis', ar: 'الزّهري' },
 ];
 
 const INTENT_CARDS = [
@@ -115,16 +112,6 @@ export default function HomePage({
       {/* Friendly Calm Hero */}
       <section className="max-w-[1200px] mx-auto px-4 pt-6 sm:pt-8">
         <div className="hero-gradient rounded-3xl px-6 sm:px-10 py-9 sm:py-12 text-white shadow-soft">
-          <div className="text-center mb-6">
-            <p className="font-brand font-extrabold text-[34px] sm:text-[46px] leading-tight m-0">
-              {t('site.brandName', SITE_CONFIG.brandName)}
-            </p>
-            <p className="m-0 mt-1.5 text-[13px] font-bold text-[#CDEAEA]">
-              {t('home.badge', 'محتوى تثقيفي مجاني وسري')}
-            </p>
-            <div className="mx-auto mt-4 h-px w-20 bg-white/25" aria-hidden="true" />
-          </div>
-
           <h1 className="font-brand font-extrabold text-3xl sm:text-[42px] leading-[1.55] m-0 mb-2">
             {t('site.guideTitle', SITE_CONFIG.guideTitle)}
           </h1>
@@ -133,73 +120,50 @@ export default function HomePage({
             «{t('site.slogan', SITE_CONFIG.slogan)}»
           </p>
 
-          <p className="text-[15px] sm:text-[16.5px] leading-relaxed m-0 mb-5 max-w-2xl text-[#E4F4F3]">
-            {t(
-              'home.heroLead',
-              'ابدأ بسؤال واحد: هل تعرّضت خلال 72 ساعة، أم تبحث عن فحص أو وقاية، أم تريد الدليل كاملاً؟',
-            )}
-          </p>
-
           <form
             onSubmit={handleHeroSearch}
             role="search"
-            className="flex flex-col sm:flex-row max-w-xl rounded-2xl overflow-hidden shadow-lg bg-white"
+            className="flex items-center gap-1.5 max-w-xl rounded-2xl bg-white p-1.5 shadow-lg"
           >
-            <div className="flex items-center flex-1 min-w-0 px-3.5">
-              <Search
-                className="w-5 h-5 text-[#4C6B73] shrink-0"
-                strokeWidth={2}
-                aria-hidden="true"
-              />
-              <input
-                type="search"
-                value={heroQuery}
-                onChange={(e) => setHeroQuery(e.target.value)}
-                placeholder={t('home.searchPlaceholder', 'ابحث عن عدوى أو عرض...')}
-                aria-label={t('home.searchAria', 'ابحث في دليل الصحة الجنسية')}
-                className="flex-1 min-w-0 px-3 py-3.5 text-[13px] sm:text-[15px] outline-none bg-transparent text-[#15333C] placeholder:text-[#6B868D]"
-              />
-            </div>
+            <Search
+              className="ms-2 w-5 h-5 shrink-0 text-[#64748B]"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={heroQuery}
+              onChange={(e) => setHeroQuery(e.target.value)}
+              placeholder={t('home.searchPlaceholder', 'ابحث عن عدوى أو عرض...')}
+              aria-label={t('home.searchAria', 'ابحث في دليل الصحة الجنسية')}
+              className="flex-1 min-w-0 bg-transparent px-1 py-2.5 text-base outline-none text-[#0F172A] placeholder:text-[#64748B]"
+            />
             <button
               type="submit"
-              className="px-6 py-3.5 text-[15px] font-bold shrink-0 bg-[#147A7E] hover:bg-[#0E6063] text-white transition"
+              className="shrink-0 inline-flex items-center gap-1.5 min-h-11 px-3 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-semibold transition"
             >
+              <Search className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
               {t('home.searchNow', 'بحث الآن')}
             </button>
           </form>
 
-          <div className="text-[13px] mt-3.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[#CDEAEA]">
-            <span>{t('home.try', 'جرّب:')}</span>
-            {QUICK_CHIPS.map((chip, idx) => (
-              <span key={chip.key} className="inline-flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => onOpenSearch(t(chip.key, chip.ar))}
-                  className="underline underline-offset-4 font-bold hover:text-white transition"
-                >
-                  {t(chip.key, chip.ar)}
-                </button>
-                {idx < QUICK_CHIPS.length - 1 && <span aria-hidden="true">·</span>}
-              </span>
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-[13px]">
+            <span className="text-[#E6F7F6]">{t('home.try', 'جرّب:')}</span>
+            {QUICK_CHIPS.map((chip) => (
+              <button
+                key={chip.key}
+                type="button"
+                onClick={() => onOpenSearch(t(chip.key, chip.ar))}
+                className="inline-flex items-center rounded-full bg-[#134E4A] px-3 py-1.5 font-bold text-[#CCFBF1] transition hover:bg-[#0F3F3C] hover:text-white"
+              >
+                {t(chip.key, chip.ar)}
+              </button>
             ))}
           </div>
 
-          <div className="text-[12.5px] mt-5 opacity-90 flex flex-wrap gap-x-3 gap-y-1">
-            <span>{t('site.statusBadge', SITE_CONFIG.statusBadge)}</span>
-            <span aria-hidden="true">·</span>
-            <span>
-              {t('footer.lastPrepared', 'آخر إعداد')}: {t('site.lastPrepared', SITE_CONFIG.lastPrepared)}
-            </span>
-            {SITE_CONFIG.lastMedicalReview && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span>
-                  {t('sources.lastReview', 'تاريخ آخر مراجعة طبية:')}{' '}
-                  {SITE_CONFIG.lastMedicalReview}
-                </span>
-              </>
-            )}
-          </div>
+          <p className="mt-4 mb-0 text-[13px] font-bold text-[#CDEAEA]">
+            {t('home.trustLine', 'محتوى طبي مراجَع · سري 100%')}
+          </p>
         </div>
       </section>
 

@@ -130,6 +130,7 @@ export const en: StringDict = {
   'home.metaDescription':
     'A simplified, reliable guide to sexually transmitted infections, testing, prevention, and when to seek medical help — Merit Initiative.',
   'home.badge': 'Free and confidential educational content',
+  'home.trustLine': 'Medically reviewed · 100% confidential',
   'home.heroBody':
     'Simplified information about infections, how they spread, their symptoms, testing and prevention. Health knowledge helps you make an informed decision, and does not replace medical diagnosis.',
   'home.cta.recentExposure': 'I was exposed recently',

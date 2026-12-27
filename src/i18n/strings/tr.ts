@@ -130,6 +130,7 @@ export const tr: StringDict = {
   'home.metaDescription':
     'Cinsel yolla bulaşan enfeksiyonlar, testler, korunma ve ne zaman hekime gidileceği konusunda sade ve güvenilir bir rehber — Merit Girişimi.',
   'home.badge': 'Ücretsiz ve gizli eğitim içeriği',
+  'home.trustLine': 'Tıbben incelendi · %100 gizli',
   'home.heroBody':
     'Enfeksiyonlar, bulaşma yolları, belirtileri, testler ve korunma hakkında sade bilgiler. Sağlık bilgisi bilinçli karar vermeye yardımcı olur ve tıbbi tanının yerini tutmaz.',
   'home.cta.recentExposure': 'Yakın zamanda maruz kaldım',

@@ -130,6 +130,7 @@ export const fr: StringDict = {
   'home.metaDescription':
     'Un guide simple et fiable sur les infections sexuellement transmissibles, le dépistage, la prévention et le moment de consulter — Initiative Merit.',
   'home.badge': 'Contenu éducatif gratuit et confidentiel',
+  'home.trustLine': 'Relu médicalement · 100 % confidentiel',
   'home.heroBody':
     'Des informations simples sur les infections, leurs modes de transmission, leurs symptômes, le dépistage et la prévention. La connaissance en santé aide à prendre une décision éclairée et ne remplace pas le diagnostic médical.',
   'home.cta.recentExposure': 'J\u2019ai été exposé récemment',

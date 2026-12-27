@@ -108,6 +108,11 @@ export function Footer() {
               {t('site.statusBadge', SITE_CONFIG.statusBadge)} ·{' '}
               {t('footer.lastPrepared', 'آخر إعداد')}: {t('site.lastPrepared', SITE_CONFIG.lastPrepared)}
             </p>
+            {SITE_CONFIG.lastMedicalReview && (
+              <p className="m-0 text-[12.5px] opacity-75">
+                {t('sources.lastReview', 'تاريخ آخر مراجعة طبية:')} {SITE_CONFIG.lastMedicalReview}
+              </p>
+            )}
             {(offlineReady || !isOnline) && (
               <p
                 className="m-0 inline-flex items-center gap-1.5 text-[12px] text-white/90 bg-white/10 px-2.5 py-1 rounded-full w-fit"

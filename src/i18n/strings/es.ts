@@ -130,6 +130,7 @@ export const es: StringDict = {
   'home.metaDescription':
     'Una guía sencilla y fiable sobre las infecciones de transmisión sexual, las pruebas, la prevención y cuándo consultar — Iniciativa Merit.',
   'home.badge': 'Contenido educativo gratuito y confidencial',
+  'home.trustLine': 'Revisado médicamente · 100 % confidencial',
   'home.heroBody':
     'Información sencilla sobre las infecciones, cómo se transmiten, sus síntomas, las pruebas y la prevención. El conocimiento en salud ayuda a tomar una decisión informada y no sustituye al diagnóstico médico.',
   'home.cta.recentExposure': 'Exposición reciente',

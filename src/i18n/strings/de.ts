@@ -130,6 +130,7 @@ export const de: StringDict = {
   'home.metaDescription':
     'Ein einfacher und verlässlicher Leitfaden zu sexuell übertragbaren Infektionen, Tests, Vorbeugung und wann man zum Arzt geht — Merit-Initiative.',
   'home.badge': 'Kostenloser und vertraulicher Bildungsinhalt',
+  'home.trustLine': 'Medizinisch geprüft · 100 % vertraulich',
   'home.heroBody':
     'Einfache Informationen zu Infektionen, ihren Übertragungswegen, Symptomen, Tests und Vorbeugung. Gesundheitswissen hilft bei einer informierten Entscheidung und ersetzt nicht die medizinische Diagnose.',
   'home.cta.recentExposure': 'Kürzliche Exposition',
