@@ -12,6 +12,7 @@ import {
   Search,
   ShieldPlus,
   Syringe,
+  Thermometer,
   TriangleAlert,
 } from 'lucide-react';
 import { ForwardArrow } from '../components/ui/DirIcon';
@@ -168,7 +169,31 @@ export default function HomePage({
             </button>
           </form>
 
-          <div className="text-[13px] mt-3.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[#CDEAEA]">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mt-5 mb-4">
+            <Link
+              to="/urgent"
+              className="group inline-flex items-center justify-center gap-2.5 min-h-[58px] px-5 rounded-2xl bg-[#B54A45] border border-white/10 text-white text-[15px] font-bold shadow-soft text-center hover:bg-[#9F3935] transition"
+            >
+              <Clock3 className="w-5 h-5 shrink-0" strokeWidth={2} aria-hidden="true" />
+              <span>{t('home.cta.recentExposure', 'اتعرضت من قريب')}</span>
+            </Link>
+            <Link
+              to="/guide"
+              className="group inline-flex items-center justify-center gap-2.5 min-h-[58px] px-5 rounded-2xl bg-[#96601F] border border-white/10 text-white text-[15px] font-bold text-center hover:bg-[#7E511A] transition shadow-soft"
+            >
+              <Thermometer className="w-5 h-5 shrink-0" strokeWidth={2} aria-hidden="true" />
+              <span>{t('home.cta.symptoms', 'عندي أعراض')}</span>
+            </Link>
+            <Link
+              to="/testing"
+              className="group inline-flex items-center justify-center gap-2.5 min-h-[58px] px-5 rounded-2xl bg-[#1E6F8A] border border-white/10 text-white text-[15px] font-bold text-center hover:bg-[#175C73] transition shadow-soft"
+            >
+              <Microscope className="w-5 h-5 shrink-0" strokeWidth={2} aria-hidden="true" />
+              <span>{t('home.cta.wantTest', 'عايز أفحص')}</span>
+            </Link>
+          </div>
+
+          <div className="text-[13px] mt-3.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[#F4F9F9]">
             <span>{t('home.try', 'جرّب:')}</span>
             {QUICK_CHIPS.map((chip, idx) => (
               <span key={chip.key} className="inline-flex items-center gap-2">
@@ -184,7 +209,7 @@ export default function HomePage({
             ))}
           </div>
 
-          <div className="text-[12.5px] mt-5 opacity-90 flex flex-wrap gap-x-3 gap-y-1">
+          <div className="text-[13px] mt-5 font-medium tracking-normal text-[#F4F9F9] flex flex-wrap gap-x-3 gap-y-1">
             <span>{t('site.statusBadge', SITE_CONFIG.statusBadge)}</span>
             <span aria-hidden="true">·</span>
             <span>
@@ -200,72 +225,6 @@ export default function HomePage({
               </>
             )}
           </div>
-        </div>
-      </section>
-
-      {/* Three decisions: what brought the visitor here */}
-      <section className="max-w-[1200px] mx-auto px-4">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-          <Link
-            to="/urgent"
-            className="merit-card bg-urgent-soft border-urgent-border p-5 flex flex-col gap-2.5 transition hover:-translate-y-0.5"
-          >
-            <span className="inline-flex items-center gap-2 text-[12.5px] font-bold text-urgent-text">
-              <Clock3 className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
-              {t('home.intent.urgent.kicker', 'عاجل')}
-            </span>
-            <strong className="text-[16.5px] leading-snug text-urgent-text">
-              {t('home.intent.urgent.title', 'تعرض محتمل خلال 72 ساعة؟')}
-            </strong>
-            <span className="text-[13.5px] leading-relaxed text-urgent-text/90">
-              {t('home.intent.urgent.sub', 'تقييم PEP بأسرع ما يمكن — كل ساعة تفرق.')}
-            </span>
-          </Link>
-
-          <div className="merit-card p-5 flex flex-col gap-2.5">
-            <span className="inline-flex items-center gap-2 text-[12.5px] font-bold text-primary">
-              <Microscope className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
-              {t('home.intent.testing.kicker', 'الفحوصات')}
-            </span>
-            <strong className="text-[16.5px] leading-snug text-text">
-              {t('home.intent.testing.title', 'أريد فهم الفحوصات وفترة النافذة')}
-            </strong>
-            <span className="text-[13.5px] leading-relaxed text-text-muted">
-              {t('home.intent.testing.sub', 'NAT · مخبري Ag/Ab · سريع · منزلي.')}
-            </span>
-            <div className="flex flex-wrap gap-2 pt-1">
-              <Link
-                to="/testing"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-muted text-[12.5px] font-bold text-primary hover:bg-accent-soft transition"
-              >
-                <Microscope className="w-3.5 h-3.5" strokeWidth={2.2} aria-hidden="true" />
-                {t('nav.testing', 'الفحوصات')}
-              </Link>
-              <Link
-                to="/prevention"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-muted text-[12.5px] font-bold text-primary hover:bg-accent-soft transition"
-              >
-                <ShieldPlus className="w-3.5 h-3.5" strokeWidth={2.2} aria-hidden="true" />
-                {t('nav.prevention', 'الوقاية')}
-              </Link>
-            </div>
-          </div>
-
-          <Link
-            to="/guide"
-            className="merit-card p-5 flex flex-col gap-2.5 transition hover:-translate-y-0.5"
-          >
-            <span className="inline-flex items-center gap-2 text-[12.5px] font-bold text-primary">
-              <BookOpen className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
-              {t('home.intent.guide.kicker', 'ابدأ من هنا')}
-            </span>
-            <strong className="text-[16.5px] leading-snug text-text">
-              {t('home.intent.guide.title', 'أبحث عن معلومة عن عدوى أو عرض')}
-            </strong>
-            <span className="text-[13.5px] leading-relaxed text-text-muted">
-              {t('home.intent.guide.sub', 'تصفّح دليل العدوى بلغة مبسطة وبلا وصم.')}
-            </span>
-          </Link>
         </div>
       </section>
 

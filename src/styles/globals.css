@@ -191,7 +191,17 @@ html[lang='zh'] :is(h1, h2, h3, h4) {
 }
 
 .hero-gradient {
-  background: linear-gradient(135deg, var(--hero-start), var(--hero-end));
+  /* The scrim is a second background layer, not an overlay element: the hero's
+     own gradient stays untouched, and only the bottom quarter of the banner
+     darkens, enough for the small print that sits there to clear 4.5:1. */
+  background-image:
+    linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.22) 0%,
+      rgba(0, 0, 0, 0.11) 12%,
+      rgba(0, 0, 0, 0) 25%
+    ),
+    linear-gradient(135deg, var(--hero-start), var(--hero-end));
 }
 
 .merit-card {
