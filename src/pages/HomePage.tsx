@@ -80,7 +80,7 @@ export default function HomePage({
                 value={heroQuery}
                 onChange={(e) => setHeroQuery(e.target.value)}
                 placeholder={t('nav.searchPlaceholder', 'دوّر في الدليل...')}
-                aria-label={t('home.searchAria', 'دوّر في دليل الصحة الجنسية')}
+                aria-label={t('home.searchAria', 'دوّر في دليل الصحة')}
                 className="flex-1 min-w-0 px-2.5 py-3 text-base outline-none focus-visible:outline-none bg-transparent text-[var(--text)] placeholder:text-[var(--text-muted)]"
               />
             </div>

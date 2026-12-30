@@ -4,7 +4,7 @@ export const tr: StringDict = {
   // ---- site identity -------------------------------------------------------
   'site.brandName': 'Merit',
   'site.initiativeName': 'Merit Girişimi',
-  'site.guideTitle': 'Cinsel Sağlık Rehberi',
+  'site.guideTitle': 'Sağlık Rehberi',
   'site.slogan': 'Sağlık ve yasal haklarına erişebilen bir topluluk oluşturmak',
   'about.motto': 'Sloganımız',
   'contact.facebookName': 'Merit',
@@ -146,7 +146,7 @@ export const tr: StringDict = {
   'home.cta.symptoms': 'Belirtilerim var',
   'home.cta.wantTest': 'Test yaptırmak istiyorum',
   'home.searchPlaceholder': 'Bir enfeksiyon veya belirti arayın...',
-  'home.searchAria': 'Cinsel sağlık rehberinde ara',
+  'home.searchAria': 'Sağlık rehberinde ara',
   'home.searchNow': 'Ara',
   'home.try': 'Deneyin:',
   'home.whereToStart': 'Nereden başlamalı?',

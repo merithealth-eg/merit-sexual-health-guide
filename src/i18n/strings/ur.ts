@@ -4,7 +4,7 @@ import type { StringDict } from './index';
 export const ur: StringDict = {
   "site.brandName": "Merit",
   "site.initiativeName": "Merit Initiative",
-  "site.guideTitle": "جنسی صحت گائیڈ",
+  "site.guideTitle": "صحت گائیڈ",
   "site.slogan": 'ایسی کمیونٹی بنانا جو اپنے صحت اور قانونی حقوق تک رسائی حاصل کر سکے',
   'about.motto': 'ہمارا نعرہ',
   'contact.facebookName': 'میرٹ',
@@ -132,7 +132,7 @@ export const ur: StringDict = {
   "home.cta.symptoms": "مجھے علامات ہیں",
   "home.cta.wantTest": "میں",
   "home.searchPlaceholder": "انفیکشن یا علامت تلاش کریں...",
-  "home.searchAria": "جنسی صحت کی رہنما",
+  "home.searchAria": "صحت گائیڈ میں تلاش کریں",
   "home.searchNow": "تلاش کریں",
   "home.try": "آزمائیں:",
   "home.whereToStart": "آپ کہاں سے شروع کرتے ہیں؟",

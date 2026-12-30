@@ -3,7 +3,7 @@ export const SITE_CONFIG = {
   siteUrl: 'https://merithealth-eg.github.io/merit-sexual-health-guide/',
   brandName: 'ميريت',
   initiativeName: 'مبادرة ميريت',
-  guideTitle: 'دليل الصحة الجنسية',
+  guideTitle: 'دليل الصحة',
   slogan: 'إنشاء مجتمع يمكنه الوصول إلى حقوقه الصحية والقانونية',
   statusBadge: 'محتوى تثقيفي — تمت المراجعة الطبية',
   lastPrepared: 'ديسمبر 2026',
@@ -15,7 +15,7 @@ export const SITE_CONFIG = {
   xUrl: 'https://x.com/XErinW1',
   xNeedsConfirmation: false,
   defaultWhatsappMessage:
-    'مرحباً، أريد التواصل بخصوص دليل الصحة الجنسية لمبادرة ميريت.',
+    'مرحباً، أريد التواصل بخصوص دليل الصحة لمبادرة ميريت.',
   freeServices: [
     'الوقاية بعد التعرض (PEP)',
     'الوقاية قبل التعرض (PrEP)',

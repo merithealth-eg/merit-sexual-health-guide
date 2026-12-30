@@ -4,7 +4,7 @@ import type { StringDict } from './index';
 export const zh: StringDict = {
   "site.brandName": "Merit",
   "site.initiativeName": "Merit Initiative",
-  "site.guideTitle": "性健康指南",
+  "site.guideTitle": "健康指南",
   "site.slogan": '建设一个能够获得其健康和法律权利的社区',
   'about.motto': '我们的口号',
   'contact.facebookName': 'Merit',
@@ -132,7 +132,7 @@ export const zh: StringDict = {
   "home.cta.symptoms": "我有症状",
   "home.cta.wantTest": "我想测试",
   "home.searchPlaceholder": "搜索感染或症状...",
-  "home.searchAria": "搜索性健康指南",
+  "home.searchAria": "搜索健康指南",
   "home.searchNow": "搜索",
   "home.try": "尝试：",
   "home.whereToStart": "从哪里开始？",

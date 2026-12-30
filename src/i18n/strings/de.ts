@@ -4,7 +4,7 @@ export const de: StringDict = {
   // ---- site identity -------------------------------------------------------
   'site.brandName': 'Merit',
   'site.initiativeName': 'Merit-Initiative',
-  'site.guideTitle': 'Leitfaden sexuelle Gesundheit',
+  'site.guideTitle': 'Gesundheitsleitfaden',
   'site.slogan': 'Eine Gemeinschaft aufbauen, die Zugang zu ihren gesundheitlichen und rechtlichen Rechten hat',
   'about.motto': 'Unser Motto',
   'contact.facebookName': 'Merit',
@@ -146,7 +146,7 @@ export const de: StringDict = {
   'home.cta.symptoms': 'Ich habe Symptome',
   'home.cta.wantTest': 'Ich möchte einen Test',
   'home.searchPlaceholder': 'Infektion oder Symptom suchen...',
-  'home.searchAria': 'Im Leitfaden sexuelle Gesundheit suchen',
+  'home.searchAria': 'Im Gesundheitsleitfaden suchen',
   'home.searchNow': 'Suchen',
   'home.try': 'Versuchen Sie:',
   'home.whereToStart': 'Wo anfangen?',

@@ -3,7 +3,7 @@ import type { StringDict } from './index';
 export const sw: StringDict = {
   "site.brandName": "Merit",
   "site.initiativeName": "Merit Initiative",
-  "site.guideTitle": "Mwongozo wa Afya ya Kujamiiana",
+  "site.guideTitle": "Mwongozo wa Afya",
   "site.slogan": 'Kujenga jamii inayoweza kupata haki zake za afya na kisheria',
   'about.motto': 'Kaulimbiu yetu',
   'contact.facebookName': 'Merit',
@@ -131,7 +131,7 @@ export const sw: StringDict = {
   "home.cta.symptoms": "Nina dalili",
   "home.cta.wantTest": "nataka kupima",
   "home.searchPlaceholder": "Tafuta maambukizi au dalili...",
-  "home.searchAria": "Tafuta mwongozo wa afya ya ngono",
+  "home.searchAria": "Tafuta mwongozo wa afya",
   "home.searchNow": "Tafuta",
   "home.try": "Jaribu:",
   "home.whereToStart": "Unaanzia wapi?",
