@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Lock, MessageCircle } from 'lucide-react';
+import { Lock } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { useI18n } from '../i18n/I18nProvider';
 import { usePronouns } from '../i18n/PronounProvider';
@@ -35,7 +35,7 @@ export default function ContactPage() {
 
       <div className="page-intro space-y-2">
         <div className="inline-flex items-center gap-2 text-sm font-bold text-primary">
-          <MessageCircle className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+          <img src="./images/merit/confidential.webp" className="w-5 h-5" alt="" />
           <span>{t('site.initiativeName', SITE_CONFIG.initiativeName)}</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">

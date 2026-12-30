@@ -1,4 +1,4 @@
-export type MeritAvatarState = 'waiting' | 'typing' | 'talking';
+export type MeritAvatarState = 'waiting' | 'typing' | 'talking' | 'listening';
 
 export default function MeritAvatar({
   state = 'waiting',
@@ -7,7 +7,7 @@ export default function MeritAvatar({
   state?: MeritAvatarState;
   size?: number;
 }) {
-  const portrait = { waiting: 'smile', typing: 'thinking', talking: 'explaining' }[state];
+  const portrait = { waiting: 'smile', typing: 'thinking', talking: 'explaining', listening: 'listening' }[state];
 
   return (
     <img

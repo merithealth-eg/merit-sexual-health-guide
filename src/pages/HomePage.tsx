@@ -1,7 +1,7 @@
 import { BottlePhoto } from '../components/ui/BottlePhoto';
 import { FormEvent, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, ShieldCheck, FlaskConical, ShieldPlus, BookOpenText, HeartHandshake, Newspaper, ListChecks } from 'lucide-react';
+import { Search, ShieldCheck, FlaskConical, ShieldPlus, BookOpenText, Newspaper, ListChecks } from 'lucide-react';
 import { ForwardArrow } from '../components/ui/DirIcon';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { useContent } from '../i18n/useContent';
@@ -106,7 +106,7 @@ export default function HomePage({
             ))}
           </div>
         </div>
-        <img src="./images/merit/welcome.webp" width="336" height="768" alt="" className="welcome-art" />
+        <img src="./images/merit/welcome.webp" width="396" height="346" alt="" className="welcome-art" />
       </section>
 
       <section className="quick-access" aria-labelledby="quick-access-heading">
@@ -249,7 +249,7 @@ export default function HomePage({
       {/* A small introduction to MERIT */}
       <section className="mission" aria-labelledby="about-merit-heading">
         <div className="space-y-3">
-          <HeartHandshake aria-hidden size={38} />
+          <img src="./images/merit/solidarity.webp" width="38" height="38" alt="" />
           <h2 id="about-merit-heading" className="text-lg font-bold m-0 text-text">
             {t('home.aboutTitle', 'عن ميريت')}
           </h2>

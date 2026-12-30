@@ -61,7 +61,8 @@ export function MobileNavDrawer({ open, onClose }: MobileNavDrawerProps) {
         className="w-[300px] max-w-[94vw] h-full bg-surface border-e border-border shadow-modal overflow-y-auto scroll-pt-[68px] overscroll-contain [overflow-wrap:anywhere] outline-none"
       >
         <div className="sticky top-0 z-10 bg-surface h-[60px] px-4 border-b border-border flex items-center justify-between">
-          <strong className="font-brand font-bold text-xl text-text">
+          <strong className="font-brand font-bold text-xl text-text flex items-center gap-2">
+            <img src="./images/merit/logo-96.png" width="32" height="32" alt="" className="shrink-0" />
             {t('site.brandName', SITE_CONFIG.brandName)}
           </strong>
           <button

@@ -1,4 +1,4 @@
-import { BookCheck, ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { useContent } from '../i18n/useContent';
 import { useI18n } from '../i18n/I18nProvider';
@@ -79,7 +79,7 @@ export default function SourcesPage() {
 
       <div className="page-intro space-y-2">
         <div className="inline-flex items-center gap-2 text-sm font-bold text-primary">
-          <BookCheck className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+          <img src="./images/merit/sources.webp" className="w-5 h-5" alt="" />
           <span>{t('sources.kicker', 'المصادر العلمية')}</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">

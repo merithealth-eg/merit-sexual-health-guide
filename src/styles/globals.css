@@ -605,15 +605,17 @@ main table tr:nth-child(even) td { background-color: var(--surface-muted); }
   align-items: center;
   grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
   gap: 2rem;
-  padding: 1.5rem clamp(1.2rem,4vw,3rem);
+  --welcome-padding: 1.5rem;
+  padding: var(--welcome-padding) clamp(1.2rem,4vw,3rem);
   background: radial-gradient(ellipse at 70% 70%,var(--band),transparent 60%), var(--accent-soft);
   border-radius: 2rem;
 }
 .welcome-art {
-  justify-self: center;
-  inline-size: min(100%, 9rem);
+  place-self: end center;
+  position: relative;
+  inset-block-start: var(--welcome-padding);
+  inline-size: min(100%, 23.55rem);
   block-size: auto;
-  filter: drop-shadow(0 .5rem .6rem color-mix(in srgb, var(--primary) 15%, transparent));
 }
 .merit-heading { display: flex; align-items: center; gap: .75rem; }
 .merit-heading span { min-inline-size: 0; overflow-wrap: anywhere; }
@@ -691,27 +693,27 @@ main table tr:nth-child(even) td { background-color: var(--surface-muted); }
   display: grid; grid-template-columns: auto minmax(0,1fr); gap: .55rem 1.2rem;
   border-radius: 1.35rem; background: var(--band); padding: 1.5rem;
 }
-.mission > div > :not(svg) { grid-column: 2; margin: 0; }
-.mission svg:first-child { color: var(--primary); grid-row: 1 / 4; }
+.mission > div > :not(img) { grid-column: 2; margin: 0; }
+.mission > div > img { grid-row: 1 / 4; }
 @media (max-width: 850px) {
-  .home-layout .welcome { grid-template-columns: minmax(0,1fr); gap: 1.1rem; padding: 1.2rem; }
-  .welcome-art { max-inline-size: 6.5rem; }
+  .home-layout .welcome { grid-template-columns: minmax(0,1fr); gap: 1.1rem; --welcome-padding: 1.2rem; padding: var(--welcome-padding); }
+  .welcome-art { max-inline-size: 17rem; }
   .welcome form { max-width: none; }
   .quick-access { grid-template-columns: minmax(0,1fr); gap: .75rem; }
   .services-content { grid-template-columns: minmax(0,1fr); gap: 1rem; }
 }
 @media (max-width: 540px) {
   .home-layout { width: calc(100% - 1.25rem); }
-  .home-layout .welcome { padding: 1.05rem; border-radius: 1.3rem; }
-  .welcome-art { max-inline-size: 5rem; }
+  .home-layout .welcome { --welcome-padding: 1.05rem; padding: var(--welcome-padding); border-radius: 1.3rem; }
+  .welcome-art { max-inline-size: 13rem; }
   .welcome form button { padding-inline: .8rem; }
   .welcome form > div { padding-inline: .25rem; }
   .welcome h1 { font-size: 1.85rem; }
   .quick-access a, .featured-reading a { padding: .85rem; gap: .65rem; }
   .quick-access a > svg:first-child { width: 2.35rem; height: 2.35rem; padding: .52rem; }
-  .featured-reading a > svg:first-child, .mission > div > svg { display: none; }
+  .featured-reading a > svg:first-child, .mission > div > img { display: none; }
   .mission > div { display: block; padding: 1rem; }
-  .mission > div > :not(svg) { margin-bottom: .65rem; }
+  .mission > div > :not(img) { margin-bottom: .65rem; }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .category-card, .quick-access a, .featured-reading a { transition: transform .22s, box-shadow .22s, border-color .22s; }

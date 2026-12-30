@@ -19,10 +19,10 @@ export function BrandLogo({
     <Link
       to="/"
       onClick={onClick}
-      className="inline-flex items-center gap-2.5 shrink-0 rounded-xl focus-visible:outline-primary"
+      className="inline-flex items-center gap-1 sm:gap-2.5 shrink-0 rounded-xl focus-visible:outline-primary"
       aria-label={`${t('site.initiativeName', SITE_CONFIG.initiativeName)} — ${t('site.guideTitle', SITE_CONFIG.guideTitle)}`}
     >
-   
+      <img src="./images/merit/logo-96.png" width="40" height="40" alt="" className="w-7 sm:w-10 shrink-0" />
       <span className="leading-tight">
         <span
           className={`block font-brand font-bold text-[22px] ${

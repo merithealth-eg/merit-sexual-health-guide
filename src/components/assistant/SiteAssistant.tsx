@@ -355,7 +355,7 @@ export default function SiteAssistant({ open, setOpen }: {
               aria-live="polite"
             >
               <div className="flex max-w-[96%] items-start gap-2">
-                <MeritAvatar state="waiting" size={32} />
+                <MeritAvatar state="listening" size={32} />
               <div className="max-w-[92%] rounded-2xl rounded-ss-md bg-surface-muted px-4 py-3 text-[14.5px] leading-relaxed text-text">
                 <p className="m-0">
                   {t(

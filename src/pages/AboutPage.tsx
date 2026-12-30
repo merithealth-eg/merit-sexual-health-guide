@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { Info } from 'lucide-react';
 import { ForwardArrow } from '../components/ui/DirIcon';
 import { useI18n } from '../i18n/I18nProvider';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -93,7 +92,7 @@ export default function AboutPage() {
 
       <div className="page-intro space-y-2">
         <div className="inline-flex items-center gap-2 text-sm font-bold text-primary">
-          <Info className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+          <img src="./images/merit/logo-96.png" className="w-5 h-5" alt="" />
           <span>{t('about.kicker', 'عن المبادرة')}</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
