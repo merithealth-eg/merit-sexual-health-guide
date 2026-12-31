@@ -35,6 +35,8 @@ export interface PredefinedReply {
   matchTokens: string[];
   /** Normalized question tokens joined, for exact matching. */
   questionKey: string;
+  intent: 'about'|'explain'|'details'|'summary'|'sentence'|'dialect';
+  dialect: string;
 }
 
 /** Ali: more than 1,500 predefined replies in every language. */
@@ -43,151 +45,13 @@ export const MIN_PREDEFINED_REPLIES_PER_LANGUAGE = 1500;
 const MAX_PREDEFINED_REPLIES = 2200;
 const ANSWER_MAX_CHARS = 320;
 
-/**
- * Question templates per language. `{topic}` is the doc title and
- * `{heading}` the passage heading, both taken from the site content in
- * that language, so the questions read naturally in each language
- * (Egyptian dialect for Arabic, per Ali's standing rule).
- */
-const TEMPLATES: Record<LangCode, string[]> = {
-  ar: [
-    'كلمني عن {topic}',
-    'عايز أعرف عن {topic}',
-    'إيه اللي الموقع بيقوله عن {topic}؟',
-    'اشرحلي {heading} في {topic}',
-    'عايز تفاصيل عن {heading} بخصوص {topic}',
-    'لخصلي {heading} في {topic}',
-    'معلومات أكتر عن {heading} و{topic}',
-    'إيه أهم حاجة أعرفها عن {topic}؟',
-  ],
-  en: [
-    'Tell me about {topic}',
-    'I want to know about {topic}',
-    'What does the site say about {topic}?',
-    'Explain {heading} in {topic}',
-    'I want details about {heading} regarding {topic}',
-    'Summarize {heading} in {topic}',
-    'More information about {heading} and {topic}',
-    'What is the most important thing to know about {topic}?',
-  ],
-  fr: [
-    'Parle-moi de {topic}',
-    'Je veux en savoir plus sur {topic}',
-    'Que dit le site sur {topic} ?',
-    'Explique {heading} dans {topic}',
-    'Je veux des détails sur {heading} concernant {topic}',
-    'Résume {heading} dans {topic}',
-    "Plus d'informations sur {heading} et {topic}",
-    "Quelle est la chose la plus importante à savoir sur {topic} ?",
-  ],
-  es: [
-    'Háblame de {topic}',
-    'Quiero saber sobre {topic}',
-    '¿Qué dice el sitio sobre {topic}?',
-    'Explica {heading} en {topic}',
-    'Quiero detalles sobre {heading} en relación con {topic}',
-    'Resume {heading} en {topic}',
-    'Más información sobre {heading} y {topic}',
-    '¿Qué es lo más importante que debo saber sobre {topic}?',
-  ],
-  de: [
-    'Erzähl mir von {topic}',
-    'Ich möchte mehr über {topic} wissen',
-    'Was sagt die Website über {topic}?',
-    'Erkläre {heading} in {topic}',
-    'Ich möchte Details zu {heading} im Zusammenhang mit {topic}',
-    'Fasse {heading} in {topic} zusammen',
-    'Mehr Informationen über {heading} und {topic}',
-    'Was ist das Wichtigste, das ich über {topic} wissen sollte?',
-  ],
-  tr: [
-    'Bana {topic} hakkında anlat',
-    '{topic} hakkında bilgi almak istiyorum',
-    'Site {topic} hakkında ne diyor?',
-    '{topic} içinde {heading} konusunu açıkla',
-    '{topic} ile ilgili {heading} hakkında ayrıntı istiyorum',
-    '{topic} içinde {heading} konusunu özetle',
-    '{heading} ve {topic} hakkında daha fazla bilgi',
-    '{topic} hakkında bilmem gereken en önemli şey nedir?',
-  ],
-  sw: [
-    'Niambie kuhusu {topic}',
-    'Nataka kujua kuhusu {topic}',
-    'Tovuti inasema nini kuhusu {topic}?',
-    'Eleza {heading} katika {topic}',
-    'Nataka maelezo kuhusu {heading} kuhusiana na {topic}',
-    'Fupisha {heading} katika {topic}',
-    'Taarifa zaidi kuhusu {heading} na {topic}',
-    'Ni jambo gani muhimu zaidi kujua kuhusu {topic}?',
-  ],
-  ur: [
-    'مجھے {topic} کے بارے میں بتائیں',
-    'میں {topic} کے بارے میں جاننا چاہتا ہوں',
-    'ویب سائٹ {topic} کے بارے میں کیا کہتی ہے؟',
-    '{topic} میں {heading} کی وضاحت کریں',
-    'مجھے {topic} کے حوالے سے {heading} کی تفصیلات چاہئیں',
-    '{topic} میں {heading} کا خلاصہ بتائیں',
-    '{heading} اور {topic} کے بارے میں مزید معلومات',
-    '{topic} کے بارے میں سب سے اہم بات کیا ہے؟',
-  ],
-  zh: [
-    '跟我讲讲{topic}',
-    '我想了解{topic}',
-    '网站上关于{topic}说了什么？',
-    '解释一下{topic}中的{heading}',
-    '我想知道{topic}里{heading}的细节',
-    '总结一下{topic}中的{heading}',
-    '关于{heading}和{topic}的更多信息',
-    '关于{topic}最重要的是什么？',
-  ],
-  hi: [
-    'मुझे {topic} के बारे में बताइए',
-    'मैं {topic} के बारे में जानना चाहता हूँ',
-    'वेबसाइट {topic} के बारे में क्या कहती है?',
-    '{topic} में {heading} समझाइए',
-    'मुझे {topic} के संबंध में {heading} का विवरण चाहिए',
-    '{topic} में {heading} का सारांश बताइए',
-    '{heading} और {topic} के बारे में अधिक जानकारी',
-    '{topic} के बारे में सबसे महत्वपूर्ण बात क्या है?',
-  ],
-};
-
-
-/**
- * Sentence-level templates: `{phrase}` is the opening words of a site
- * sentence and the answer is that sentence verbatim, so each reply is a
- * distinct question about a distinct piece of site content.
- */
-const SENTENCE_TEMPLATES: Record<LangCode, string[]> = {
-  ar: ['إيه المقصود بـ«{phrase}» في {topic}؟', 'اشرحلي جملة «{phrase}» من {topic}'],
-  en: ['What does “{phrase}” mean in {topic}?', 'Explain the sentence “{phrase}” from {topic}'],
-  fr: ['Que signifie « {phrase} » dans {topic} ?', 'Explique la phrase « {phrase} » de {topic}'],
-  es: ['¿Qué significa «{phrase}» en {topic}?', 'Explica la frase «{phrase}» de {topic}'],
-  de: ['Was bedeutet „{phrase}“ in {topic}?', 'Erkläre den Satz „{phrase}“ aus {topic}'],
-  tr: ['{topic} içinde “{phrase}” ne anlama geliyor?', '{topic} içindeki “{phrase}” cümlesini açıkla'],
-  sw: ['“{phrase}” inamaanisha nini katika {topic}?', 'Eleza sentensi “{phrase}” kutoka {topic}'],
-  ur: ['{topic} میں «{phrase}» کا کیا مطلب ہے؟', '{topic} کے جملے «{phrase}» کی وضاحت کریں'],
-  zh: ['{topic}中的“{phrase}”是什么意思？', '解释一下{topic}里的这句话：“{phrase}”'],
-  hi: ['{topic} में “{phrase}” का क्या मतलब है?', '{topic} के वाक्य “{phrase}” को समझाइए'],
-};
-
-/**
- * Street/discourse openers per language (Ali: كلام شوارع), used only as
- * extra phrasing variants if a language's content ever produced fewer
- * than the minimum replies on its own.
- */
-const OPENERS: Record<LangCode, string[]> = {
-  ar: ['بص، ', 'يعني ', 'طيب، ', 'بصراحة، '],
-  en: ['Hey, ', 'So, ', 'Well, ', 'Honestly, '],
-  fr: ['Bon, ', 'Ben, ', 'Écoute, ', 'Franchement, '],
-  es: ['Bueno, ', 'Oye, ', 'Mira, ', 'Sinceramente, '],
-  de: ['Also, ', 'Na ja, ', 'Hör mal, ', 'Ehrlich gesagt, '],
-  tr: ['Yani, ', 'Bak, ', 'Şey, ', 'Açıkçası, '],
-  sw: ['Sasa, ', 'Basi, ', 'Sikiliza, ', 'Kwa kweli, '],
-  ur: ['اچھا، ', 'سنو، ', 'دیکھو، ', 'سچ کہوں تو، '],
-  zh: ['那个，', '其实，', '听我说，', '说实话，'],
-  hi: ['अच्छा, ', 'सुनो, ', 'देखो, ', 'सच कहूँ तो, '],
-};
+export interface AssistantLanguagePack {
+  templates: string[];
+  sentenceTemplates: string[];
+  openers: string[];
+  /** Colloquial/dialect question forms, reviewable in src/data/assistantDialects/<lang>.ts */
+  dialectTemplates: string[];
+}
 
 const TOKEN_RE = /[\p{L}\p{M}\p{N}]+(?:[=\-][\p{L}\p{M}\p{N}]+)*/gu;
 const CJK_RE = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/;
@@ -265,8 +129,9 @@ function phraseOf(sentence: string, lang: LangCode): string {
 export function buildPredefinedReplies(
   docs: AssistantDoc[],
   lang: LangCode,
+  pack: AssistantLanguagePack,
 ): PredefinedReply[] {
-  const templates = TEMPLATES[lang] ?? TEMPLATES.ar;
+  const templates = pack.templates;
   const candidates: Candidate[] = [];
   const seenQuestions = new Set<string>();
 
@@ -310,6 +175,8 @@ export function buildPredefinedReplies(
         heading,
         matchTokens,
         questionKey: key,
+        intent: templateIndex >= 200 ? 'dialect' : templateIndex >= 100 ? 'sentence' : (['about','about','about','explain','details','summary','details','about'] as const)[templateIndex % 8],
+        dialect: templateIndex >= 200 ? classifyDialect(question) : lang,
       },
     });
   };
@@ -321,14 +188,29 @@ export function buildPredefinedReplies(
     templates.forEach((_, templateIndex) => {
       add(0, docIndex, 0, templateIndex, doc, passages[0].heading, passages[0].text);
     });
-    // Phase 1: sentence-level replies (distinct question + answer each).
-    const sentenceTemplates = SENTENCE_TEMPLATES[lang] ?? SENTENCE_TEMPLATES.ar;
+    // Phase 1: dialect/colloquial question forms for this topic
+    // (Egyptian/Levantine/Gulf/Iraqi/Moroccan/Sudanese/Franco for Arabic,
+    // colloquial forms for the other languages), classified by dialect.
+    pack.dialectTemplates.forEach((template, dialectIndex) => {
+      add(
+        1,
+        docIndex,
+        0,
+        200 + dialectIndex,
+        doc,
+        passages[0].heading,
+        passages[0].text,
+        template.replace('{topic}', doc.title).replace('{heading}', passages[0].heading ?? doc.title),
+      );
+    });
+    // Phase 2: sentence-level replies (distinct question + answer each).
+    const sentenceTemplates = pack.sentenceTemplates;
     passages.forEach((passage, passageIndex) => {
       sentencesOf(passage.text).forEach((sentence, sentenceIndex) => {
         const template =
           sentenceTemplates[sentenceIndex % sentenceTemplates.length];
         add(
-          1,
+          2,
           docIndex,
           passageIndex,
           100 + sentenceIndex,
@@ -341,11 +223,11 @@ export function buildPredefinedReplies(
         );
       });
     });
-    // Phases 2..9: every intent phrasing × every passage/heading.
+    // Phases 3..10: every intent phrasing × every passage/heading.
     passages.forEach((passage, passageIndex) => {
       for (let k = 0; k < templates.length; k += 1) {
         add(
-          2 + k,
+          3 + k,
           docIndex,
           passageIndex,
           k,
@@ -372,7 +254,7 @@ export function buildPredefinedReplies(
   // Guarantee the per-language minimum even if content shrinks: add
   // street-opener phrasing variants of existing replies.
   if (replies.length <= MIN_PREDEFINED_REPLIES_PER_LANGUAGE) {
-    const openers = OPENERS[lang] ?? OPENERS.ar;
+    const openers = pack.openers;
     const base = [...replies];
     outer: for (const opener of openers) {
       for (const reply of base) {
@@ -381,7 +263,7 @@ export function buildPredefinedReplies(
         const key = replyTokens(question).join(' ');
         if (seenQuestions.has(key)) continue;
         seenQuestions.add(key);
-        replies.push({ ...reply, id: `${reply.id}+opener`, question, questionKey: key });
+        replies.push({ ...reply, id: `${reply.id}+opener`, question, questionKey: key, intent: 'dialect', dialect: classifyDialect(question) });
       }
     }
   }
@@ -443,4 +325,20 @@ export function matchPredefinedReply(
     }
   }
   return best;
+}
+
+/** Classify a generated question by dialect/colloquial variety. */
+export function classifyDialect(question: string): string {
+  const q = question;
+  if (/3ayez|2olly|eh el kalam/i.test(q)) return 'franco';
+  if (/بغيت|شنو كتعرف|عاود ليا/.test(q)) return 'moroccan';
+  if (/داير|يا زول|وريني/.test(q)) return 'sudanese';
+  if (/شنو|احجيلي/.test(q)) return 'iraqi';
+  if (/أبغى|وش|علمني/.test(q)) return 'gulf';
+  if (/بدي|شو|احكيلي/.test(q)) return 'levantine';
+  if (/عايز|قولي|يا عم/.test(q)) return 'egyptian';
+  if (/yo |whats the deal|gimme/i.test(q)) return 'en-colloquial';
+  if (/wesh|c’est quoi/i.test(q)) return 'fr-colloquial';
+  if (/qué onda|oye/i.test(q)) return 'es-colloquial';
+  return 'standard';
 }

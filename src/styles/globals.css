@@ -878,3 +878,71 @@ main table tr:nth-child(even) td { background-color: var(--surface-muted); }
   background: linear-gradient(90deg, rgba(176,127,232,.22), transparent);
 }
 @media print { .sex-talk-article { background: #fff; box-shadow: none; } }
+
+/* Motion specs (Ali): toggle squash, tab pill glide, skeleton handoff, search expand.
+   All collapse under prefers-reduced-motion. */
+.motion-toggle { transition: transform .18s cubic-bezier(.34,1.56,.64,1); }
+.motion-toggle:active { transform: scale(.88,.78); }
+.motion-tab-pill { transition: transform .25s cubic-bezier(.22,1,.36,1), background-color .25s, color .25s; }
+.motion-tab-pill[aria-pressed="true"] { transform: translateY(-1px) scale(1.02); }
+.motion-skeleton { animation: skeleton-handoff .45s ease-out both; }
+@keyframes skeleton-handoff { from { opacity:.35; transform:translateY(6px);} to { opacity:1; transform:none;} }
+.motion-search-expand { transition: min-width .3s cubic-bezier(.22,1,.36,1), padding .3s, border-color .2s; }
+.motion-search-expand:hover, .motion-search-expand:focus-visible { min-width: 9rem; }
+@media (prefers-reduced-motion: reduce) {
+  .motion-toggle, .motion-tab-pill, .motion-search-expand { transition: none; }
+  .motion-toggle:active, .motion-tab-pill[aria-pressed="true"] { transform: none; }
+  .motion-skeleton { animation: none; }
+  .motion-search-expand:hover, .motion-search-expand:focus-visible { min-width: 2.75rem; }
+}
+
+/* Public-health editorial refine (feat/public-health-refine): a human-led
+   community initiative, not a SaaS dashboard. Flat surfaces, restrained
+   colour, hairline rules instead of floating cards, no decorative gradients
+   or hover theatrics. Structure, brand, RTL and all languages preserved.
+   Sex Talk article variant intentionally untouched (owner-directed). */
+.site-nav { box-shadow: none; border-bottom: 1px solid var(--border); }
+.merit-card { border-radius: .75rem; box-shadow: none; }
+.page-intro, .welcome, .services-panel {
+  background: var(--band);
+  border-radius: .75rem;
+}
+.home-layout .welcome { background: var(--band); border-radius: .75rem; }
+.welcome-art { filter: none; }
+.welcome form { border-radius: .75rem; box-shadow: none; }
+.welcome form button { border-radius: .5rem; }
+.suggested-search button { border-radius: .5rem; }
+.quick-access a, .featured-reading a {
+  border-radius: .75rem; box-shadow: none;
+}
+.quick-access a > svg:first-child, .featured-reading a > svg:first-child {
+  border-radius: .5rem; height: 2.6rem; width: 2.6rem; padding: .6rem;
+}
+.featured-reading a { background: var(--surface); border: 1px solid var(--border); }
+.category-card {
+  border-radius: .75rem;
+  border-top: .2rem solid var(--ink);
+  background: var(--surface);
+  background-image: none;
+}
+.category-symbol { border-radius: .5rem; }
+.home-layout .services-panel { box-shadow: none; border-radius: .75rem; }
+.mission > div { border-radius: .75rem; }
+.page-transition aside { border-radius: .75rem; box-shadow: none; }
+main a.bg-primary, main a.bg-wa-green { border-radius: .625rem; }
+main .rounded-md { border-radius: .625rem; }
+.skip-link { border-radius: .5rem; box-shadow: none; }
+/* Editorial reading measure: health information is the focus. */
+main article p, main article li { max-width: 68ch; }
+.home-layout h2:not(.sr-only) { letter-spacing: 0; }
+html[dir='ltr'] .home-layout h2:not(.sr-only) { letter-spacing: -.01em; }
+/* Motion only where it aids orientation: gentler, shorter, no lift/rotate. */
+.page-transition { animation-duration: .18s; }
+@keyframes page-enter { from { opacity: 0; } to { opacity: 1; } }
+.reveal { transform: translateY(6px); transition-duration: .45s, .45s; }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .category-card, .quick-access a, .featured-reading a { transition: border-color .18s, background-color .18s; }
+  .quick-access a:hover, .featured-reading a:hover { transform: none; box-shadow: none; border-color: var(--primary); }
+  .category-card:hover .category-symbol { transform: none; }
+}
+@media print { .merit-card, .quick-access a { box-shadow: none; } }

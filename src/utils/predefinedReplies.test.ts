@@ -10,6 +10,7 @@ import { loadContent } from '../i18n/content';
 import { loadStrings } from '../i18n/strings';
 import { LANGUAGES } from '../i18n/languages';
 import { newsForLanguage } from '../pages/NewsPage';
+import { loadAssistantLanguagePack } from '../data/assistantDialects';
 
 describe('predefined replies («ردود مسبقة»)', () => {
   // Ali: >1,500 predefined replies PER LANGUAGE, all in one request,
@@ -25,7 +26,7 @@ describe('predefined replies («ردود مسبقة»)', () => {
         newsForLanguage(code).articles,
         (key, ar) => dict[key] ?? ar,
       );
-      const replies = buildPredefinedReplies(docs, code);
+      const replies = buildPredefinedReplies(docs, code, await loadAssistantLanguagePack(code));
       console.log(`predefined replies ${code}: ${replies.length}`);
       expect(replies.length).toBeGreaterThan(
         MIN_PREDEFINED_REPLIES_PER_LANGUAGE,
@@ -65,7 +66,7 @@ describe('predefined replies («ردود مسبقة»)', () => {
       newsForLanguage('ar').articles,
       (_key, ar) => ar,
     );
-    const replies = buildPredefinedReplies(docs, 'ar');
+    const replies = buildPredefinedReplies(docs, 'ar', await loadAssistantLanguagePack('ar'));
     const match = matchPredefinedReply(replies, 'كلمني عن الزهري');
     expect(match).not.toBeNull();
     expect(match?.reply.docId).toBe('syphilis');

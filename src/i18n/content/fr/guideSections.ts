@@ -1218,52 +1218,7 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
   "readingMinutes": 6,
   "searchKeywords": "vagin santé vaginale pertes démangeaisons vaginose mycose douche vaginale règles contraception"
 },
-{
-  "id": "safe-abortion",
-  slug: "safe-abortion",
-  "category": "basics",
-  "kicker": "Avortement sécurisé",
-  "title": "Avortement sécurisé",
-  "englishTag": "Safe abortion",
-  "shortLabel": "Avortement",
-  "icon": "heart-pulse",
-  "summary": "L'avortement sécurisé met fin à une grossesse par une méthode médicale recommandée, adaptée à sa durée, avec information et suivi sans jugement.",
-  "subsections": [
-    {
-      "title": "Ce que c'est",
-      "bullets": [
-        "Méthode recommandée, informations correctes et accès aux soins en cas de complication.",
-        "Les méthodes dangereuses (objets, mélanges inconnus, coups) peuvent causer hémorragie, infection ou décès."
-      ]
-    },
-    {
-      "title": "Méthodes",
-      "bullets": [
-        "Médicamenteux : médicaments prescrits provoquant crampes et saignements ; aucune dose ici, suivez une source médicale fiable.",
-        "En clinique : aspiration douce le plus souvent, par une équipe formée."
-      ]
-    },
-    {
-      "title": "Après",
-      "bullets": [
-        "Saignements et crampes sont attendus ; repos, soutien et contraception à discuter, la fertilité revient vite.",
-        "Les émotions varient ; le soutien psychologique est un droit."
-      ]
-    },
-    {
-      "title": "Alertes",
-      "bullets": [
-        "Saignement très abondant, douleur intense, fièvre, pertes malodorantes, malaise : urgences immédiatement.",
-        "En Égypte la loi est très restrictive ; ce n'est pas un avis juridique. Contactez Merit sur WhatsApp en toute confidentialité."
-      ]
-    }
-  ],
-  "symptomTags": [
-    "asymptomatic"
-  ],
-  "readingMinutes": 5,
-  "searchKeywords": "safe abortion abortion unwanted pregnancy"
-},
+
 {
   "id": "positive-sexual-health",
   slug: "positive-sexual-health",
@@ -1447,5 +1402,95 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
   ],
   "readingMinutes": 5,
   "searchKeywords": "معايير الجمال صورة الجسم beauty standards body image"
+},
+{
+  "id": "contraception-choices",
+  slug: "contraception-choices",
+  "category": "basics",
+  "kicker": "The Sex Talk بالعربي",
+  "title": "Contraception : comment choisir",
+  "englishTag": "contraception-choices",
+  "shortLabel": "Contraception",
+  "icon": "info",
+  "summary": "Article de The Sex Talk بالعربي. Aucune méthode ne convient à tout le monde : le choix dépend de votre santé, de votre rythme et de vos projets, sans pression.",
+  "subsections": [
+    {
+      "title": "Long-acting methods",
+      "bullets": [
+        "Article de The Sex Talk بالعربي. Aucune méthode ne convient à tout le monde : le choix dépend de votre santé, de votre rythme et de vos projets, sans pression."
+      ]
+    },
+    {
+      "title": "Daily and monthly methods",
+      "bullets": [
+        "Article de The Sex Talk بالعربي. Aucune méthode ne convient à tout le monde : le choix dépend de votre santé, de votre rythme et de vos projets, sans pression."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "contraception-choices The Sex Talk contraception gynecologist child marriage منع حمل لولب نسا زواج أطفال"
+},
+{
+  "id": "gynecologist-visit",
+  slug: "gynecologist-visit",
+  "category": "basics",
+  "kicker": "The Sex Talk بالعربي",
+  "title": "Consulter un·e gynécologue sans peur",
+  "englishTag": "gynecologist-visit",
+  "shortLabel": "Gynécologue",
+  "icon": "info",
+  "summary": "Article de The Sex Talk بالعربي. C’est un soin, pas un test de morale : intimité, explications et consentement avant tout examen.",
+  "subsections": [
+    {
+      "title": "Before the visit",
+      "bullets": [
+        "Article de The Sex Talk بالعربي. C’est un soin, pas un test de morale : intimité, explications et consentement avant tout examen."
+      ]
+    },
+    {
+      "title": "During the exam",
+      "bullets": [
+        "Article de The Sex Talk بالعربي. C’est un soin, pas un test de morale : intimité, explications et consentement avant tout examen."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "gynecologist-visit The Sex Talk contraception gynecologist child marriage منع حمل لولب نسا زواج أطفال"
+},
+{
+  "id": "child-marriage",
+  slug: "child-marriage",
+  "category": "basics",
+  "kicker": "The Sex Talk بالعربي",
+  "title": "Mariage d’enfants : pourquoi il nuit",
+  "englishTag": "child-marriage",
+  "shortLabel": "Mariage d’enfants",
+  "icon": "info",
+  "summary": "Article de The Sex Talk بالعربي. Ce n’est pas une protection : éducation interrompue, violences, grossesse précoce, et pas de consentement libre.",
+  "subsections": [
+    {
+      "title": "Health and mental-health risks",
+      "bullets": [
+        "Article de The Sex Talk بالعربي. Ce n’est pas une protection : éducation interrompue, violences, grossesse précoce, et pas de consentement libre."
+      ]
+    },
+    {
+      "title": "Consent and rights",
+      "bullets": [
+        "Article de The Sex Talk بالعربي. Ce n’est pas une protection : éducation interrompue, violences, grossesse précoce, et pas de consentement libre."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "child-marriage The Sex Talk contraception gynecologist child marriage منع حمل لولب نسا زواج أطفال"
 },
 ];

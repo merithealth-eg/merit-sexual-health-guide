@@ -26,7 +26,7 @@ export const SEARCH_SYNONYMS: SynonymEntry[] = [
   },
   {
     terms: ['إجهاض آمن', 'اجهاض امن', 'إجهاض', 'اجهاض', 'إنهاء حمل', 'انهاء حمل', 'حمل غير مرغوب', 'حبوب إجهاض', 'safe abortion', 'abortion', 'unwanted pregnancy'],
-    targetIds: ['safe-abortion', 'vaginal-health'],
+    targetIds: ['vaginal-health'],
   },
   {
     terms: ['صحة جنسية إيجابية', 'صحه جنسيه ايجابيه', 'رضا', 'الرضا', 'موافقة', 'متعة', 'المتعة', 'حدود', 'قبول الجسم', 'positive sexual health', 'consent', 'pleasure'],
@@ -149,7 +149,7 @@ export const SEARCH_SYNONYMS: SynonymEntry[] = [
     targetIds: ['other', 'trich', 'lookalikes', 'genital-herpes'],
   },
   {
-    terms: ['وجع خصية', 'وجع الخصية', 'الم الخصية', 'ألم الخصية', 'وجع البيض', 'تورم الخصية', 'الخصية وارمة', 'testicle pain', 'testicular pain'],
+    terms: ['بضاني وجعاني', 'بضاني', 'وجع البضان', 'بيضي وجعاني', 'وجع خصية', 'وجع الخصية', 'الم الخصية', 'ألم الخصية', 'وجع البيض', 'تورم الخصية', 'الخصية وارمة', 'testicle pain', 'testicular pain'],
     targetIds: ['urgent', 'gonorrhea', 'chlamydia'],
   },
   {

@@ -101,7 +101,7 @@ export async function withFallback(bundle: ContentBundle, lang: LangCode): Promi
   const strings = await loadStrings(lang);
   // Index completeness: every guide article and main page appears in the TOC,
   // grouped sensibly, in every language — new content can never be forgotten.
-  const BODY_RIGHTS = ['hormones-transgender', 'vaginal-health', 'safe-abortion', 'positive-sexual-health', 'female-genital-mutilation', 'menstrual-cycle-mood', 'beauty-standards'];
+  const BODY_RIGHTS = ['hormones-transgender', 'vaginal-health', 'positive-sexual-health', 'female-genital-mutilation', 'menstrual-cycle-mood', 'contraception-choices', 'gynecologist-visit', 'child-marriage', 'beauty-standards'];
   const allItems = bundle.tocGroups.flatMap(group => group.items);
   const byId = new Map(allItems.map(item => [item.id, item]));
   for (const section of guideSections) {
@@ -118,6 +118,7 @@ export async function withFallback(bundle: ContentBundle, lang: LangCode): Promi
     vaccines: { label: strings['nav.vaccines'] ?? 'Vaccines', route: '/vaccines', keywords: 'HAV HBV HPV Mpox vaccine' },
     urgent: { label: strings['nav.urgent'] ?? 'Urgent', route: '/urgent', keywords: 'urgent 72' },
     services: { label: strings['nav.services'] ?? 'Services', route: '/services', keywords: 'services quiz' },
+    booking: { label: strings['booking.title'] ?? 'Book an appointment', route: '/booking', keywords: 'booking appointment register' },
     news: { label: strings['nav.news'] ?? 'News', route: '/news', keywords: 'news' },
     search: { label: strings['search.title'] ?? 'Search', route: '/search', keywords: 'search' },
     about: { label: strings['nav.about'] ?? 'About', route: '/about', keywords: 'about Merit' },

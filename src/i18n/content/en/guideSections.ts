@@ -1881,65 +1881,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
   "readingMinutes": 6,
   "searchKeywords": "vagina vaginal health discharge itching BV yeast candida douching period contraception people with a vagina"
 },
-{
-  "id": "safe-abortion",
-  slug: "safe-abortion",
-  "category": "basics",
-  "kicker": "Reproductive health",
-  "title": "Safe abortion",
-  "englishTag": "Safe abortion",
-  "shortLabel": "Safe abortion",
-  "icon": "heart-pulse",
-  "summary": "Safe abortion means ending a pregnancy with a recommended medical method appropriate to its duration, with information, support and aftercare, without judgement. This is general information, not a substitute for medical or legal advice.",
-  "subsections": [
-    {
-      "title": "What safe abortion means",
-      "bullets": [
-        "Abortion ends an ongoing pregnancy. It is safe when done with a recommended method appropriate to pregnancy duration, with correct information and access to care if complications occur.",
-        "Reasons vary: social, economic, health or psychological circumstances, an unplanned pregnancy, or violence. The decision is personal, and everyone deserves respectful, confidential information without stigma.",
-        "Unsafe methods — inserting objects or substances, unknown mixtures or herbs, hitting the abdomen or jumping — are dangerous and unreliable, and can cause severe bleeding, infection, injury or death."
-      ]
-    },
-    {
-      "title": "Medical methods in general",
-      "bullets": [
-        "Medication abortion uses prescribed medicines that cause cramping, bleeding and passage of pregnancy tissue, similar to miscarriage. In early pregnancy it may be managed at home with information and support, but doses and timing must come from a trusted medical source — this page does not give doses.",
-        "Procedural abortion in a clinic or hospital usually uses gentle suction to empty the uterus; later pregnancies may need other procedures by a trained team. Sharp curettage is not preferred when suction is available.",
-        "Choice depends on pregnancy duration, health, preference and service availability. Confirming pregnancy and duration matters; severe one-sided pain or bleeding beforehand needs urgent assessment to exclude ectopic pregnancy."
-      ]
-    },
-    {
-      "title": "What to expect and aftercare",
-      "bullets": [
-        "Bleeding and cramps are expected and vary. A trusted person nearby, rest, food and fluids, pads, and pain relief as medically advised can help.",
-        "Feelings afterwards vary: relief, grief, guilt, anger, or nothing clear. All are understandable; psychological support is a right.",
-        "Fertility can return quickly, even before the first period. Discuss contraception and start it when a provider advises. Resume sex when physically and emotionally ready, with condoms for infection protection."
-      ]
-    },
-    {
-      "title": "Warning signs: seek care now",
-      "bullets": [
-        "Very heavy bleeding, such as soaking two large pads an hour for two hours in a row, or dizziness, fainting or pallor.",
-        "Severe pain that does not improve, fever or chills, foul-smelling discharge, or pain increasing after days instead of easing.",
-        "Continuing pregnancy symptoms, a positive test after the expected follow-up time, or no bleeding after medication abortion — assessment is needed for ongoing or ectopic pregnancy.",
-        "Even if you fear judgement or the law, bleeding and infection are emergencies. Go to the nearest emergency department and ask for confidential, respectful treatment of complications."
-      ]
-    },
-    {
-      "title": "Egypt context and support",
-      "bullets": [
-        "Egyptian law is highly restrictive; the recognised practical exception is saving the pregnant person's life, and application and documentation vary. This is not legal advice — ask a lawyer or trusted rights organisation about your exact position.",
-        "Restrictions and stigma push people towards unsafe methods, which is why correct information and non-judgemental support matter. Do not share personal data or photos with unknown sellers of medicines or services.",
-        "For information, support or referral to respectful care, message Merit on WhatsApp in complete privacy. If there is immediate danger, emergency care comes first."
-      ]
-    }
-  ],
-  "symptomTags": [
-    "asymptomatic"
-  ],
-  "readingMinutes": 6,
-  "searchKeywords": "safe abortion medication abortion unwanted pregnancy ending pregnancy bleeding after abortion"
-},
+
 {
   "id": "positive-sexual-health",
   slug: "positive-sexual-health",
@@ -2162,5 +2104,122 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
   ],
   "readingMinutes": 7,
   "searchKeywords": "beauty standards body image skin lightening weight hair cosmetics"
+},
+{
+  "id": "contraception-choices",
+  slug: "contraception-choices",
+  "category": "basics",
+  "kicker": "The Sex Talk بالعربي",
+  "title": "Contraception: how to choose",
+  "englishTag": "contraception-choices",
+  "shortLabel": "Contraception",
+  "icon": "info",
+  "summary": "This article is from The Sex Talk بالعربي. There is no one right method for everyone: the choice depends on your health, routine, pregnancy plans and comfort, and the decision is yours after a clear explanation without pressure.",
+  "subsections": [
+    {
+      "title": "Long-acting methods",
+      "bullets": [
+        "The copper IUD has no hormones and the hormonal IUD releases hormone locally; both are highly effective for years with no daily reminder, and are fitted and removed by a clinician.",
+        "The implant under the skin of the arm is effective for years and removable, and may change bleeding patterns."
+      ]
+    },
+    {
+      "title": "Daily and monthly methods",
+      "bullets": [
+        "Pills, patch, ring and injection are hormonal methods with different schedules; missed or late doses reduce effectiveness, and some are unsuitable with high blood pressure, clot history or migraine with visual symptoms.",
+        "External and internal condoms prevent pregnancy and reduce many infections — the only choice that does both."
+      ]
+    },
+    {
+      "title": "Your decision and rights",
+      "bullets": [
+        "You may ask about effectiveness, side effects, cost and how to stop, and refuse any method that does not suit you.",
+        "Emergency contraception is for after unprotected sex or method failure and works best early; it is not a regular method — ask a pharmacist or clinician quickly."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "contraception-choices The Sex Talk contraception gynecologist child marriage منع حمل لولب نسا زواج أطفال"
+},
+{
+  "id": "gynecologist-visit",
+  slug: "gynecologist-visit",
+  "category": "basics",
+  "kicker": "The Sex Talk بالعربي",
+  "title": "Seeing a gynecologist without fear",
+  "englishTag": "gynecologist-visit",
+  "shortLabel": "Gynecologist visit",
+  "icon": "info",
+  "summary": "This article is from The Sex Talk بالعربي. A gynecology visit is healthcare, not a morality test: you have the right to privacy, explanation and consent before any examination, and to refuse anything unexplained or painful.",
+  "subsections": [
+    {
+      "title": "Before the visit",
+      "bullets": [
+        "Write down questions, symptoms, your last period and any medicines or contraception, and bring someone you trust if that helps.",
+        "You do not need to be married to get care; pain, bleeding or unusual discharge are reason enough."
+      ]
+    },
+    {
+      "title": "During the exam",
+      "bullets": [
+        "The clinician should explain each step and ask permission before touching or using a speculum, and you may stop the exam at any moment.",
+        "Virginity testing is not medical and proves nothing about your sex life; you may refuse it. Comments about your body or life, or scare tactics, are medical violence, not care."
+      ]
+    },
+    {
+      "title": "After the visit",
+      "bullets": [
+        "Ask for a clear diagnosis, written plan, alternatives and cost, and when to return or seek urgent care.",
+        "If you felt humiliated, ignored or pressured, you may change clinician and seek a second opinion, or contact Merit privately for support."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "gynecologist-visit The Sex Talk contraception gynecologist child marriage منع حمل لولب نسا زواج أطفال"
+},
+{
+  "id": "child-marriage",
+  slug: "child-marriage",
+  "category": "basics",
+  "kicker": "The Sex Talk بالعربي",
+  "title": "Child marriage: why it harms",
+  "englishTag": "child-marriage",
+  "shortLabel": "Child marriage",
+  "icon": "info",
+  "summary": "This article is from The Sex Talk بالعربي. Marrying off a girl is not protection: it cuts education and childhood and exposes her to violence, early pregnancy and health risks, and a child cannot give free, full consent.",
+  "subsections": [
+    {
+      "title": "Health and mental-health risks",
+      "bullets": [
+        "Early pregnancy raises risks of anemia, pre-eclampsia, preterm birth and complications for mother and baby.",
+        "Child marriage is linked to partner violence, depression, isolation and leaving school, reducing later work and independence."
+      ]
+    },
+    {
+      "title": "Consent and rights",
+      "bullets": [
+        "Real consent needs maturity, information and freedom to refuse without fear or pressure; a child is not in that position.",
+        "Education, health, play and safety are rights, not rewards withdrawn for marriage."
+      ]
+    },
+    {
+      "title": "If a child is at risk",
+      "bullets": [
+        "Listen without blame and avoid violent confrontation; look for a child-protection body, trusted association or child helpline in your country.",
+        "If you are threatened yourself, seek a safe person or contact Merit on WhatsApp privately to think through safe steps."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "child-marriage The Sex Talk contraception gynecologist child marriage منع حمل لولب نسا زواج أطفال"
 },
 ];

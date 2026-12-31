@@ -43,7 +43,7 @@ export const SOURCES: SourceItem[] = [
     id: 'who-hbv-2024',
     org: 'WHO',
     title: 'منظمة الصحة العالمية: إرشادات 2024 لالتهاب الكبد B المزمن',
-    url: 'https://www.who.int/publications/i/item/9789240087645',
+    url: 'https://www.who.int/news/item/29-03-2024-who-publishes-updated-guidelines-on-hepatitis-b',
   },
   {
     id: 'who-hav',
@@ -143,18 +143,7 @@ export const SOURCES: SourceItem[] = [
     title: 'CDC: الميكوبلازما التناسلية (Mycoplasma genitalium)',
     url: 'https://www.cdc.gov/mgen/about/index.html',
   },
-  {
-    "id": "who-abortion",
-    "org": "WHO",
-    "title": "منظمة الصحة العالمية: الإجهاض (Abortion)",
-    "url": "https://www.who.int/news-room/fact-sheets/detail/abortion"
-  },
-  {
-    "id": "sex-talk-safe-abortion",
-    "org": "The Sex Talk بالعربي",
-    "title": "The Sex Talk بالعربي: وردة تسأل — دليل الإجهاض الآمن بالعربي",
-    "url": "https://www.instagram.com/reel/DJmQSeXtvGe/"
-  },
+  
   {
     "id": "who-fgm",
     "org": "WHO",
@@ -179,6 +168,24 @@ export const SOURCES: SourceItem[] = [
     "title": "ترانسات: دوامات الهوية",
     "url": "https://transatmena.org/%d8%af%d9%88%d8%a7%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d9%87%d9%88%d9%8a%d8%a9/"
   },
+{
+  "id": "sex-talk-contraception-choices",
+  "org": "The Sex Talk بالعربي",
+  "title": "The Sex Talk بالعربي: وسائل منع الحمل",
+  "url": "https://www.instagram.com/thesextalkarabic/"
+},
+{
+  "id": "sex-talk-gynecologist-visit",
+  "org": "The Sex Talk بالعربي",
+  "title": "The Sex Talk بالعربي: زيارة طبيب/ة النسا",
+  "url": "https://www.instagram.com/thesextalkarabic/"
+},
+{
+  "id": "sex-talk-child-marriage",
+  "org": "The Sex Talk بالعربي",
+  "title": "The Sex Talk بالعربي: زواج الأطفال",
+  "url": "https://www.instagram.com/thesextalkarabic/"
+},
 ];
 
 export const SOURCE_MAP: Record<string, SourceItem> = Object.fromEntries(

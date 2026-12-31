@@ -52,7 +52,7 @@ export const STATIC_PAGES_FR = [
     title: 'À propos — Initiative Merit',
     subtitle: 'Page dédiée',
     route: '/about',
-    text: 'L\u2019Initiative Merit. Un guide de santé sexuelle en langage simple, sans stigmatisation.',
+    text: 'L\u2019Initiative Merit. Un guide de santé en langage simple, sans stigmatisation.',
     keywords: 'à propos initiative merit',
   },
 ];

@@ -52,7 +52,7 @@ export const STATIC_PAGES_TR = [
     title: 'Hakkında — Merit Girişimi',
     subtitle: 'Ayrı sayfa',
     route: '/about',
-    text: 'Merit Girişimi. Sade bir dille, damgalamadan bir cinsel sağlık rehberi.',
+    text: 'Merit Girişimi. Sade bir dille, damgalamadan bir sağlık rehberi.',
     keywords: 'hakkında merit girişimi',
   },
 ];

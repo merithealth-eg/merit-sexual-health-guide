@@ -30,7 +30,7 @@ export function ThemeToggle({
               type="button"
               onClick={() => setMode(value)}
               aria-pressed={active}
-              className={`flex-auto inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-bold transition ${
+              className={`motion-tab-pill flex-auto inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-bold transition ${
                 active
                   ? 'bg-primary text-primary-ink shadow-sm'
                   : 'text-text-muted hover:text-text'
@@ -57,7 +57,7 @@ export function ThemeToggle({
       title={
         resolvedTheme === 'dark' ? t('theme.light', 'الوضع الفاتح') : t('theme.dark', 'الوضع الداكن')
       }
-      className="w-10 h-10 rounded-xl inline-flex items-center justify-center text-text-muted hover:text-text hover:bg-surface-muted transition"
+      className="motion-toggle w-10 h-10 rounded-xl inline-flex items-center justify-center text-text-muted hover:text-text hover:bg-surface-muted transition"
     >
       {resolvedTheme === 'dark' ? (
         <Sun className="w-5 h-5" strokeWidth={2} aria-hidden="true" />

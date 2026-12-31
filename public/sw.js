@@ -1,4 +1,4 @@
-// Hand-written service worker for offline reading of Merit Sexual Health Guide.
+// Hand-written service worker for offline reading of Merit Health Guide.
 // Cache version and precache URLs are injected at build time by Vite.
 const CACHE_PREFIX = 'merit-guide-';
 const CACHE_VERSION = '__CACHE_VERSION__';

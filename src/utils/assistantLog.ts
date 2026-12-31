@@ -37,17 +37,26 @@ export interface AssistantLogEntry {
 const QUESTION_MAX_CHARS = 500;
 const ANSWER_MAX_CHARS = 1000;
 
+export function stripPersonalData(text: string): string {
+  return text
+    .replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, '[محذوف]')
+    .replace(/https?:\/\/\S+/g, '[محذوف]')
+    .replace(/@[\w.]{2,}/g, '[محذوف]')
+    .replace(/[+\d٠-٩۰-۹][\d٠-٩۰-۹\s-]{5,}\d/g, '[محذوف]')
+    .replace(/\b\d{4,}\b/g, '[محذوف]');
+}
+
 export function buildAssistantLogParams(
   entry: AssistantLogEntry,
 ): URLSearchParams {
   const params = new URLSearchParams();
   params.set(
     ASSISTANT_LOG_FIELDS.question,
-    entry.question.slice(0, QUESTION_MAX_CHARS),
+    stripPersonalData(entry.question).slice(0, QUESTION_MAX_CHARS),
   );
   params.set(
     ASSISTANT_LOG_FIELDS.answer,
-    entry.answer.slice(0, ANSWER_MAX_CHARS),
+    stripPersonalData(entry.answer).slice(0, ANSWER_MAX_CHARS),
   );
   params.set(ASSISTANT_LOG_FIELDS.matchedDoc, entry.matchedDoc);
   params.set(ASSISTANT_LOG_FIELDS.confident, entry.confident ? 'yes' : 'no');

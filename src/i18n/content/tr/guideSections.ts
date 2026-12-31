@@ -1217,52 +1217,7 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
   "readingMinutes": 6,
   "searchKeywords": "vajina vajinal sağlık akıntı kaşıntı vajinoz mantar vajinal duş adet doğum kontrolü"
 },
-{
-  "id": "safe-abortion",
-  slug: "safe-abortion",
-  "category": "basics",
-  "kicker": "Güvenli kürtaj",
-  "title": "Güvenli kürtaj",
-  "englishTag": "Safe abortion",
-  "shortLabel": "Kürtaj",
-  "icon": "heart-pulse",
-  "summary": "Güvenli kürtaj, gebeliği süresine uygun önerilen tıbbi yöntemle, bilgi ve yargısız bakımla sonlandırır.",
-  "subsections": [
-    {
-      "title": "Nedir",
-      "bullets": [
-        "Önerilen yöntem, doğru bilgi ve komplikasyonda bakıma erişim.",
-        "Tehlikeli yöntemler kanama, enfeksiyon veya ölüme yol açabilir."
-      ]
-    },
-    {
-      "title": "Yöntemler",
-      "bullets": [
-        "Reçeteli ilaçlarla kramp ve kanama; burada doz yok, güvenilir tıbbi kaynağa uyun.",
-        "Klinikte genellikle eğitimli ekiple nazik vakum aspirasyonu."
-      ]
-    },
-    {
-      "title": "Sonrası",
-      "bullets": [
-        "Kanama ve kramp beklenir; dinlenme, destek, doğum kontrolü, doğurganlık çabuk döner.",
-        "Duygular değişir; psikolojik destek haktır."
-      ]
-    },
-    {
-      "title": "Uyarılar",
-      "bullets": [
-        "Çok yoğun kanama, şiddetli ağrı, ateş, kötü kokulu akıntı veya bayılma: hemen acil.",
-        "Mısır yasası çok kısıtlayıcıdır; bu hukuki danışmanlık değildir. Merit'e WhatsApp'tan gizlice yazın."
-      ]
-    }
-  ],
-  "symptomTags": [
-    "asymptomatic"
-  ],
-  "readingMinutes": 5,
-  "searchKeywords": "safe abortion abortion unwanted pregnancy"
-},
+
 {
   "id": "positive-sexual-health",
   slug: "positive-sexual-health",
@@ -1446,5 +1401,95 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
   ],
   "readingMinutes": 5,
   "searchKeywords": "معايير الجمال صورة الجسم beauty standards body image"
+},
+{
+  "id": "contraception-choices",
+  slug: "contraception-choices",
+  "category": "basics",
+  "kicker": "The Sex Talk بالعربي",
+  "title": "Doğum kontrolü: nasıl seçilir?",
+  "englishTag": "contraception-choices",
+  "shortLabel": "Doğum kontrolü",
+  "icon": "info",
+  "summary": "Makale The Sex Talk بالعربي kaynağındandır. Herkese uyan tek yöntem yok; sağlık, düzen ve planlar önemlidir, baskı olmadan.",
+  "subsections": [
+    {
+      "title": "Long-acting methods",
+      "bullets": [
+        "Makale The Sex Talk بالعربي kaynağındandır. Herkese uyan tek yöntem yok; sağlık, düzen ve planlar önemlidir, baskı olmadan."
+      ]
+    },
+    {
+      "title": "Daily and monthly methods",
+      "bullets": [
+        "Makale The Sex Talk بالعربي kaynağındandır. Herkese uyan tek yöntem yok; sağlık, düzen ve planlar önemlidir, baskı olmadan."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "contraception-choices The Sex Talk contraception gynecologist child marriage منع حمل لولب نسا زواج أطفال"
+},
+{
+  "id": "gynecologist-visit",
+  slug: "gynecologist-visit",
+  "category": "basics",
+  "kicker": "The Sex Talk بالعربي",
+  "title": "Korkmadan jinekolog ziyareti",
+  "englishTag": "gynecologist-visit",
+  "shortLabel": "Jinekolog",
+  "icon": "info",
+  "summary": "Makale The Sex Talk بالعربي kaynağındandır. Bu bir ahlak sınavı değil sağlık hizmetidir: mahremiyet, açıklama ve onay hakkınız var.",
+  "subsections": [
+    {
+      "title": "Before the visit",
+      "bullets": [
+        "Makale The Sex Talk بالعربي kaynağındandır. Bu bir ahlak sınavı değil sağlık hizmetidir: mahremiyet, açıklama ve onay hakkınız var."
+      ]
+    },
+    {
+      "title": "During the exam",
+      "bullets": [
+        "Makale The Sex Talk بالعربي kaynağındandır. Bu bir ahlak sınavı değil sağlık hizmetidir: mahremiyet, açıklama ve onay hakkınız var."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "gynecologist-visit The Sex Talk contraception gynecologist child marriage منع حمل لولب نسا زواج أطفال"
+},
+{
+  "id": "child-marriage",
+  slug: "child-marriage",
+  "category": "basics",
+  "kicker": "The Sex Talk بالعربي",
+  "title": "Çocuk evliliği neden zararlı?",
+  "englishTag": "child-marriage",
+  "shortLabel": "Çocuk evliliği",
+  "icon": "info",
+  "summary": "Makale The Sex Talk بالعربي kaynağındandır. Koruma değildir: eğitim ve çocukluk kesilir, şiddet ve erken gebelik riski artar.",
+  "subsections": [
+    {
+      "title": "Health and mental-health risks",
+      "bullets": [
+        "Makale The Sex Talk بالعربي kaynağındandır. Koruma değildir: eğitim ve çocukluk kesilir, şiddet ve erken gebelik riski artar."
+      ]
+    },
+    {
+      "title": "Consent and rights",
+      "bullets": [
+        "Makale The Sex Talk بالعربي kaynağındandır. Koruma değildir: eğitim ve çocukluk kesilir, şiddet ve erken gebelik riski artar."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "child-marriage The Sex Talk contraception gynecologist child marriage منع حمل لولب نسا زواج أطفال"
 },
 ];

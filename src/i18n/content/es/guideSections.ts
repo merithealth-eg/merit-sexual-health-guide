@@ -1218,52 +1218,7 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
   "readingMinutes": 6,
   "searchKeywords": "vagina salud vaginal flujo picor vaginosis hongos ducha vaginal regla anticoncepción"
 },
-{
-  "id": "safe-abortion",
-  slug: "safe-abortion",
-  "category": "basics",
-  "kicker": "Aborto seguro",
-  "title": "Aborto seguro",
-  "englishTag": "Safe abortion",
-  "shortLabel": "Aborto",
-  "icon": "heart-pulse",
-  "summary": "El aborto seguro termina un embarazo con un método médico recomendado y adecuado a su duración, con información y cuidados sin juicio.",
-  "subsections": [
-    {
-      "title": "Qué es",
-      "bullets": [
-        "Método recomendado, información correcta y acceso a atención si hay complicaciones.",
-        "Los métodos peligrosos pueden causar hemorragia, infección o muerte."
-      ]
-    },
-    {
-      "title": "Métodos",
-      "bullets": [
-        "Con medicamentos recetados que causan calambres y sangrado; aquí no hay dosis, sigue una fuente médica fiable.",
-        "En clínica: aspiración suave, por un equipo capacitado."
-      ]
-    },
-    {
-      "title": "Después",
-      "bullets": [
-        "Sangrado y calambres son esperables; descanso, apoyo y anticoncepción, la fertilidad vuelve pronto.",
-        "Las emociones varían; el apoyo psicológico es un derecho."
-      ]
-    },
-    {
-      "title": "Alertas",
-      "bullets": [
-        "Sangrado muy abundante, dolor intenso, fiebre, flujo con mal olor o desmayo: urgencias ya.",
-        "En Egipto la ley es muy restrictiva; esto no es asesoría legal. Escribe a Merit por WhatsApp con privacidad."
-      ]
-    }
-  ],
-  "symptomTags": [
-    "asymptomatic"
-  ],
-  "readingMinutes": 5,
-  "searchKeywords": "safe abortion abortion unwanted pregnancy"
-},
+
 {
   "id": "positive-sexual-health",
   slug: "positive-sexual-health",
@@ -1447,5 +1402,95 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
   ],
   "readingMinutes": 5,
   "searchKeywords": "معايير الجمال صورة الجسم beauty standards body image"
+},
+{
+  "id": "contraception-choices",
+  slug: "contraception-choices",
+  "category": "basics",
+  "kicker": "The Sex Talk بالعربي",
+  "title": "Anticoncepción: cómo elegir",
+  "englishTag": "contraception-choices",
+  "shortLabel": "Anticoncepción",
+  "icon": "info",
+  "summary": "Artículo de The Sex Talk بالعربي. No hay un método único: depende de tu salud, rutina y planes, sin presión.",
+  "subsections": [
+    {
+      "title": "Long-acting methods",
+      "bullets": [
+        "Artículo de The Sex Talk بالعربي. No hay un método único: depende de tu salud, rutina y planes, sin presión."
+      ]
+    },
+    {
+      "title": "Daily and monthly methods",
+      "bullets": [
+        "Artículo de The Sex Talk بالعربي. No hay un método único: depende de tu salud, rutina y planes, sin presión."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "contraception-choices The Sex Talk contraception gynecologist child marriage منع حمل لولب نسا زواج أطفال"
+},
+{
+  "id": "gynecologist-visit",
+  slug: "gynecologist-visit",
+  "category": "basics",
+  "kicker": "The Sex Talk بالعربي",
+  "title": "Visita ginecológica sin miedo",
+  "englishTag": "gynecologist-visit",
+  "shortLabel": "Ginecología",
+  "icon": "info",
+  "summary": "Artículo de The Sex Talk بالعربي. Es atención sanitaria, no un examen moral: privacidad, explicación y consentimiento.",
+  "subsections": [
+    {
+      "title": "Before the visit",
+      "bullets": [
+        "Artículo de The Sex Talk بالعربي. Es atención sanitaria, no un examen moral: privacidad, explicación y consentimiento."
+      ]
+    },
+    {
+      "title": "During the exam",
+      "bullets": [
+        "Artículo de The Sex Talk بالعربي. Es atención sanitaria, no un examen moral: privacidad, explicación y consentimiento."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "gynecologist-visit The Sex Talk contraception gynecologist child marriage منع حمل لولب نسا زواج أطفال"
+},
+{
+  "id": "child-marriage",
+  slug: "child-marriage",
+  "category": "basics",
+  "kicker": "The Sex Talk بالعربي",
+  "title": "Matrimonio infantil: por qué daña",
+  "englishTag": "child-marriage",
+  "shortLabel": "Matrimonio infantil",
+  "icon": "info",
+  "summary": "Artículo de The Sex Talk بالعربي. No es protección: corta educación e infancia y expone a violencia y embarazo temprano.",
+  "subsections": [
+    {
+      "title": "Health and mental-health risks",
+      "bullets": [
+        "Artículo de The Sex Talk بالعربي. No es protección: corta educación e infancia y expone a violencia y embarazo temprano."
+      ]
+    },
+    {
+      "title": "Consent and rights",
+      "bullets": [
+        "Artículo de The Sex Talk بالعربي. No es protección: corta educación e infancia y expone a violencia y embarazo temprano."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "child-marriage The Sex Talk contraception gynecologist child marriage منع حمل لولب نسا زواج أطفال"
 },
 ];

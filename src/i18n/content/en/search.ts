@@ -52,7 +52,7 @@ export const STATIC_PAGES_EN = [
     title: 'About us — Merit Initiative',
     subtitle: 'Dedicated page',
     route: '/about',
-    text: 'The Merit Initiative. A sexual health guide in plain language, without stigma.',
+    text: 'The Merit Initiative. A health guide in plain language, without stigma.',
     keywords: 'about us merit initiative',
   },
 ];

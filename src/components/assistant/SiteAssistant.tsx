@@ -18,7 +18,8 @@ import {
 } from '../../utils/siteAssistant';
 import { logAssistantQuestion } from '../../utils/assistantLog';
 import { buildAssistantDocs } from './buildAssistantDocs';
-import { buildPredefinedReplies } from '../../utils/predefinedReplies';
+import { buildPredefinedReplies, type PredefinedReply } from '../../utils/predefinedReplies';
+import { loadAssistantLanguagePack } from '../../data/assistantDialects';
 import MeritAvatar from './MeritAvatar';
 import { WhatsAppIcon } from '../ui/BrandIcons';
 import { ForwardArrow } from '../ui/DirIcon';
@@ -123,6 +124,10 @@ export default function SiteAssistant({ open, setOpen }: {
   const content = useContent();
   const { articles } = useNewsArticles();
   const [input, setInput] = useState('');
+  const [quickStep, setQuickStep] = useState<0 | 1 | 2>(0);
+  const [quickWhat, setQuickWhat] = useState('');
+  const [exposureAt, setExposureAt] = useState('');
+  const [mythIndex, setMythIndex] = useState(-1);
   const [messages, setMessages] = useState<Message[]>([]);
   const panelRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -134,6 +139,7 @@ export default function SiteAssistant({ open, setOpen }: {
     askWhat?: boolean;
   } | null>(null);
   const lastHitRef = useRef<AssistantHit | null>(null);
+  const lastTopicRef = useRef<string | undefined>(undefined);
   // Conversational narrowing, session-only: symptom context from the last
   // possibilities answer, plus conditions the user rejected («لا») so the
   // next ranking excludes them and suggests the next possibility.
@@ -164,6 +170,7 @@ export default function SiteAssistant({ open, setOpen }: {
     symptomContextRef.current = null;
     excludedIdsRef.current = new Set();
     lastHitRef.current = null;
+    lastTopicRef.current = undefined;
     setOpen(false);
   };
 
@@ -183,10 +190,16 @@ export default function SiteAssistant({ open, setOpen }: {
   // >1,500 predefined replies («ردود مسبقة») for the current language,
   // generated from the site content above; rebuilt only when the
   // language/content changes, never shipped as stored Q&A files.
-  const predefinedReplies = useMemo(
-    () => buildPredefinedReplies(docs, lang),
-    [docs, lang],
-  );
+  const [predefinedReplies, setPredefinedReplies] = useState<PredefinedReply[]>([]);
+  useEffect(() => {
+    if (!open) return;
+    let cancelled = false;
+    // Load ONLY the visitor's language pack, when the assistant opens.
+    void loadAssistantLanguagePack(lang).then((pack) => {
+      if (!cancelled) setPredefinedReplies(buildPredefinedReplies(docs, lang, pack));
+    });
+    return () => { cancelled = true; };
+  }, [open, docs, lang]);
 
   useBodyScrollLock(open);
   useFocusTrap({
@@ -211,7 +224,7 @@ export default function SiteAssistant({ open, setOpen }: {
     if (isExplainQuery(question)) {
       // «يعني إيه؟ / مش فاهم / ازاي؟» — explain the previous topic more
       // simply; a topic named in the message itself wins if it matches.
-      const named = askSiteAssistant(docs, question, { predefinedReplies });
+      const named = askSiteAssistant(docs, question, { predefinedReplies, lastTopicId: lastTopicRef.current });
       const hit =
         named.confident && named.hits[0] ? named.hits[0] : lastHitRef.current;
       if (hit) {
@@ -261,6 +274,7 @@ export default function SiteAssistant({ open, setOpen }: {
     let answer = askSiteAssistant(docs, effectiveQuery, {
       excludeDocIds: excludedIdsRef.current,
       predefinedReplies,
+      lastTopicId: lastTopicRef.current,
     });
     if (context && (rejection || possibilitiesOf(answer).length > 0 || !answer.confident)) {
       // Follow-up with more details (or a rejection): re-rank the original
@@ -271,6 +285,7 @@ export default function SiteAssistant({ open, setOpen }: {
       answer = askSiteAssistant(docs, effectiveQuery, {
         excludeDocIds: excludedIdsRef.current,
         predefinedReplies,
+        lastTopicId: lastTopicRef.current,
       });
     }
     const possibilities = possibilitiesOf(answer);
@@ -284,10 +299,12 @@ export default function SiteAssistant({ open, setOpen }: {
       excludedIdsRef.current = new Set();
     }
     const best = answer.confident ? answer.hits[0] : undefined;
+    const greetingText = t('assistant.greetingReply', 'أهلاً بيك في ميريت 👋 قولي، أقدر أساعدك في إيه؟ اسألني عن الفحص أو الوقاية أو الخدمات أو أي حاجة في الدليل.');
     if (best) lastHitRef.current = best;
+    if (answer.topicId) lastTopicRef.current = answer.topicId;
     logAssistantQuestion({
       question,
-      answer: best ? best.excerpt : 'NO_MATCH',
+      answer: best ? best.excerpt : answer.greeting ? greetingText : answer.polite ? t(answer.polite==='thanks'?'assistant.thanksReply':'assistant.apologyReply','العفو 🌿 أنا موجود أساعدك في أي وقت.') : 'NO_MATCH',
       matchedDoc: best ? `${best.doc.id} — ${best.doc.title}` : '',
       confident: answer.confident,
       language: lang,
@@ -351,8 +368,10 @@ export default function SiteAssistant({ open, setOpen }: {
 
             <div
               ref={scrollRef}
-              className="thin-scroll flex-1 space-y-4 overflow-y-auto px-4 py-4"
+              className="thin-scroll flex-1 space-y-4 overflow-y-auto px-4 py-4 text-[15.5px] leading-[1.9]"
+              role="log"
               aria-live="polite"
+              aria-label={t('assistant.title', 'اسأل ميريت')}
             >
               <div className="flex max-w-[96%] items-start gap-2">
                 <MeritAvatar state="listening" size={32} />
@@ -410,6 +429,7 @@ export default function SiteAssistant({ open, setOpen }: {
                   <AssistantAnswerBubble
                     key={i}
                     talking={i === messages.length - 1}
+                    seed={i}
                     answer={message.answer}
                     explain={message.explain}
                     askWhat={message.askWhat}
@@ -421,7 +441,34 @@ export default function SiteAssistant({ open, setOpen }: {
               )}
 
               {messages.length === 0 && (
-              <div className="space-y-2 pt-1">
+              <div className="space-y-3 pt-1">
+                <div className="flex flex-wrap gap-2" role="group" aria-label={t('assistant.suggestedLabel', 'أسئلة مقترحة')}>
+                  {([
+                    ['exposure', 'تعرضت لخطر', 'تعرضت لخطر، أعمل إيه بخصوص PEP؟'],
+                    ['symptoms', 'عندي أعراض', 'عندي أعراض، قولي أكتر أبدأ منين؟'],
+                    ['testing', 'عايز أفحص', 'عايز أفحص، أروح فين وإمتى؟'],
+                    ['prep', 'عايز PrEP', 'عايز PrEP، إيه الشروط؟'],
+                  ] as const).map(([k, ar, q]) => (
+                    <button key={k} type="button" disabled={loading} onClick={() => ask(t(`assistant.faq.${k}`, ar) === ar ? q : q)} className="rounded-full bg-primary px-3.5 py-1.5 text-[13px] font-bold text-primary-ink transition hover:opacity-95">
+                      {t(`assistant.faq.${k}`, ar)}
+                    </button>
+                  ))}
+                </div>
+                <div className="rounded-2xl border border-border px-3.5 py-3">
+                  <p className="m-0 text-[13px] font-bold text-text">{t('assistant.quickCheck', 'فحص سريع (من غير تشخيص)')}</p>
+                  {quickStep === 0 && <button type="button" onClick={() => setQuickStep(1)} className="mt-2 rounded-full border border-border bg-surface px-3 py-1 text-[12.5px] font-bold text-primary">{t('assistant.quickWhat', 'حصل إيه؟')}</button>}
+                  {quickStep === 1 && (<div className="mt-2 flex flex-wrap gap-2">{(['exposure','symptoms','testing','info'] as const).map((k) => (<button key={k} type="button" onClick={() => { setQuickWhat(t(`assistant.quick.${k}`, k)); setQuickStep(2); }} className="rounded-full border border-border bg-surface px-3 py-1 text-[12.5px] font-bold text-primary">{t(`assistant.quick.${k}`, {exposure:'تعرض محتمل',symptoms:'أعراض',testing:'عايز فحص',info:'معلومات عامة'}[k])}</button>))}</div>)}
+                  {quickStep === 2 && (<><p className="m-0 mt-2 text-[12.5px] font-bold text-text-muted">{t('assistant.quickWhen', 'من إمتى؟')}</p><div className="mt-2 flex flex-wrap gap-2">{(['today','yesterday','days','week'] as const).map((k) => (<button key={k} type="button" onClick={() => { setQuickStep(0); ask(`${quickWhat} ${t(`assistant.quick.${k}`, {today:'النهاردة',yesterday:'امبارح',days:'من 3 أيام',week:'من أسبوع'}[k])}`); }} className="rounded-full border border-border bg-surface px-3 py-1 text-[12.5px] font-bold text-primary">{t(`assistant.quick.${k}`, {today:'النهاردة',yesterday:'امبارح',days:'من 2-3 أيام',week:'من أسبوع أو أكتر'}[k])}</button>))}</div></>)}
+                  <label className="mt-3 block text-[12.5px] font-bold text-text-muted">{t('assistant.calculator', 'حاسبة تاريخ التعرض')}
+                    <input type="datetime-local" value={exposureAt} onChange={(e) => setExposureAt(e.target.value)} className="mt-1 block w-full rounded-xl border border-border bg-surface px-3 py-2 text-[13px] text-text" />
+                  </label>
+                  {exposureAt && (() => { const d = new Date(exposureAt); const fmt = (x: Date) => x.toLocaleString(lang); const add = (days: number) => new Date(d.getTime() + days * 86400000); return (<p className="m-0 mt-2 text-[12.5px] leading-relaxed text-text-muted">{t('assistant.calculatorPep', 'آخر موعد لبدء PEP (72 ساعة)')}: <strong>{fmt(add(3))}</strong><br />{t('assistant.calculatorTesting', 'مواعيد الفحص من الموقع: سريع جيل رابع من 14 يوم، جيل ثالث من 28 يوم، جيل ثاني من 56 يوم.')} {fmt(add(14))} · {fmt(add(28))} · {fmt(add(56))}</p>); })()}
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    <button type="button" onClick={() => setMythIndex((mythIndex + 1) % 3)} className="rounded-full border border-border bg-surface px-3 py-1 text-[12.5px] font-bold text-primary">{t('assistant.myth', 'خرافة ولا حقيقة؟')}</button>
+                    <span className="text-[11.5px] text-text-muted">{t('assistant.offline', 'بيشتغل أوفلاين من المحتوى المحمل في الصفحة.')}</span>
+                  </div>
+                  {mythIndex >= 0 && <p className="m-0 mt-2 text-[13px] leading-relaxed text-text">{t(`assistant.myth.${mythIndex}`, ['خرافة: الشكل يبين. حقيقة: عدوى كتير من غير أعراض، والفحص بيأكد.','خرافة: PEP يستنى. حقيقة: PEP يبدأ خلال 72 ساعة.','خرافة: PrEP يحمي من كل حاجة. حقيقة: PrEP لـHIV بس.'][mythIndex])}</p>}
+                </div>
                 <p className="m-0 text-[12.5px] font-bold text-text-muted">
                   {t('assistant.suggestedLabel', 'أسئلة مقترحة')}
                 </p>
@@ -477,6 +524,7 @@ export default function SiteAssistant({ open, setOpen }: {
 
 function AssistantAnswerBubble({
   talking,
+  seed = 0,
   answer,
   explain,
   askWhat,
@@ -485,6 +533,7 @@ function AssistantAnswerBubble({
   onNavigate,
 }: {
   talking?: boolean;
+  seed?: number;
   answer: AssistantAnswer;
   explain?: boolean;
   askWhat?: boolean;
@@ -500,7 +549,13 @@ function AssistantAnswerBubble({
     <div className="flex max-w-[98%] items-start gap-2">
       <MeritAvatar state={talking ? 'talking' : 'waiting'} size={32} />
       <div className="min-w-0 flex-1 space-y-3">
-      {answer.urgent && (
+      {answer.crisis ? (
+        <div className="rounded-2xl border border-urgent-text/30 bg-urgent-soft px-4 py-3 text-urgent-text">
+          <p className="m-0 text-[14.5px] leading-relaxed">{t('assistant.crisisReply', 'أنا سامعك ومهتم بيك، وانت مش لوحدك 🌿 لو في خطر دلوقتي كلم الطوارئ 122 فوراً. خط الصحة النفسية: 08008880700، نجدة الطفل: 16000، شكاوى المرأة: 15115. ولو تقدر، خليك مع شخص تثق فيه وكلمنا على واتساب.')}</p>
+          <a href={buildWhatsappUrl()} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1.5 text-[13.5px] font-bold underline underline-offset-4"><WhatsAppIcon className="h-4 w-4" />{t('assistant.whatsapp', 'ابعت لميريت على واتساب')}</a>
+        </div>
+      ) : null}
+      {!answer.crisis && answer.urgent && (
         <div className="rounded-2xl border border-urgent-text/30 bg-urgent-soft px-4 py-3 text-urgent-text">
           <p className="m-0 flex items-center gap-2 text-[14.5px] font-bold">
             <AlertTriangle className="h-5 w-5 shrink-0" strokeWidth={2} aria-hidden="true" />
@@ -512,6 +567,10 @@ function AssistantAnswerBubble({
               'لو التعرض كان خلال آخر 72 ساعة، ما تستناش — PEP بيشتغل أفضل كل ما بدأ بدري. افتح صفحة الطوارئ دلوقتي.',
             )}
           </p>
+          <a href={buildWhatsappUrl()} target="_blank" rel="noopener noreferrer" className="mt-2 me-3 inline-flex items-center gap-1.5 text-[13.5px] font-bold underline underline-offset-4">
+            <WhatsAppIcon className="h-4 w-4" />
+            {t('assistant.whatsapp', 'ابعت لميريت على واتساب')}
+          </a>
           <Link
             to="/urgent"
             onClick={onNavigate}
@@ -523,6 +582,14 @@ function AssistantAnswerBubble({
         </div>
       )}
 
+      {answer.greeting && (answer.confident && best) && (
+        <p className="m-0 px-1 text-[14px] font-bold text-text">{greetingVariant(t, answer, seed)}</p>
+      )}
+      {answer.fearful && (
+        <p className="m-0 rounded-2xl bg-accent-soft px-4 py-2.5 text-[13.5px] leading-relaxed text-text">
+          {t('assistant.reassure', 'خد نفسك، أنا معاك 🌿')}
+        </p>
+      )}
       {askWhat ? (
         <div className="rounded-2xl rounded-ss-md bg-surface-muted px-4 py-3">
           <p className="m-0 text-[14.5px] leading-relaxed text-text">
@@ -546,104 +613,88 @@ function AssistantAnswerBubble({
         </div>
       ) : answer.confident && best ? (
         <div className="rounded-2xl rounded-ss-md bg-surface-muted px-4 py-3">
-          <p className="m-0 text-[12px] font-bold text-primary">
-            {explain
-              ? t('assistant.explainIntro', 'تحب أشرحلك أكتر؟ ببساطة:')
-              : t('assistant.fromSite', 'حسب محتوى الموقع:')}
-          </p>
-          {best.heading && (
-            <p className="m-0 mt-1.5 text-[13px] font-bold text-text">
-              {best.heading}
-            </p>
-          )}
-          <p className="m-0 mt-1 text-[14.5px] leading-relaxed text-text">
-            {best.excerpt}
-          </p>
-          {possibilities.length > 0 ? (
-            <div className="mt-2.5">
-              {(possibilities[0].matchedSymptoms?.length ?? 0) > 0 ? (
-                <>
-                  <p className="m-0">
-                    <Link
-                      to={possibilities[0].doc.route}
-                      onClick={onNavigate}
-                      className="inline-flex items-center gap-1.5 text-[14px] font-bold text-primary hover:underline underline-offset-4"
-                    >
-                      {t(
-                        'assistant.bestMatch',
-                        'أكتر حاجة متوافقة مع أعراضك: قد تكون',
-                      )}{' '}
-                      {possibilities[0].doc.title}
-                      <ForwardArrow className="h-4 w-4" strokeWidth={2} />
-                    </Link>
-                  </p>
-                  <p className="m-0 mt-1 text-[12.5px] leading-relaxed text-text-muted">
-                    {t('assistant.whyMatch', 'ليه الترشيح ده؟ لأنك ذكرت:')}{' '}
-                    {possibilities[0]
-                      .matchedSymptoms!.map((id) =>
-                        t(
-                          `assistant.symptom.${id}`,
-                          SYMPTOM_LABELS_AR[id] ?? id,
-                        ),
-                      )
-                      .join('، ')}
-                    .
-                  </p>
-                  {possibilities.length > 1 && (
-                    <>
-                      <p className="m-0 mt-2 text-[12.5px] font-bold text-text-muted">
-                        {t('assistant.otherPossibilities', 'احتمالات تانية:')}
-                      </p>
-                      <ul className="m-0 list-none space-y-1 p-0">
-                        {possibilities.slice(1).map((h) => (
-                          <li key={h.doc.id}>
-                            <Link
-                              to={h.doc.route}
-                              onClick={onNavigate}
-                              className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-primary hover:underline underline-offset-4"
-                            >
-                              {t('assistant.maybe', 'قد تكون')} {h.doc.title}
-                              <ForwardArrow className="h-4 w-4" strokeWidth={2} />
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  )}
-                </>
-              ) : (
-                <ul className="m-0 list-none space-y-1 p-0">
+          {possibilities.length > 0 && (possibilities[0].matchedSymptoms?.length ?? 0) > 0 ? (
+            <>
+              <p className="m-0">
+                <Link to={possibilities[0].doc.route} onClick={onNavigate} className="inline-flex items-center gap-1.5 text-[15px] font-bold text-primary hover:underline underline-offset-4">
+                  {t('assistant.bestMatch', 'قد تكون')} {possibilities[0].doc.title}
+                  <ForwardArrow className="h-4 w-4" strokeWidth={2} />
+                </Link>
+              </p>
+              <p className="m-0 mt-1 text-[12.5px] leading-relaxed text-text-muted">
+                {t('assistant.whyMatch', 'ليه الترشيح ده؟ لأنك ذكرت:')}{' '}
+                {possibilities[0].matchedSymptoms!.map((id) => t(`assistant.symptom.${id}`, SYMPTOM_LABELS_AR[id] ?? id)).join('، ')}.
+              </p>
+              {best.heading && <p className="m-0 mt-2 text-[13px] font-bold text-text">{best.heading}</p>}
+              <p className="m-0 mt-1 text-[14.5px] leading-relaxed text-text">{best.excerpt}</p>
+              {possibilities.slice(1).map((h) => (
+                <p key={h.doc.id} className="m-0 mt-1.5">
+                  <Link to={h.doc.route} onClick={onNavigate} className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-primary hover:underline underline-offset-4">
+                    {t('assistant.maybe', 'قد تكون')} {h.doc.title}
+                    <ForwardArrow className="h-4 w-4" strokeWidth={2} />
+                  </Link>
+                </p>
+              ))}
+              <p className="m-0 mt-1.5 text-[12.5px] leading-relaxed text-text-muted">
+                {t('assistant.possibilitiesNote', 'دي احتمالات بس مش تشخيص — أعراض كتير بتتشابه، والتحليل هو اللي بيأكد.')}
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="m-0 text-[12px] font-bold text-primary">
+                {explain ? t('assistant.explainIntro', 'تحب أشرحلك أكتر؟ ببساطة:') : t('assistant.fromSite', 'حسب محتوى الموقع:')}
+              </p>
+              {best.heading && <p className="m-0 mt-1.5 text-[13px] font-bold text-text">{best.heading}</p>}
+              <p className="m-0 mt-1 text-[14.5px] leading-relaxed text-text">{best.excerpt}</p>
+              {possibilities.length > 0 ? (
+                <div className="mt-2.5">
                   {possibilities.map((h) => (
-                    <li key={h.doc.id}>
-                      <Link
-                        to={h.doc.route}
-                        onClick={onNavigate}
-                        className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-primary hover:underline underline-offset-4"
-                      >
+                    <p key={h.doc.id} className="m-0 mt-1">
+                      <Link to={h.doc.route} onClick={onNavigate} className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-primary hover:underline underline-offset-4">
                         {t('assistant.maybe', 'قد تكون')} {h.doc.title}
                         <ForwardArrow className="h-4 w-4" strokeWidth={2} />
                       </Link>
-                    </li>
+                    </p>
                   ))}
-                </ul>
+                  <p className="m-0 mt-1.5 text-[12.5px] leading-relaxed text-text-muted">
+                    {t('assistant.possibilitiesNote', 'دي احتمالات بس مش تشخيص — أعراض كتير بتتشابه، والتحليل هو اللي بيأكد.')}
+                  </p>
+                </div>
+              ) : (
+                <Link to={best.doc.route} onClick={onNavigate} className="mt-2.5 inline-flex items-center gap-1.5 text-[13.5px] font-bold text-primary hover:underline underline-offset-4">
+                  {t('assistant.readMore', 'اقرا الصفحة كلها')}: {best.doc.title}
+                  <ForwardArrow className="h-4 w-4" strokeWidth={2} />
+                </Link>
               )}
-              <p className="m-0 mt-1.5 text-[12.5px] leading-relaxed text-text-muted">
-                {t(
-                  'assistant.possibilitiesNote',
-                  'دي احتمالات بس مش تشخيص — أعراض كتير بتتشابه، والتحليل هو اللي بيأكد.',
-                )}
-              </p>
-            </div>
-          ) : (
-            <Link
-              to={best.doc.route}
-              onClick={onNavigate}
-              className="mt-2.5 inline-flex items-center gap-1.5 text-[13.5px] font-bold text-primary hover:underline underline-offset-4"
-            >
-              {t('assistant.readMore', 'اقرا الصفحة كلها')}: {best.doc.title}
-              <ForwardArrow className="h-4 w-4" strokeWidth={2} />
-            </Link>
+            </>
           )}
+          {answer.timeContext && (
+            <p className="m-0 mt-2 rounded-xl bg-accent-soft px-3 py-2 text-[13px] leading-relaxed text-text">
+              {answer.timeContext.days <= 3
+                ? t('assistant.timePep', 'بما إن ده حصل من 3 أيام أو أقل: PEP لازم يبدأ خلال 72 ساعة من التعرض، فاتحرك دلوقتي وكلمنا على واتساب.')
+                : t('assistant.timeTesting', 'بما إن عدى أكتر من 3 أيام: راجع نوافذ الفحص في الموقع (متى يجب الفحص؟) عشان تعرف أنسب وقت للتحليل.')}
+            </p>
+          )}
+          {answer.multiTopic && answer.hits.slice(1).map((h) => (
+            <div key={h.doc.id} className="mt-3 border-t border-border pt-2">
+              <p className="m-0 text-[13px] font-bold text-text">{h.doc.title}</p>
+              <p className="m-0 mt-1 text-[14px] leading-relaxed text-text">{h.excerpt}</p>
+              <Link to={h.doc.route} onClick={onNavigate} className="mt-1 inline-flex items-center gap-1.5 text-[13px] font-bold text-primary hover:underline underline-offset-4">{t('assistant.readMore', 'اقرا الصفحة كلها')}: {h.doc.title}<ForwardArrow className="h-4 w-4" strokeWidth={2} /></Link>
+            </div>
+          ))}
+          <div className="mt-3 flex flex-wrap gap-2">
+            {(['symptoms','testing','treatment','prevention'] as const).map((k) => (
+              <button key={k} type="button" onClick={() => onAsk(`${t(`assistant.followUp.${k}`, {symptoms:'الأعراض',testing:'الفحص',treatment:'العلاج',prevention:'الوقاية'}[k])} ${best.doc.title}`)} className="rounded-full border border-border bg-surface px-3 py-1 text-[12.5px] font-bold text-primary transition hover:bg-accent-soft">
+                {t(`assistant.followUp.${k}`, {symptoms:'الأعراض',testing:'الفحص',treatment:'العلاج',prevention:'الوقاية'}[k])}
+              </button>
+            ))}
+          </div>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button type="button" onClick={() => onAsk(t('assistant.simplify', 'بسّطهالي'))} className="rounded-full border border-border bg-surface px-3 py-1 text-[12.5px] font-bold text-primary">{t('assistant.simplify', 'بسّطهالي')}</button>
+            <CopyAnswerButton text={best.excerpt} />
+            <a href={buildWhatsappUrl(best.doc.title)} target="_blank" rel="noopener noreferrer" className="rounded-full border border-border bg-surface px-3 py-1 text-[12.5px] font-bold text-primary">{t('assistant.whatsapp', 'ابعت لميريت على واتساب')}</a>
+          </div>
+          <UsefulFeedback best={best} />
           {!explain && (
             <p className="m-0 mt-2 text-[12.5px] font-bold leading-relaxed text-primary">
               {t('assistant.explainOffer', 'تحب أشرحلك أكتر؟')}
@@ -661,6 +712,14 @@ function AssistantAnswerBubble({
                 )}
           </p>
         </div>
+      ) : answer.greeting || answer.polite ? (
+        <div className="rounded-2xl rounded-ss-md bg-surface-muted px-4 py-3">
+          <p className="m-0 text-[14.5px] leading-relaxed text-text">
+            {answer.polite
+              ? t(answer.polite === 'thanks' ? 'assistant.thanksReply' : 'assistant.apologyReply', answer.polite === 'thanks' ? 'العفو 🌿 مبسوط إني قدرت أساعدك. اسألني في أي وقت عن أي حاجة تانية.' : 'ما تعتذرش خالص 🌿 خد وقتك، أنا موجود أساعدك وقت ما تحب.')
+              : greetingVariant(t, answer, seed)}
+          </p>
+        </div>
       ) : (
         <div className="rounded-2xl rounded-ss-md bg-surface-muted px-4 py-3">
           <p className="m-0 text-[14.5px] leading-relaxed text-text">
@@ -675,6 +734,18 @@ function AssistantAnswerBubble({
               'اكتب المزيد من التفاصيل للحصول على إجابة أدق: العرض، ومكانه في الجسم، ومن إمتى — زي «حرقان في البول من يومين» أو «حبوب حمرا في الضهر» أو «حكة في العانة».',
             )}
           </p>
+          {(answer.clarifying?.length ?? 0) > 0 && (
+            <div className="mt-3">
+              <p className="m-0 text-[13px] font-bold text-text">{t('assistant.clarifying', 'قصدك أنهي موضوع؟ اختار:')}</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {answer.clarifying!.map((option) => (
+                  <button key={option.docId} type="button" onClick={() => onAsk(option.question)} className="rounded-full border border-border bg-surface px-3.5 py-1.5 text-start text-[13px] font-bold text-primary transition hover:bg-accent-soft">
+                    {option.title}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
           <a
             href={buildWhatsappUrl()}
             target="_blank"
@@ -689,4 +760,33 @@ function AssistantAnswerBubble({
       </div>
     </div>
   );
+}
+
+function greetingVariant(t: (k: string, ar: string) => string, answer: AssistantAnswer, seed: number): string {
+  const variants = [
+    t('assistant.greetingReply', 'أهلاً بيك في ميريت 👋 قولي، أقدر أساعدك في إيه؟ اسألني عن الفحص أو الوقاية أو الخدمات أو أي حاجة في الدليل.'),
+    t('assistant.greetingReply2', 'أهلاً وسهلاً بيك 🌿 أنا مساعد ميريت، اسألني براحتك وهجاوبك من محتوى الموقع.'),
+    t('assistant.greetingReply3', 'منور ميريت 👋 قولي محتاج تعرف إيه النهاردة؟'),
+  ];
+  const prefix = answer.greetingKind === 'morning' ? 'صباح النور ☀️ ' : answer.greetingKind === 'evening' ? 'مساء النور 🌙 ' : '';
+  return prefix + variants[Math.abs(seed) % variants.length];
+}
+
+function UsefulFeedback({ best }: { best: AssistantHit }) {
+  const { t, lang } = useI18n();
+  const [done, setDone] = useState(false);
+  if (done) return <p className="m-0 mt-2 text-[12.5px] text-text-muted">{t('assistant.usefulThanks', 'شكراً لملاحظتك 🌿')}</p>;
+  return (
+    <div className="mt-2 flex items-center gap-2 text-[12.5px] font-bold text-text-muted">
+      <span>{t('assistant.useful', 'الإجابة دي مفيدة؟')}</span>
+      <button type="button" onClick={() => setDone(true)} className="rounded-full border border-border bg-surface px-2.5 py-0.5 text-primary">{t('assistant.yes', 'أيوه')}</button>
+      <button type="button" onClick={() => { logAssistantQuestion({ question: 'الإجابة دي مفيدة؟ لا', answer: best.excerpt, matchedDoc: `${best.doc.id} — ${best.doc.title}`, confident: false, language: lang, page: window.location.pathname }); setDone(true); }} className="rounded-full border border-border bg-surface px-2.5 py-0.5 text-primary">{t('assistant.no', 'لا')}</button>
+    </div>
+  );
+}
+
+function CopyAnswerButton({ text }: { text: string }) {
+  const { t } = useI18n();
+  const [copied, setCopied] = useState(false);
+  return <button type="button" aria-live="polite" onClick={() => { void navigator.clipboard?.writeText(text).then(() => setCopied(true)).catch(() => undefined); }} className="rounded-full border border-border bg-surface px-3 py-1 text-[12.5px] font-bold text-primary">{copied ? t('assistant.copied', 'اتنسخ ✓') : t('assistant.copy', 'انسخ الإجابة')}</button>;
 }

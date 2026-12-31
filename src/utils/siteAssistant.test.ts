@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   askSiteAssistant,
   isExplainQuery,
+  isGreetingQuery,
   isRejectionQuery,
   simplifyExcerpt,
   isUrgentQuery,
@@ -203,7 +204,7 @@ describe('askSiteAssistant', () => {
     expect(stopwordsOnly.hits).toEqual([]);
 
     const empty = askSiteAssistant(DOCS, '   ');
-    expect(empty).toEqual({ urgent: false, hits: [], confident: false });
+    expect(empty.urgent).toBe(false); expect(empty.hits).toEqual([]); expect(empty.confident).toBe(false); expect(empty.clarifying?.length).toBeGreaterThan(0);
   });
 
   it('keeps a weak single passage match as an unconfident hit', () => {
@@ -488,6 +489,29 @@ describe('assistant points-based symptom recommendation', () => {
     expect(fishy?.points).toBeGreaterThan(15);
   });
 
+  it('herpes only for clustered blisters, not generic symptoms', () => {
+    const varied: [string, string[]][] = [
+      ['عندي إفرازات صفرا وحرقان في البول', ['gonorrhea', 'trich']],
+      ['عندي قرحة مش بتوجع في القضيب', ['syphilis']],
+      ['عندي قرحة مؤلمة في المنطقة التناسلية', ['chancroid']],
+      ['عندي حكة وحرقان في المنطقة التناسلية', ['trich', 'mgen', 'gonorrhea', 'chlamydia']],
+      ['عندي حبوب حمرا في الضهر وحكة', ['other', 'mpox', 'lookalikes', 'syphilis']],
+      ['عندي إفرازات وحكة', ['trich', 'gonorrhea', 'chlamydia']],
+      ['عندي حبوب في المنطقة التناسلية', ['hpv', 'mpox', 'mgen', 'syphilis', 'other']],
+    ];
+    for (const [query, expected] of varied) {
+      const answer = askSiteAssistant(docs, query);
+      expect(answer.hits[0]?.doc.id, query).not.toBe('genital-herpes');
+      expect(answer.hits[0]?.doc.id, query).not.toBe('herpes');
+      expect(expected, query).toContain(answer.hits[0]?.doc.id);
+      const herpes = answer.hits.find((h) => h.doc.id === 'genital-herpes');
+      expect(herpes?.symptomScore ?? 0, query).toBe(0);
+    }
+    const blisters = askSiteAssistant(docs, 'عندي حبوب صغيرة متجمعة فيها مية وبتوجع في المنطقة التناسلية');
+    expect(blisters.hits[0]?.doc.id).toBe('genital-herpes');
+    expect(blisters.hits[0]?.matchedSymptoms).toContain('blisters');
+  }, 30000);
+
   it('body-location matches add bonus points', () => {
     const answer = askSiteAssistant(docs, 'فقاعات فيها مية على الشفايف');
     const herpes = answer.hits.find((h) => h.doc.id === 'herpes');
@@ -495,5 +519,55 @@ describe('assistant points-based symptom recommendation', () => {
     expect(
       herpes?.symptomPoints?.find((e) => e.id === 'oralArea')?.points,
     ).toBeGreaterThan(0);
+  });
+});
+
+describe('unanswered-log keywords', () => {
+  it('greets greeting-only messages', () => {
+    for (const q of ['شرخ شرجي','صباحو','صباح الخير','مساء الخير','اهلا','الوو','الووو']) {
+      if (q === 'شرخ شرجي') continue;
+      expect(isGreetingQuery(q)).toBe(true);
+      expect(askSiteAssistant(DOCS, q).greeting).toBe(true);
+    }
+    expect(isGreetingQuery('صباح الخير عندي حرقان')).toBe(false);
+  });
+  it('understands شرخ شرجي and بضاني وجعاني', () => {
+    const docs = buildAssistantDocs(
+      { guideSections: GUIDE_SECTIONS, categoryMeta: CATEGORY_META, tocGroups: [], mobileChips: [], symptomChips: [], windowPeriods: [], generationWindows: [], testingMethods: [], sources: [], sourceMap: {}, guideMap: {} } as never,
+      [], (_k, ar) => ar,
+    );
+    expect(askSiteAssistant(docs, 'شرخ شرجي').hits[0]?.doc.id).toBe('anal-fissure-hemorrhoids');
+    const pain = askSiteAssistant(docs, 'بضاني وجعاني');
+    expect(pain.confident).toBe(true);
+    expect(pain.hits[0]?.matchedSymptoms ?? []).toContain('testicularPain');
+  });
+});
+
+import { egyptianRoot, egyptianRootCount, egyptianWordCount, egyptianMeaning } from './egyptianWords';
+describe('Egyptian vocabulary', () => {
+  it('recognizes at least 60,000 generated Egyptian word forms', () => {
+    expect(egyptianRootCount()).toBeGreaterThanOrEqual(1000);
+    expect(egyptianWordCount()).toBeGreaterThanOrEqual(250000);
+    expect(egyptianRoot('وبالكلام')).toBeTruthy();
+    expect(egyptianRoot('وبالبيت')).toBe('بيت');
+    expect(egyptianRoot('وبالمستشفى')).toBe('مستشفي');
+    expect(egyptianRoot('بيوجعني')).toBe('وجع');
+    expect(egyptianRoot('صحتي')).toBe('صحه');
+    expect(egyptianRoot('هكلمك')).toBe('كلم');
+    expect(egyptianRoot('وجعاني')).toBe('وجع');
+  });
+});
+
+describe('meanings and politeness', () => {
+  it('understands word meanings', () => {
+    expect(egyptianMeaning('بيوجعني')).toBeTruthy();
+    expect(egyptianMeaning('تحليل')).toBeTruthy();
+  });
+  it('replies politely to thanks and apology', () => {
+    expect(askSiteAssistant(DOCS, 'شكرا').polite).toBe('thanks');
+    expect(askSiteAssistant(DOCS, 'تسلم').polite).toBe('thanks');
+    expect(askSiteAssistant(DOCS, 'معلش').polite).toBe('apology');
+    expect(askSiteAssistant(DOCS, 'thank you').polite).toBe('thanks');
+    expect(askSiteAssistant(DOCS, 'sorry').polite).toBe('apology');
   });
 });

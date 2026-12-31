@@ -52,7 +52,7 @@ export const STATIC_PAGES_ES = [
     title: 'Acerca de — Iniciativa Merit',
     subtitle: 'Página propia',
     route: '/about',
-    text: 'La Iniciativa Merit. Una guía de salud sexual en lenguaje sencillo, sin estigma.',
+    text: 'La Iniciativa Merit. Una guía de salud en lenguaje sencillo, sin estigma.',
     keywords: 'acerca de iniciativa merit',
   },
 ];

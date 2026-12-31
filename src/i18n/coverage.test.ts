@@ -33,11 +33,11 @@ describe('language coverage', () => {
       // Index completeness: every article + main page, every language.
       const tocIds = toc.map(item => item.id);
       for (const section of bundle.guideSections) expect(tocIds).toContain(section.slug);
-      for (const id of ['testing','prevention','vaccines','urgent','services','news','search','about','contact','sources','privacy']) {
+      for (const id of ['testing','prevention','vaccines','urgent','services','booking','news','search','about','contact','sources','privacy']) {
         expect(tocIds).toContain(id);
       }
       expect(bundle.tocGroups.find(g => g.id === 'body-rights')?.items.map(i => i.id))
-        .toEqual(['hormones-transgender','vaginal-health','safe-abortion','positive-sexual-health','female-genital-mutilation','menstrual-cycle-mood','beauty-standards']);
+        .toEqual(['hormones-transgender','vaginal-health','positive-sexual-health','female-genital-mutilation','menstrual-cycle-mood','contraception-choices','gynecologist-visit','child-marriage','beauty-standards']);
       expect(bundle.mobileChips.map(c => c.id).sort())
         .toEqual(bundle.guideSections.map(s2 => s2.slug).sort());
       const dict = await loadStrings(code);
@@ -63,8 +63,8 @@ describe('language coverage', () => {
 
   // Ali: «مع كل تحديث الفهرس» — the index is updated with every update.
   it('index (TOC + chips + sitemap) includes every article and page exactly once', async () => {
-    const pages = ['testing','prevention','vaccines','urgent','services','news','search','about','contact','sources','privacy'];
-    const latest = ['female-genital-mutilation','menstrual-cycle-mood','beauty-standards'];
+    const pages = ['testing','prevention','vaccines','urgent','services','booking','news','search','about','contact','sources','privacy'];
+    const latest = ['female-genital-mutilation','menstrual-cycle-mood','contraception-choices','gynecologist-visit','child-marriage','beauty-standards'];
     for (const { code } of LANGUAGES) {
       const bundle = await loadContent(code);
       const tocIds = bundle.tocGroups.flatMap(group => group.items).map(item => item.id);

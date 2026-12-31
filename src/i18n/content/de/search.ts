@@ -52,7 +52,7 @@ export const STATIC_PAGES_DE = [
     title: 'Über uns — Merit-Initiative',
     subtitle: 'Eigene Seite',
     route: '/about',
-    text: 'Die Merit-Initiative. Ein Leitfaden zur sexuellen Gesundheit in einfacher Sprache, ohne Stigma.',
+    text: 'Die Merit-Initiative. Ein Leitfaden zur Gesundheit in einfacher Sprache, ohne Stigma.',
     keywords: 'über uns merit-initiative',
   },
 ];

@@ -14,6 +14,7 @@ const PreventionPage = lazy(() => import('./pages/PreventionPage'));
 const TestingPage = lazy(() => import('./pages/TestingPage'));
 const SearchPage = lazy(() => import('./pages/SearchPage'));
 const ServicesPage = lazy(() => import('./pages/ServicesPage'));
+const BookingPage = lazy(() => import('./pages/BookingPage'));
 const UrgentHelpPage = lazy(() => import('./pages/UrgentHelpPage'));
 const UrgentConsultPage = lazy(() => import('./pages/UrgentConsultPage'));
 const SourcesPage = lazy(() => import('./pages/SourcesPage'));
@@ -30,7 +31,7 @@ function PageLoader() {
 
   return (
     <div
-      className="max-w-[960px] mx-auto px-4 py-16 space-y-4"
+      className="motion-skeleton max-w-[960px] mx-auto px-4 py-16 space-y-4"
       role="status"
       aria-live="polite"
       aria-label={label}
@@ -61,6 +62,7 @@ function AppRoutes({ onOpenSearch }: { onOpenSearch: (q?: string) => void }) {
           <Route path="/prevention" element={<PreventionPage />} />
           <Route path="/vaccines" element={<PreventionPage vaccinesOnly />} />
           <Route path="/services" element={<ServicesPage />} />
+          <Route path="/booking" element={<BookingPage />} />
           <Route path="/urgent" element={<UrgentHelpPage />} />
           <Route path="/urgent/consult" element={<UrgentConsultPage />} />
           <Route path="/sources" element={<SourcesPage />} />

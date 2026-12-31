@@ -99,7 +99,7 @@ export function Navbar({ onOpenSearch, onOpenMenu, onOpenSettings, settingsOpen 
             type="button"
             onClick={onOpenSearch}
             aria-label={t('nav.searchPlaceholder', 'دوّر في الدليل...')}
-            className={`${isHome ? 'hidden sm:inline-flex' : 'inline-flex'} items-center justify-center gap-2 h-11 px-2.5 lg:px-3.5 rounded-lg border border-border bg-surface text-text-muted hover:text-text hover:border-border-strong text-[13.5px] font-semibold transition min-w-11`}
+            className={`${isHome ? 'hidden sm:inline-flex' : 'inline-flex'} items-center justify-center gap-2 h-11 px-2.5 lg:px-3.5 motion-search-expand rounded-lg border border-border bg-surface text-text-muted hover:text-text hover:border-border-strong text-[13.5px] font-semibold transition min-w-11`}
           >
             <Search className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
             <span className="hidden 2xl:inline">{t('nav.searchPlaceholder', 'دوّر في الدليل...')}</span>

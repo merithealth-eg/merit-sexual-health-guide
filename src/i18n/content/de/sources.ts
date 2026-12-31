@@ -7,7 +7,7 @@ export const SOURCES_DE: SourceItem[] = [
   { id: 'who-hcv', org: 'WHO', title: 'Weltgesundheitsorganisation: Hepatitis C', url: 'https://www.who.int/news-room/fact-sheets/detail/hepatitis-c' },
   { id: 'who-mpox', org: 'WHO', title: 'Weltgesundheitsorganisation: Mpox', url: 'https://www.who.int/news-room/fact-sheets/detail/mpox' },
   { id: 'who-hbv-treatment', org: 'WHO', title: 'Weltgesundheitsorganisation: Hepatitis B — Behandlung', url: 'https://www.who.int/news-room/fact-sheets/detail/hepatitis-b' },
-  { id: 'who-hbv-2024', org: 'WHO', title: 'Weltgesundheitsorganisation: Empfehlungen 2024 zur chronischen Hepatitis B', url: 'https://www.who.int/publications/i/item/9789240087645' },
+  { id: 'who-hbv-2024', org: 'WHO', title: 'Weltgesundheitsorganisation: Empfehlungen 2024 zur chronischen Hepatitis B', url: 'https://www.who.int/news/item/29-03-2024-who-publishes-updated-guidelines-on-hepatitis-b' },
   { id: 'who-hav', org: 'WHO', title: 'Weltgesundheitsorganisation: Hepatitis A', url: 'https://www.who.int/news-room/fact-sheets/detail/hepatitis-a' },
   { id: 'aidsmap-hiv-testing', org: 'aidsmap', title: 'aidsmap: HIV-Test und Fensterperiode', url: 'https://aidsmap.com/about-hiv/testing-health-monitoring/what-is-the-window-period-for-hiv-testing/' },
   { id: 'aidsmap-pep', org: 'aidsmap', title: 'aidsmap: Postexpositionsprophylaxe (PEP)', url: 'https://aidsmap.com/about-hiv/transmission-prevention/post-exposure-prophylaxis-pep/' },
@@ -30,10 +30,22 @@ export const SOURCES_DE: SourceItem[] = [
     "title": "WHO: Abortion",
     "url": "https://www.who.int/news-room/fact-sheets/detail/abortion"
   },
-  {
-    "id": "sex-talk-safe-abortion",
-    "org": "The Sex Talk بالعربي",
-    "title": "The Sex Talk بالعربي: Warda Asks — Safe Abortion Guide in Arabic",
-    "url": "https://www.instagram.com/reel/DJmQSeXtvGe/"
-  },
+{
+  "id": "sex-talk-contraception-choices",
+  "org": "The Sex Talk بالعربي",
+  "title": "The Sex Talk بالعربي: Contraception",
+  "url": "https://www.instagram.com/thesextalkarabic/"
+},
+{
+  "id": "sex-talk-gynecologist-visit",
+  "org": "The Sex Talk بالعربي",
+  "title": "The Sex Talk بالعربي: Gynecologist visit",
+  "url": "https://www.instagram.com/thesextalkarabic/"
+},
+{
+  "id": "sex-talk-child-marriage",
+  "org": "The Sex Talk بالعربي",
+  "title": "The Sex Talk بالعربي: Child marriage",
+  "url": "https://www.instagram.com/thesextalkarabic/"
+},
 ];

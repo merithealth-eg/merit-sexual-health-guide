@@ -233,7 +233,14 @@ export default function HomePage({
           {t('site.labDiscount', SITE_CONFIG.labDiscountNote)}
         </p>
 
-        <div className="mt-4">
+        <div className="mt-4 flex flex-wrap gap-3">
+          <Link
+            to="/booking"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-primary text-primary-ink text-sm font-bold transition hover:bg-primary-hover"
+          >
+            <span>{t('booking.title', 'حجز معاد')}</span>
+            <ForwardArrow className="w-4 h-4" strokeWidth={2} />
+          </Link>
           <a
             href={buildWhatsappUrl()}
             target="_blank"

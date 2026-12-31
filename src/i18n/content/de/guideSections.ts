@@ -1217,52 +1217,7 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
   "readingMinutes": 6,
   "searchKeywords": "Vagina vaginale Gesundheit Ausfluss Juckreiz Vaginose Pilz Scheidenspülung Periode Verhütung"
 },
-{
-  "id": "safe-abortion",
-  slug: "safe-abortion",
-  "category": "basics",
-  "kicker": "Sicherer Schwangerschaftsabbruch",
-  "title": "Sicherer Schwangerschaftsabbruch",
-  "englishTag": "Safe abortion",
-  "shortLabel": "Abbruch",
-  "icon": "heart-pulse",
-  "summary": "Ein sicherer Abbruch beendet eine Schwangerschaft mit empfohlener Methode passend zur Dauer, mit Information und Nachsorge ohne Urteil.",
-  "subsections": [
-    {
-      "title": "Was es ist",
-      "bullets": [
-        "Empfohlene Methode, richtige Information und Zugang zu Hilfe bei Komplikationen.",
-        "Gefährliche Methoden können Blutung, Infektion oder Tod verursachen."
-      ]
-    },
-    {
-      "title": "Methoden",
-      "bullets": [
-        "Medikamentös mit verschriebenen Mitteln, Krämpfen und Blutung; keine Dosierungen hier.",
-        "In der Klinik meist schonende Absaugung durch geschultes Team."
-      ]
-    },
-    {
-      "title": "Danach",
-      "bullets": [
-        "Blutung und Krämpfe sind erwartbar; Ruhe, Unterstützung, Verhütung besprechen, Fruchtbarkeit kehrt schnell zurück.",
-        "Gefühle variieren; psychologische Unterstützung ist ein Recht."
-      ]
-    },
-    {
-      "title": "Warnzeichen",
-      "bullets": [
-        "Sehr starke Blutung, starker Schmerz, Fieber, übelriechender Ausfluss oder Ohnmacht: sofort Notaufnahme.",
-        "Ägyptens Recht ist sehr restriktiv; keine Rechtsberatung. Merit per WhatsApp vertraulich kontaktieren."
-      ]
-    }
-  ],
-  "symptomTags": [
-    "asymptomatic"
-  ],
-  "readingMinutes": 5,
-  "searchKeywords": "safe abortion abortion unwanted pregnancy"
-},
+
 {
   "id": "positive-sexual-health",
   slug: "positive-sexual-health",
@@ -1446,5 +1401,95 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
   ],
   "readingMinutes": 5,
   "searchKeywords": "معايير الجمال صورة الجسم beauty standards body image"
+},
+{
+  "id": "contraception-choices",
+  slug: "contraception-choices",
+  "category": "basics",
+  "kicker": "The Sex Talk بالعربي",
+  "title": "Verhütung: wie wählen?",
+  "englishTag": "contraception-choices",
+  "shortLabel": "Verhütung",
+  "icon": "info",
+  "summary": "Artikel von The Sex Talk بالعربي. Keine Methode passt für alle: Gesundheit, Alltag und Pläne zählen, ohne Druck.",
+  "subsections": [
+    {
+      "title": "Long-acting methods",
+      "bullets": [
+        "Artikel von The Sex Talk بالعربي. Keine Methode passt für alle: Gesundheit, Alltag und Pläne zählen, ohne Druck."
+      ]
+    },
+    {
+      "title": "Daily and monthly methods",
+      "bullets": [
+        "Artikel von The Sex Talk بالعربي. Keine Methode passt für alle: Gesundheit, Alltag und Pläne zählen, ohne Druck."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "contraception-choices The Sex Talk contraception gynecologist child marriage منع حمل لولب نسا زواج أطفال"
+},
+{
+  "id": "gynecologist-visit",
+  slug: "gynecologist-visit",
+  "category": "basics",
+  "kicker": "The Sex Talk بالعربي",
+  "title": "Gynäkologie ohne Angst",
+  "englishTag": "gynecologist-visit",
+  "shortLabel": "Gynäkologie",
+  "icon": "info",
+  "summary": "Artikel von The Sex Talk بالعربي. Versorgung, kein Moraltest: Privatsphäre, Erklärung und Einwilligung vor jeder Untersuchung.",
+  "subsections": [
+    {
+      "title": "Before the visit",
+      "bullets": [
+        "Artikel von The Sex Talk بالعربي. Versorgung, kein Moraltest: Privatsphäre, Erklärung und Einwilligung vor jeder Untersuchung."
+      ]
+    },
+    {
+      "title": "During the exam",
+      "bullets": [
+        "Artikel von The Sex Talk بالعربي. Versorgung, kein Moraltest: Privatsphäre, Erklärung und Einwilligung vor jeder Untersuchung."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "gynecologist-visit The Sex Talk contraception gynecologist child marriage منع حمل لولب نسا زواج أطفال"
+},
+{
+  "id": "child-marriage",
+  slug: "child-marriage",
+  "category": "basics",
+  "kicker": "The Sex Talk بالعربي",
+  "title": "Kinderehe: warum sie schadet",
+  "englishTag": "child-marriage",
+  "shortLabel": "Kinderehe",
+  "icon": "info",
+  "summary": "Artikel von The Sex Talk بالعربي. Kein Schutz: Bildung und Kindheit werden abgebrochen, Gewalt und frühe Schwangerschaft drohen.",
+  "subsections": [
+    {
+      "title": "Health and mental-health risks",
+      "bullets": [
+        "Artikel von The Sex Talk بالعربي. Kein Schutz: Bildung und Kindheit werden abgebrochen, Gewalt und frühe Schwangerschaft drohen."
+      ]
+    },
+    {
+      "title": "Consent and rights",
+      "bullets": [
+        "Artikel von The Sex Talk بالعربي. Kein Schutz: Bildung und Kindheit werden abgebrochen, Gewalt und frühe Schwangerschaft drohen."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "child-marriage The Sex Talk contraception gynecologist child marriage منع حمل لولب نسا زواج أطفال"
 },
 ];
