@@ -81,8 +81,16 @@ function doGet(e) {
       sheet: prop_('SHEET_ID') ? 'set' : 'missing',
       admin_chat: prop_('ADMIN_CHAT_ID') ? 'set' : 'missing',
       webhook: webhookState_(),
+      webhook_dropped_at: prop_('WEBHOOK_DROPPED_AT') || '',
       last_round_trip_ms: prop_('LAST_RT_MS') || '',
     });
+  }
+  // Repair the webhook without opening the editor. Guarded by WEBHOOK_SECRET.
+  if (String(p.action || '') === 'rehook') {
+    if (!webhookAllowed_(e)) return jsonOut_({ ok: false, error: 'forbidden' });
+    props_().setProperty('REHOOK_AT', '0');
+    var hooked = rehookIfPossible_();
+    return jsonOut_({ ok: hooked, webhook: webhookState_() });
   }
   return jsonOut_({ ok: true, service: 'merit-booking', post: ['start', 'verify'] });
 }
@@ -129,18 +137,45 @@ function webhookState_() {
 }
 
 /**
+ * Re-registers the webhook when WEBAPP_URL and WEBHOOK_SECRET are known.
+ * Rate limited to once every 10 minutes so a broken endpoint is not hammered.
+ */
+function rehookIfPossible_() {
+  var url = prop_('WEBAPP_URL');
+  var secret = prop_('WEBHOOK_SECRET');
+  if (!url || !secret) return false;
+  var now = Math.floor(Date.now() / 1000);
+  if (now - Number(prop_('REHOOK_AT') || 0) < 600) return false;
+  props_().setProperty('REHOOK_AT', String(now));
+  var hook = tg_('setWebhook', {
+    url: url + '?s=' + secret,
+    secret_token: secret,
+    allowed_updates: ['message'],
+    drop_pending_updates: false,
+  });
+  if (hook && hook.ok) {
+    props_().deleteProperty('WEBHOOK_DROPPED_AT');
+    return true;
+  }
+  console.error('rehook: ' + (hook && hook.description));
+  return false;
+}
+
+/**
  * Polling is only the fallback. While Telegram has a working webhook, getUpdates
- * is refused by Telegram anyway; if the webhook is set but Telegram cannot
- * deliver, it is dropped here so polling takes over until setup() runs again.
+ * is refused by Telegram anyway. If the webhook went missing or Telegram could
+ * not deliver to it (a redeploy makes the old endpoint answer 404 for a minute),
+ * the webhook is re-registered first, and only dropped to polling if that fails.
  */
 function shouldPoll_() {
   var info = tg_('getWebhookInfo', {});
   if (!info || !info.ok) return true;
   var r = info.result || {};
-  if (!r.url) return true;
+  if (!r.url) return !rehookIfPossible_();
   var pending = Number(r.pending_update_count || 0);
   var errAge = r.last_error_date ? (Date.now() / 1000 - Number(r.last_error_date)) : null;
   if (pending > 0 && errAge !== null && errAge < 3600) {
+    if (rehookIfPossible_()) return false; // webhook restored; Telegram redelivers
     tg_('deleteWebhook', { drop_pending_updates: false });
     props_().setProperty('WEBHOOK_DROPPED_AT', String(Math.floor(Date.now() / 1000)));
     return true;
