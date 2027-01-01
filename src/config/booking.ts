@@ -12,4 +12,4 @@ export const TELEGRAM_CONFIRM_READY =
   BOOKING_ENDPOINT !== '' && TELEGRAM_BOT_USERNAME !== '';
 
 // Cairo working hours confirmed by the owner. Closing time is exclusive.
-export const APPOINTMENT_HOURS = { opensAt: '15:00', closesAt: '21:00', intervalMinutes: 15, workingDays: [0,1,2,3,4] } as const;
+export const APPOINTMENT_HOURS = { opensAt: '15:00', closesAt: '21:00', intervalMinutes: 60, workingDays: [0,1,2,3,4] } as const;
