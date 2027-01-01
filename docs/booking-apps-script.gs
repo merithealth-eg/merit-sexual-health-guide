@@ -443,11 +443,24 @@ function handleUpdate_(update) {
   if (command === '/id' || command === '/myid') return sendTelegram_(chatId, 'Chat ID: ' + chatId);
   if (msg.chat.type !== 'private') return; // never show booking details in groups
 
+  // A real booking start always wins over the welcome.
   if (command === '/start' && payload) return confirmStart_(payload, chatId, from);
   if (command === '/cancel') return cancel_(payload, chatId, en);
-  return sendTelegram_(chatId, en
-    ? 'Welcome to Merit 👋\nStart your booking on our website.\nTo cancel a booking: /cancel'
-    : 'أهلاً بيك في ميريت 👋\nابدأ الحجز من صفحة الحجز في الموقع.\nعشان تلغي حجز: /cancel');
+  return sendTelegram_(chatId, welcome_(en));
+}
+
+/** What anybody who opens the bot sees: the booking page and what to expect.
+ *  No service or health wording, same as every other bot message. */
+function welcome_(en) {
+  var link = prop_('BOOKING_URL') || 'https://merithealth-eg.github.io/merit-sexual-health-guide/#/booking';
+  if (en) {
+    return 'Welcome to Merit 👋\nBook here: ' + link +
+      '\nAfter you book, a code arrives here in this chat — type it on the booking page to confirm.' +
+      '\nTo cancel a booking: /cancel';
+  }
+  return 'أهلاً بيك في ميريت 👋\nاحجز من هنا: ' + link +
+    '\nبعد ما تحجز، هيوصلك كود هنا في الشات — اكتبه في صفحة الحجز عشان يتأكد.' +
+    '\nعشان تلغي حجز: /cancel';
 }
 
 function confirmStart_(id, chatId, from) {
