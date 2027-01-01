@@ -289,12 +289,12 @@ export function BookingCalendar({ value, onChange, services, comeTwice = false, 
           return (
             <button key={date} type="button" disabled={!available} aria-pressed={selected}
               aria-label={`${fullDate(date, lang)} — ${state}${dateServices.length ? ' — '+dateServices.join('، ') : ''}`} title={state} onClick={()=>onChange(date)}
-              className={`min-w-0 min-h-[3rem] rounded-md border px-0.5 py-2 text-sm font-bold transition-colors duration-150 motion-reduce:transition-none ${selected
+              className={`flex min-w-0 min-h-[3.1rem] flex-col items-center justify-center gap-1 rounded-md border px-0.5 py-2 text-base font-bold leading-none transition-colors duration-150 motion-reduce:transition-none ${selected
                 ? 'border-primary bg-primary text-primary-ink'
-                : available ? 'border-primary/60 bg-accent-soft text-text hover:border-primary'
-                : 'border-border/70 bg-surface-muted text-text-subtle opacity-60 cursor-not-allowed line-through'}`}>
-              <span className="block">{sameMonth ? Number(date.slice(8,10)) : '·'}</span>
-              {dateServices.map(name=><span key={name} className="mt-1 block text-[11px] font-normal leading-snug [overflow-wrap:anywhere]">{name}</span>)}
+                : available ? 'border-primary/50 bg-accent-soft text-text hover:border-primary'
+                : 'border-border/60 bg-surface-muted/70 text-text-subtle cursor-not-allowed'}`}>
+              <span className={sameMonth ? 'block' : 'block opacity-40'}>{sameMonth ? Number(date.slice(8,10)) : '·'}</span>
+              {dateServices.length > 0 && <span aria-hidden="true" className="block h-1.5 w-1.5 rounded-full bg-current opacity-70" />}
             </button>);
         })}
       </div>

@@ -23,8 +23,8 @@ export function AppointmentTimePicker({date,value,onChange,label,error}:{date:st
     <span id={id+'-value'} className="min-w-0 flex-1">{active?formatAppointmentTime(active,lang):t('booking.chooseTime','اختار ساعة الحجز')}</span>
     <ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden />
    </summary>
-   <div role="group" aria-labelledby={id+'-label'} className="grid max-h-72 grid-cols-3 gap-2 overflow-y-auto border-t border-border p-3 sm:grid-cols-4">
-    {times.map(time=><button type="button" key={time} aria-pressed={time===active} onClick={()=>{onChange(time);if(panel.current)panel.current.open=false;trigger.current?.focus();}} className={'flex min-h-11 min-w-0 items-center justify-center gap-1 rounded-md border px-1 py-2 text-xs font-bold transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none '+(time===active?'border-primary bg-primary text-primary-ink':'border-border bg-surface-muted text-text hover:border-primary hover:bg-surface')}>
+   <div role="group" aria-labelledby={id+'-label'} className="grid max-h-72 grid-cols-2 gap-1.5 overflow-y-auto border-t border-border p-3 sm:grid-cols-4">
+    {times.map(time=><button type="button" key={time} aria-pressed={time===active} onClick={()=>{onChange(time);if(panel.current)panel.current.open=false;trigger.current?.focus();}} className={'flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-md border px-2 py-2 text-sm font-bold transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none '+(time===active?'border-primary bg-primary text-primary-ink':'border-border bg-surface text-text hover:border-primary hover:bg-surface-muted')}>
      {time===active&&<Check className="h-3 w-3 shrink-0" aria-hidden/>}<span dir={lang==='ar'?'rtl':'ltr'}>{formatAppointmentTime(time,lang)}</span>
     </button>)}
    </div>
