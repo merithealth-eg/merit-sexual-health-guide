@@ -113,3 +113,14 @@ export const TELEGRAM_BOT_USERNAME = 'merit_booking_bot'; // من غير @
 - المؤقت `pollBot` بيفضل موجود كخطة بديلة: لو مفيش ويبهوك بيرجع يسأل، ولو الويبهوك متظبط بس تليجرام مش قادر يوصّله (فيه تحديثات معلّقة وآخر خطأ حديث) بيشيل الويبهوك ويرجع للسؤال لحد ما `setup()` يتشغّل تاني.
 - `?action=health` بقى بيرجّع كمان حالة الويبهوك وآخر زمن دورة كاملة بالمللي ثانية (`last_round_trip_ms`).
 - الكتابة في الشيت بقت مرة واحدة للصف (مش 5-6 مرات) عشان الرد يبقى أسرع.
+
+## الـWorker على Cloudflare (الحل النهائي للسرعة)
+
+Apps Script web app بيرد على أي POST بـ**302 redirect**، وتليجرام بيعتبر ده فشل (`Wrong response from the webhook: 302 Found`)، فالتحديثات بتتكوّم والبوت بيرجع بطيء. الحل: Worker صغير على Cloudflare (خطة مجانية) بياخد الويبهوك، بيرد `200` في أقل من عُشر ثانية، وبعدها بيبعّت نفس التحديث للـ`/exec` بتاع Apps Script — فالرسالة والكود والشيت زي ما هم.
+
+- الكود: `docs/booking-worker.js`.
+- العنوان: `https://square-limit-bf88.alibarakathammam.workers.dev`
+- متغيرات الـWorker: `APPS_SCRIPT_URL` (لينك `/exec` + `?s=<WEBHOOK_SECRET>` — السر لازم في الكويري لأن Apps Script مش بيوصّل الهيدرز دايمًا)، و`WEBHOOK_SECRET` (سر).
+- تسجيل الويبهوك: `setWebhook` على عنوان الـWorker مع `secret_token` = `WEBHOOK_SECRET`.
+- لو الويبهوك اتشال: `?action=rehook&s=<WEBHOOK_SECRET>` على الـApps Script بيرجّعه — لكن لازم `WEBAPP_URL` يكون متظبط على عنوان الـWorker وقتها.
+- الـpoller بيفضل شغال كخطة بديلة، وبيعدي من غير شغل طول ما الويبهوك موجود.
