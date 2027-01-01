@@ -42,6 +42,19 @@ function doPost(e) {
   var out;
   try {
     var body = readBody_(e);
+    // Telegram webhook: answer as fast as possible and never throw back at Telegram.
+    if (body && body.update_id && (body.message || body.edited_message)) {
+      if (!webhookAllowed_(e)) return jsonOut_({ ok: true });
+      var msg = body.message || body.edited_message;
+      try {
+        if (msg.date) props_().setProperty('LAST_RT_MS', String(Math.max(0, Date.now() - Number(msg.date) * 1000)));
+        props_().setProperty('LAST_UPDATE_AT', String(Math.floor(Date.now() / 1000)));
+        handleUpdate_({ message: msg });
+      } catch (err) {
+        console.error('webhook: ' + (err && err.stack || err));
+      }
+      return jsonOut_({ ok: true });
+    }
     var action = String(body.action || '');
     if (action === 'start') {
       if (!passesTurnstile_(body.turnstileToken)) out = fail_('captcha');
@@ -67,7 +80,17 @@ function doGet(e) {
       bot_username: prop_('BOT_USERNAME') || '',
       sheet: prop_('SHEET_ID') ? 'set' : 'missing',
       admin_chat: prop_('ADMIN_CHAT_ID') ? 'set' : 'missing',
+      webhook: webhookState_(),
+      webhook_dropped_at: prop_('WEBHOOK_DROPPED_AT') || '',
+      last_round_trip_ms: prop_('LAST_RT_MS') || '',
     });
+  }
+  // Repair the webhook without opening the editor. Guarded by WEBHOOK_SECRET.
+  if (String(p.action || '') === 'rehook') {
+    if (!webhookAllowed_(e)) return jsonOut_({ ok: false, error: 'forbidden' });
+    props_().setProperty('REHOOK_AT', '0');
+    var hooked = rehookIfPossible_();
+    return jsonOut_({ ok: hooked, webhook: webhookState_() });
   }
   return jsonOut_({ ok: true, service: 'merit-booking', post: ['start', 'verify'] });
 }
@@ -90,6 +113,84 @@ function jsonOut_(obj) {
 
 function fail_(code) {
   return { ok: false, error: code };
+}
+
+/** Telegram calls the webhook with a secret in the query string and, when it
+ *  reaches us, in a header. Either one matching is enough. */
+function webhookAllowed_(e) {
+  var secret = prop_('WEBHOOK_SECRET');
+  if (!secret) return true;
+  var fromQuery = (e && e.parameter && e.parameter.s) || '';
+  var fromHeader = '';
+  try {
+    var h = (e && e.headers) || {};
+    fromHeader = h['X-Telegram-Bot-Api-Secret-Token'] || h['x-telegram-bot-api-secret-token'] || '';
+  } catch (err) { /* headers are not always exposed */ }
+  return fromQuery === secret || fromHeader === secret;
+}
+
+function webhookState_() {
+  var info = tg_('getWebhookInfo', {});
+  if (!info || !info.ok) return 'unknown';
+  var r = info.result || {};
+  return (r.url ? 'on' : 'off') + (r.pending_update_count ? ':pending=' + r.pending_update_count : '');
+}
+
+/**
+ * Re-registers the webhook when WEBAPP_URL and WEBHOOK_SECRET are known.
+ * Rate limited to once every 10 minutes so a broken endpoint is not hammered.
+ */
+function rehookIfPossible_() {
+  var url = prop_('WEBAPP_URL');
+  var secret = prop_('WEBHOOK_SECRET');
+  if (!url || !secret) return false;
+  var now = Math.floor(Date.now() / 1000);
+  if (now - Number(prop_('REHOOK_AT') || 0) < 600) return false;
+  props_().setProperty('REHOOK_AT', String(now));
+  var hook = tg_('setWebhook', {
+    url: url + '?s=' + secret,
+    secret_token: secret,
+    allowed_updates: ['message'],
+    drop_pending_updates: false,
+  });
+  if (hook && hook.ok) {
+    props_().deleteProperty('WEBHOOK_DROPPED_AT');
+    return true;
+  }
+  console.error('rehook: ' + (hook && hook.description));
+  return false;
+}
+
+/**
+ * Polling is only the fallback. While Telegram has a working webhook, getUpdates
+ * is refused by Telegram anyway. If the webhook went missing or Telegram could
+ * not deliver to it (a redeploy makes the old endpoint answer 404 for a minute),
+ * the webhook is re-registered first, and only dropped to polling if that fails.
+ */
+function shouldPoll_() {
+  var info = tg_('getWebhookInfo', {});
+  if (!info || !info.ok) return true;
+  var r = info.result || {};
+  if (!r.url) return !rehookIfPossible_();
+  var pending = Number(r.pending_update_count || 0);
+  var errAge = r.last_error_date ? (Date.now() / 1000 - Number(r.last_error_date)) : null;
+  if (pending > 0 && errAge !== null && errAge < 3600) {
+    if (rehookIfPossible_()) return false; // webhook restored; Telegram redelivers
+    tg_('deleteWebhook', { drop_pending_updates: false });
+    props_().setProperty('WEBHOOK_DROPPED_AT', String(Math.floor(Date.now() / 1000)));
+    return true;
+  }
+  return false;
+}
+
+/** Writes several columns of one row in a single Sheets call. */
+function setRow_(sh, row, changes) {
+  var values = sh.getRange(row, 1, 1, HEADER.length).getValues()[0];
+  Object.keys(changes).forEach(function (name) {
+    var index = HEADER.indexOf(name);
+    if (index >= 0) values[index] = safe_(changes[name]);
+  });
+  sh.getRange(row, 1, 1, HEADER.length).setValues([values]);
 }
 
 function withLock_(fn) {
@@ -223,10 +324,12 @@ function verifyBooking_(body) {
   if (!validSlot_(date, time)) return fail_('invalid_date');
   if (slotFull_(rows_(sh), date, time)) return fail_('slot_full');
 
-  setCell_(sh, found.row, 'status', 'confirmed');
-  setCell_(sh, found.row, 'confirmed_at', new Date());
-  setCell_(sh, found.row, 'code', '');
-  setCell_(sh, found.row, 'admin_pending', 'confirmed'); // sent by pollBot
+  setRow_(sh, found.row, {
+    status: 'confirmed',
+    confirmed_at: new Date(),
+    code: '',
+    admin_pending: 'confirmed', // sent by pollBot
+  });
   return { ok: true, reference: id };
 }
 
@@ -291,6 +394,7 @@ function mark_(id, name, value, expected) {
 
 function pollBot() {
   if (!prop_('BOT_TOKEN')) return;
+  if (!shouldPoll_()) return flushAdmin_(); // the webhook is live: nothing to poll
   var poller = LockService.getUserLock(); // prevents two overlapping polls
   if (!poller.tryLock(0)) return;
   try {
@@ -378,19 +482,20 @@ function confirmStart_(id, chatId, from) {
   }
 
   var code = newCode_();
-  setCell_(sh, found.row, 'code', code);
-  setCell_(sh, found.row, 'code_expires', new Date(Date.now() + CODE_TTL_MINUTES * 60000));
-  setCell_(sh, found.row, 'tg_chat_id', String(chatId));
-  setCell_(sh, found.row, 'tg_username', clean_(from.username, 40));
-  setCell_(sh, found.row, 'tg_name',
-    clean_([from.first_name, from.last_name].filter(Boolean).join(' '), 60));
+  setRow_(sh, found.row, {
+    code: code,
+    code_expires: new Date(Date.now() + CODE_TTL_MINUTES * 60000),
+    tg_chat_id: String(chatId),
+    tg_username: clean_(from.username, 40),
+    tg_name: clean_([from.first_name, from.last_name].filter(Boolean).join(' '), 60),
+  });
 
   var when = cell_(found.values, 'date') + ' — ' + cell_(found.values, 'time');
   var res = sendTelegram_(chatId, (en
     ? ['Merit booking', when, '', 'Code: ' + code, 'Valid for ' + CODE_TTL_MINUTES + ' minutes. Do not share it.']
     : ['حجز ميريت', when, '', 'كود التأكيد: ' + code, 'صالح ' + CODE_TTL_MINUTES + ' دقيقة. متشاركوش مع حد.']
   ).join('\n'));
-  if (res && res.ok) setCell_(sh, found.row, 'code_sends', sends + 1);
+  if (res && res.ok) setRow_(sh, found.row, { code_sends: sends + 1 });
 }
 
 function cancel_(id, chatId, en) {
@@ -531,7 +636,24 @@ function setup() {
   var me = tg_('getMe', {});
   if (!me || !me.ok) throw new Error('Telegram rejected the token.');
   props_().setProperty('BOT_USERNAME', me.result.username);
-  tg_('deleteWebhook', { drop_pending_updates: false });
+  var webUrl = prop_('WEBAPP_URL');
+  if (webUrl) {
+    var secret = prop_('WEBHOOK_SECRET');
+    if (!secret) {
+      secret = Utilities.getUuid().replace(/-/g, '');
+      props_().setProperty('WEBHOOK_SECRET', secret);
+    }
+    var hook = tg_('setWebhook', {
+      url: webUrl + '?s=' + secret,
+      secret_token: secret,
+      allowed_updates: ['message'],
+      drop_pending_updates: false,
+    });
+    Logger.log('Webhook: ' + (hook && hook.ok ? 'set' : 'FAILED ' + (hook && hook.description)));
+  } else {
+    tg_('deleteWebhook', { drop_pending_updates: false });
+    Logger.log('Webhook: not set (no WEBAPP_URL); polling only.');
+  }
   sheet_();
 
   var jobs = ['pollBot', 'sendReminders', 'purgeOld'];
