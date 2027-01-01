@@ -401,7 +401,7 @@ export default function BookingPage({ embedded = false }: { embedded?: boolean }
         <h1 className="merit-heading text-3xl sm:text-4xl font-bold text-text m-0 flex items-center gap-3"><span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-primary" aria-hidden="true"><CalendarCheck className="w-6 h-6" aria-hidden="true"/></span><span>{t('booking.title','طلب خدمة / حجز معاد')}</span></h1>
         <p className="text-base leading-relaxed text-text-muted m-0">{t('booking.intro','اكتب الاسم المفضل وطريقة التواصل، اختار الخدمة أو أكتر من خدمة، وبعدين المعاد اللي هتيجي فيه. الطلب بيتبعت على واتساب لما تدوس إرسال بنفسك.')}</p>
       </div>
-      {!sent && <ol className="flex flex-wrap gap-2 m-0 p-0 list-none" aria-label={t('booking.title','طلب خدمة')}>
+      {!sent && <ol className="hidden" aria-label={t('booking.title','طلب خدمة')}>
         {steps.map((s,i)=>(<li key={s}><button type="button" disabled={i>reached} onClick={()=>{if(i>0&&!stepValid(0)){setStep(0);setErrors(validateBooking(form));return;}if(i>1&&!stepValid(1)){setStep(1);return;}setStep(i);}} aria-current={step===i?'step':undefined}
           className={`inline-flex min-h-11 items-center gap-2 rounded-lg border px-3.5 py-2 text-sm font-bold transition-colors duration-150 motion-reduce:transition-none ${step===i?'border-primary bg-primary text-primary-ink':i<step?'border-primary/50 bg-accent-soft text-text':'border-border bg-surface text-text-muted'} disabled:opacity-60`}>{i+1}. {s}</button></li>))}
       </ol>}
