@@ -27,7 +27,7 @@ var HEADER = [
   'id', 'created_at', 'status', 'name', 'age', 'contact_method', 'contact',
   'services', 'date', 'time', 'date2', 'time2', 'code', 'code_expires',
   'attempts', 'tg_chat_id', 'tg_username', 'tg_name', 'confirmed_at', 'language',
-  'code_sends', 'reminded_at', 'admin_pending',
+  'code_sends', 'reminded_at', 'admin_pending', 'reminder_opt',
 ];
 var CODE_TTL_MINUTES = 15;
 var MAX_ATTEMPTS = 5;
@@ -43,13 +43,13 @@ function doPost(e) {
   try {
     var body = readBody_(e);
     // Telegram webhook: answer as fast as possible and never throw back at Telegram.
-    if (body && body.update_id && (body.message || body.edited_message)) {
+    if (body && body.update_id && (body.message || body.edited_message || body.callback_query)) {
       if (!webhookAllowed_(e)) return jsonOut_({ ok: true });
       var msg = body.message || body.edited_message;
       try {
-        if (msg.date) props_().setProperty('LAST_RT_MS', String(Math.max(0, Date.now() - Number(msg.date) * 1000)));
+        if (msg && msg.date) props_().setProperty('LAST_RT_MS', String(Math.max(0, Date.now() - Number(msg.date) * 1000)));
         props_().setProperty('LAST_UPDATE_AT', String(Math.floor(Date.now() / 1000)));
-        handleUpdate_({ message: msg });
+        handleUpdate_({ message: msg, callback_query: body.callback_query });
       } catch (err) {
         console.error('webhook: ' + (err && err.stack || err));
       }
@@ -84,6 +84,12 @@ function doGet(e) {
       webhook_dropped_at: prop_('WEBHOOK_DROPPED_AT') || '',
       last_round_trip_ms: prop_('LAST_RT_MS') || '',
     });
+  }
+  // Set the Telegram command menu without opening the editor. Guarded by WEBHOOK_SECRET.
+  if (String(p.action || '') === 'commands') {
+    if (!webhookAllowed_(e)) return jsonOut_({ ok: false, error: 'forbidden' });
+    var r = setBotCommands();
+    return jsonOut_({ ok: !!(r && r.ok), description: (r && r.description) || '' });
   }
   // Repair the webhook without opening the editor. Guarded by WEBHOOK_SECRET.
   if (String(p.action || '') === 'rehook') {
@@ -330,6 +336,21 @@ function verifyBooking_(body) {
     code: '',
     admin_pending: 'confirmed', // sent by pollBot
   });
+
+  // Confirmation in the chat: name, day and time, then the reminder question.
+  // No service wording, same as every other bot message.
+  var chatId = cell_(found.values, 'tg_chat_id');
+  if (chatId) {
+    var en = /^en/i.test(cell_(found.values, 'language'));
+    try {
+      sendTelegram_(chatId, confirmedText_(found.values, en), [[
+        { text: en ? 'Yes, remind me' : 'أيوه، ذكّرني', callback_data: 'rem:yes:' + id },
+        { text: en ? 'No thanks' : 'لأ شكراً', callback_data: 'rem:no:' + id },
+      ]]);
+    } catch (err) {
+      console.error('confirm send: ' + (err && err.stack || err));
+    }
+  }
   return { ok: true, reference: id };
 }
 
@@ -374,7 +395,9 @@ function flushAdmin_() {
     .slice(0, 10)
     .forEach(function (r) {
       var kind = cell_(r.values, 'admin_pending');
-      var title = kind === 'cancelled' ? 'حجز اتلغى ❌' : 'حجز متأكد ✅';
+      var title = kind === 'cancelled' ? 'حجز اتلغى ❌'
+        : kind === 'moved' ? 'حجز اتعدّل 🔁'
+        : 'حجز متأكد ✅';
       var res = sendTelegram_(admin, summary_(title, r.values));
       if (res && res.ok) mark_(cell_(r.values, 'id'), 'admin_pending', '', kind);
     });
@@ -431,6 +454,7 @@ function countFailure_(updateId) {
 }
 
 function handleUpdate_(update) {
+  if (update.callback_query) return handleCallback_(update.callback_query);
   var msg = update.message;
   if (!msg || !msg.chat) return;
   var chatId = msg.chat.id;
@@ -441,6 +465,17 @@ function handleUpdate_(update) {
   var en = /^en/i.test(from.language_code || '');
 
   if (command === '/id' || command === '/myid') return sendTelegram_(chatId, 'Chat ID: ' + chatId);
+  // Telegram command names are ASCII only, so the Arabic word is accepted as text too.
+  if (command === '/mybookings' || command === '/bookings' || command === '/استعلام' ||
+      String(msg.text || '').trim() === 'استعلام') {
+    return sendTelegram_(chatId, myBookings_(chatId, en));
+  }
+  if (command === '/reschedule' || command === '/تعديل' || String(msg.text || '').trim() === 'تعديل') {
+    return offerReschedule_(chatId, en);
+  }
+  if (command === '/help') return sendTelegram_(chatId, helpText_(en));
+  // A reply to "send the new time" is the new time.
+  if (takeRescheduleReply_(chatId, String(msg.text || ''), en)) return;
   if (msg.chat.type !== 'private') return; // never show booking details in groups
 
   // A real booking start always wins over the welcome.
@@ -461,6 +496,215 @@ function welcome_(en) {
   return 'أهلاً بيك في ميريت 👋\nاحجز من هنا: ' + link +
     '\nبعد ما تحجز، هيوصلك كود هنا في الشات — اكتبه في صفحة الحجز عشان يتأكد.' +
     '\nعشان تلغي حجز: /cancel';
+}
+
+/** /help: the same booking link plus what each command does. */
+function helpText_(en) {
+  var link = prop_('BOOKING_URL') || 'https://merithealth-eg.github.io/merit-sexual-health-guide/#/booking';
+  if (en) {
+    return 'Help — Merit\nBook here: ' + link +
+      '\n\nCommands:\n/start — welcome and the booking link' +
+      '\n/mybookings — your upcoming bookings' +
+      '\n/reschedule — move a booking to another day or time' +
+      '\n/cancel — cancel a booking' +
+      '\n\nAfter you book, a code arrives here — type it on the booking page to confirm.';
+  }
+  return 'مساعدة — ميريت\nاحجز من هنا: ' + link +
+    '\n\nالأوامر:\n/start — الترحيب ولينك الحجز' +
+    '\n/استعلام — حجوزاتك الجاية' +
+    '\n/تعديل — تغيير معاد حجز' +
+    '\n/cancel — إلغاء حجز' +
+    '\n\nبعد ما تحجز، هيوصلك كود هنا — اكتبه في صفحة الحجز عشان يتأكد.';
+}
+
+/** "تم تأكيد حجزك يا علي" + the day and time, then the reminder question. */
+function confirmedText_(values, en) {
+  var name = cell_(values, 'name');
+  var when = whenText_(cell_(values, 'date'), cell_(values, 'time'), en);
+  if (en) {
+    var hi = name ? 'Your booking is confirmed, ' + name + ' ✅' : 'Your booking is confirmed ✅';
+    return hi + '\n\n' + when + '\n\nWould you like a reminder the day before?';
+  }
+  var hello = name ? 'تم تأكيد حجزك يا ' + name + ' ✅' : 'تم تأكيد حجزك ✅';
+  return hello + '\n\n' + when + '\n\nتحب نبعتلك تذكير قبل المعاد بيوم؟';
+}
+
+var AR_DAYS_ = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+var AR_MONTHS_ = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+var EN_DAYS_ = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+var EN_MONTHS_ = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+function whenText_(date, time, en) {
+  var d = new Date(String(date) + 'T00:00:00Z');
+  if (isNaN(d.getTime())) return String(date) + ' — ' + time;
+  var day = d.getUTCDay();
+  var dd = d.getUTCDate();
+  var mm = d.getUTCMonth();
+  var yyyy = d.getUTCFullYear();
+  if (en) return EN_DAYS_[day] + ' ' + dd + ' ' + EN_MONTHS_[mm] + ' ' + yyyy + ' at ' + time;
+  return AR_DAYS_[day] + ' ' + dd + ' ' + AR_MONTHS_[mm] + ' الساعة ' + time;
+}
+
+/** The two reminder buttons. A second tap changes nothing. */
+function handleCallback_(cq) {
+  var data = String(cq.data || '');
+  if (/^rs:/.test(data)) return startReschedule_(cq, data.slice(3));
+  var m = data.match(/^rem:(yes|no):(.{1,32})$/);
+  var chatId = cq.message && cq.message.chat ? cq.message.chat.id : (cq.from ? cq.from.id : '');
+  var messageId = cq.message ? cq.message.message_id : '';
+  if (!m) {
+    tg_('answerCallbackQuery', { callback_query_id: cq.id });
+    return;
+  }
+  var choice = m[1];
+  var id = m[2];
+  var saved = withLock_(function () {
+    var sh = sheet_();
+    var found = findRow_(sh, id);
+    if (!found) return { ok: false, error: 'not_found' };
+    if (cell_(found.values, 'reminder_opt')) return { ok: true, already: true };
+    setCell_(sh, found.row, 'reminder_opt', choice);
+    return { ok: true, already: false };
+  });
+  var en = cq.from && /^en/i.test(cq.from.language_code || '');
+  var note;
+  if (!saved || saved.error) {
+    note = en ? 'This booking was not found.' : 'الحجز ده مش موجود.';
+  } else if (saved.already) {
+    note = en ? 'Already saved.' : 'اتسجل قبل كده.';
+  } else {
+    note = choice === 'yes'
+      ? (en ? 'Saved — we will remind you.' : 'تمام، هنفكّرك قبل المعاد.')
+      : (en ? 'No reminder.' : 'تمام، مش هنبعت تذكير.');
+  }
+  tg_('answerCallbackQuery', { callback_query_id: cq.id, text: note });
+  if (messageId) {
+    tg_('editMessageReplyMarkup', { chat_id: chatId, message_id: messageId, reply_markup: { inline_keyboard: [] } });
+  }
+}
+
+/** Their own bookings only: matched by the chat id already linked to the row,
+ *  never by anything the sender can type. Day, time and status, no service. */
+function myBookings_(chatId, en) {
+  var me = String(chatId);
+  var today = format_(new Date(), 'yyyy-MM-dd');
+  var mine = rows_(sheet_()).filter(function (r) {
+    var status = cell_(r.values, 'status');
+    return cell_(r.values, 'tg_chat_id') === me && (status === 'pending' || status === 'confirmed') &&
+      cell_(r.values, 'date') >= today;
+  }).sort(function (a, b) {
+    return (cell_(a.values, 'date') + cell_(a.values, 'time')).localeCompare(cell_(b.values, 'date') + cell_(b.values, 'time'));
+  });
+  if (!mine.length) {
+    return en ? 'You have no upcoming bookings.\nBook here: ' + (prop_('BOOKING_URL') || 'https://merithealth-eg.github.io/merit-sexual-health-guide/#/booking')
+      : 'مفيش عندك حجوزات جاية.\nتحجز من هنا: ' + (prop_('BOOKING_URL') || 'https://merithealth-eg.github.io/merit-sexual-health-guide/#/booking');
+  }
+  var lines = mine.slice(0, 5).map(function (r) {
+    var status = cell_(r.values, 'status');
+    var label = status === 'confirmed'
+      ? (en ? 'confirmed ✅' : 'متأكد ✅')
+      : (en ? 'waiting for the code' : 'مستني تأكيد الكود');
+    return '• ' + whenText_(cell_(r.values, 'date'), cell_(r.values, 'time'), en) + ' — ' + label;
+  });
+  var head = en ? 'Your upcoming bookings:' : 'حجوزاتك الجاية:';
+  var tail = en ? '\nTo cancel: /cancel' : '\nعشان تلغي حجز: /cancel';
+  return head + '\n' + lines.join('\n') + tail;
+}
+
+/** Offers the person's own upcoming bookings as buttons to reschedule. */
+function offerReschedule_(chatId, en) {
+  var today = format_(new Date(), 'yyyy-MM-dd');
+  var mine = rows_(sheet_()).filter(function (r) {
+    return cell_(r.values, 'tg_chat_id') === String(chatId) && cell_(r.values, 'date') >= today &&
+      (cell_(r.values, 'status') === 'confirmed' || cell_(r.values, 'status') === 'pending');
+  }).sort(function (a, b) {
+    return (cell_(a.values, 'date') + cell_(a.values, 'time')).localeCompare(cell_(b.values, 'date') + cell_(b.values, 'time'));
+  });
+  if (!mine.length) {
+    return sendTelegram_(chatId, en ? 'No upcoming bookings to change.' : 'مفيش حجوزات جاية تعدّلها.');
+  }
+  var keyboard = mine.slice(0, 5).map(function (r) {
+    var label = whenText_(cell_(r.values, 'date'), cell_(r.values, 'time'), en);
+    return [{ text: label, callback_data: 'rs:' + cell_(r.values, 'id') }];
+  });
+  return sendTelegram_(chatId,
+    en ? 'Which booking do you want to move?' : 'أنهي حجز تحب تعدّله؟', keyboard);
+}
+
+/** Button tap: remember which row this chat is editing, then ask for the new time. */
+function startReschedule_(cq, id) {
+  var chatId = cq.message && cq.message.chat ? cq.message.chat.id : (cq.from ? cq.from.id : '');
+  var en = cq.from && /^en/i.test(cq.from.language_code || '');
+  var row = null;
+  try {
+    var sh = sheet_();
+    var hit = findRow_(sh, id);
+    if (hit && cell_(hit.values, 'tg_chat_id') === String(chatId)) row = hit;
+  } catch (err) { /* treated as not found */ }
+  tg_('answerCallbackQuery', { callback_query_id: cq.id });
+  if (!row) {
+    sendTelegram_(chatId, en ? 'That booking is not yours.' : 'الحجز ده مش بتاعك.');
+    return;
+  }
+  props_().setProperty('RS_' + chatId, id + '|' + Math.floor(Date.now() / 1000));
+  sendTelegram_(chatId, en
+    ? 'Send the new day and time like this:\n2027-01-15 14:00'
+    : 'ابعت المعاد الجديد بالشكل ده:\n2027-01-15 14:00');
+}
+
+/** Reads "YYYY-MM-DD HH:MM" from the chat that just picked a booking to move. */
+function takeRescheduleReply_(chatId, text, en) {
+  var key = 'RS_' + chatId;
+  var pending = prop_(key);
+  if (!pending) return false;
+  var bits = String(pending).split('|');
+  var id = bits[0];
+  if (Math.floor(Date.now() / 1000) - Number(bits[1] || 0) > 900) { // 15 minutes to answer
+    props_().deleteProperty(key);
+    return false;
+  }
+  var digits = String(text || '').replace(/[٠-٩]/g, function (d) {
+    return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  }).trim();
+  var m = digits.match(/^(\d{4}-\d{2}-\d{2})[\s,]+(\d{1,2}:\d{2})$/);
+  if (!m) {
+    sendTelegram_(chatId, en
+      ? 'I did not catch that. Send it like: 2027-01-15 14:00\nOr /cancel to stop.'
+      : 'مش فاهم المعاد. ابعته بالشكل ده: 2027-01-15 14:00\nأو /cancel للإلغاء.');
+    return true;
+  }
+  var date = m[1];
+  var time = ('0' + m[2]).slice(-5);
+  var result = withLock_(function () {
+    var sh = sheet_();
+    var found = findRow_(sh, id);
+    if (!found || cell_(found.values, 'tg_chat_id') !== String(chatId)) return { ok: false, error: 'not_found' };
+    if (cell_(found.values, 'status') === 'cancelled') return { ok: false, error: 'cancelled' };
+    if (!validSlot_(date, time)) return { ok: false, error: 'invalid_date' };
+    if (slotFull_(rows_(sh), date, time)) return { ok: false, error: 'slot_full' };
+    setRow_(sh, found.row, {
+      date: date,
+      time: time,
+      admin_pending: 'moved', // the team sees it moved
+      reminded_at: '',
+      reminder_opt: '',
+    });
+    return { ok: true };
+  });
+  props_().deleteProperty(key);
+  if (!result || !result.ok) {
+    var why = !result ? 'server' : result.error;
+    sendTelegram_(chatId, why === 'slot_full'
+      ? (en ? 'That time is full. Send another: 2027-01-15 14:00' : 'المعاد ده اتملى. ابعت معاد تاني: 2027-01-15 14:00')
+      : why === 'invalid_date'
+        ? (en ? 'That day or time is not available. Send another: 2027-01-15 14:00' : 'المعاد ده مش متاح. ابعت معاد تاني: 2027-01-15 14:00')
+        : (en ? 'I could not change it. Please try again.' : 'مقدرتش أعدّله. جرّب تاني.'));
+    return true;
+  }
+  sendTelegram_(chatId, en
+    ? 'Done — your booking moved to ' + whenText_(date, time, true) + ' ✅'
+    : 'تم ✅ معادك بقى ' + whenText_(date, time, false));
+  return true;
 }
 
 function confirmStart_(id, chatId, from) {
@@ -551,8 +795,10 @@ function tg_(method, params) {
   }
 }
 
-function sendTelegram_(chatId, text) {
-  return tg_('sendMessage', { chat_id: chatId, text: text, disable_web_page_preview: true });
+function sendTelegram_(chatId, text, keyboard) {
+  var payload = { chat_id: chatId, text: text, disable_web_page_preview: true };
+  if (keyboard) payload.reply_markup = { inline_keyboard: keyboard };
+  return tg_('sendMessage', payload);
 }
 
 /* ------------------------------------------------------------- scheduled -- */
@@ -565,6 +811,8 @@ function sendReminders() {
   rows_(sheet_()).forEach(function (r) {
     if (cell_(r.values, 'status') !== 'confirmed' || cell_(r.values, 'date') !== tomorrow ||
         cell_(r.values, 'reminded_at')) return;
+    if (cell_(r.values, 'reminder_opt') === 'no') return; // they asked us not to
+
     var en = /^en/i.test(cell_(r.values, 'language'));
     var res = sendTelegram_(cell_(r.values, 'tg_chat_id'), en
       ? 'Reminder: your Merit visit is tomorrow at ' + cell_(r.values, 'time') + '.\nCancel: /cancel'
@@ -676,8 +924,24 @@ function setup() {
   ScriptApp.newTrigger('pollBot').timeBased().everyMinutes(1).create();
   ScriptApp.newTrigger('sendReminders').timeBased().everyHours(1).create();
   ScriptApp.newTrigger('purgeOld').timeBased().everyDays(1).atHour(3).create();
+  setBotCommands();
   Logger.log('Bot @' + me.result.username + ' ready.');
   return me.result.username;
+}
+
+/** The command list Telegram shows in the menu button. Arabic descriptions. */
+function setBotCommands() {
+  var res = tg_('setMyCommands', {
+    commands: [
+      { command: 'start', description: 'ابدأ واحجز' },
+      { command: 'mybookings', description: 'حجوزاتك الجاية' },
+      { command: 'reschedule', description: 'تعديل معاد حجز' },
+      { command: 'cancel', description: 'إلغاء حجز' },
+      { command: 'help', description: 'مساعدة' },
+    ],
+  });
+  Logger.log('Commands: ' + (res && res.ok ? 'set' : 'FAILED ' + (res && res.description)));
+  return res;
 }
 
 function sendTest() {
