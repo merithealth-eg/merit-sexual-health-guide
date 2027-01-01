@@ -79,7 +79,8 @@ function doGet(e) {
       bot_token: prop_('BOT_TOKEN') ? 'set' : 'missing',
       bot_username: prop_('BOT_USERNAME') || '',
       sheet: prop_('SHEET_ID') ? 'set' : 'missing',
-      admin_chat: prop_('ADMIN_CHAT_ID') ? 'set' : 'missing',
+      admin_chat: adminChats_().length ? 'set' : 'missing',
+      admin_chats: adminChats_().length,
       webhook: webhookState_(),
       webhook_dropped_at: prop_('WEBHOOK_DROPPED_AT') || '',
       last_round_trip_ms: prop_('LAST_RT_MS') || '',
@@ -285,7 +286,7 @@ function startBooking_(body) {
     id: id, created_at: new Date(), status: 'pending', name: name, age: age,
     contact_method: method, contact: contact, services: services.join(' | '),
     date: date, time: time, date2: date2, time2: time2, attempts: 0, code_sends: 0,
-    language: clean_(body.language, 5),
+    language: clean_(body.language, 5), admin_pending: 'new', // the team hears about every booking
   };
   sh.appendRow(HEADER.map(function (key) {
     return safe_(record[key] === undefined ? '' : record[key]);
@@ -334,8 +335,8 @@ function verifyBooking_(body) {
     status: 'confirmed',
     confirmed_at: new Date(),
     code: '',
-    admin_pending: 'confirmed', // sent by pollBot
   });
+  addAdminEvent_(sh, id, 'confirmed'); // sent by pollBot, one message per event
 
   // Confirmation in the chat: name, day and time, then the reminder question.
   // No service wording, same as every other bot message.
@@ -388,19 +389,59 @@ function summary_(title, row) {
 
 /** Sends queued admin messages; a failed one stays queued for the next run. */
 function flushAdmin_() {
-  var admin = prop_('ADMIN_CHAT_ID');
-  if (!admin) return;
+  var admins = adminChats_();
+  if (!admins.length) return;
   var sh = sheet_();
   rows_(sh).filter(function (r) { return cell_(r.values, 'admin_pending'); })
     .slice(0, 10)
     .forEach(function (r) {
-      var kind = cell_(r.values, 'admin_pending');
-      var title = kind === 'cancelled' ? 'حجز اتلغى ❌'
-        : kind === 'moved' ? 'حجز اتعدّل 🔁'
-        : 'حجز متأكد ✅';
-      var res = sendTelegram_(admin, summary_(title, r.values));
-      if (res && res.ok) mark_(cell_(r.values, 'id'), 'admin_pending', '', kind);
+      var id = cell_(r.values, 'id');
+      String(cell_(r.values, 'admin_pending')).split(',').filter(String).forEach(function (kind) {
+        var text = summary_(adminTitle_(kind), r.values);
+        var sent = false;
+        admins.forEach(function (chat) {
+          var res = sendTelegram_(chat, text);
+          if (res && res.ok) sent = true;
+          else console.error('admin ' + chat + ': ' + ((res && res.description) || 'failed'));
+        });
+        if (sent) dropAdminEvent_(id, kind); // one message per event, per chat
+      });
     });
+}
+
+/** ADMIN_CHAT_ID holds one chat id or several separated by commas. */
+function adminChats_() {
+  return String(prop_('ADMIN_CHAT_ID') || '').split(/[,\s]+/).filter(String);
+}
+
+function adminTitle_(kind) {
+  return kind === 'new' ? 'حجز جديد 🆕'
+    : kind === 'cancelled' ? 'حجز اتلغى ❌'
+    : kind === 'moved' ? 'حجز اتعدّل 🔁'
+    : 'حجز متأكد ✅';
+}
+
+/** Adds an event to the row's queue. Callers already hold the script lock. */
+function addAdminEvent_(sh, id, kind) {
+  var found = findRow_(sh, id);
+  if (!found) return;
+  var parts = String(cell_(found.values, 'admin_pending') || '').split(',').filter(String);
+  if (parts.indexOf(kind) < 0) parts.push(kind);
+  setCell_(sh, found.row, 'admin_pending', parts.join(','));
+}
+
+/** Removes one event after its message went out; anything queued meanwhile stays. */
+function dropAdminEvent_(id, kind) {
+  withLock_(function () {
+    var sh = sheet_();
+    var found = findRow_(sh, id);
+    if (!found) return { ok: false };
+    var parts = String(cell_(found.values, 'admin_pending') || '').split(',').filter(String);
+    var at = parts.indexOf(kind);
+    if (at >= 0) parts.splice(at, 1);
+    setCell_(sh, found.row, 'admin_pending', parts.join(','));
+    return { ok: true };
+  });
 }
 
 /** Locked update by id; skips if the value changed in the meantime. */
@@ -685,12 +726,12 @@ function takeRescheduleReply_(chatId, text, en) {
     setRow_(sh, found.row, {
       date: date,
       time: time,
-      admin_pending: 'moved', // the team sees it moved
       reminded_at: '',
       reminder_opt: '',
     });
     return { ok: true };
   });
+  if (result && result.ok) addAdminEvent_(sheet_(), id, 'moved'); // the team sees it moved
   props_().deleteProperty(key);
   if (!result || !result.ok) {
     var why = !result ? 'server' : result.error;
@@ -771,7 +812,7 @@ function cancel_(id, chatId, en) {
     return sendTelegram_(chatId, (en ? 'Send the line of the booking to cancel:\n\n' : 'ابعت سطر الحجز اللي عايز تلغيه:\n\n') + list.join('\n\n'));
   }
   setCell_(sh, target.row, 'status', 'cancelled');
-  setCell_(sh, target.row, 'admin_pending', 'cancelled');
+  addAdminEvent_(sh, id, 'cancelled');
   return sendTelegram_(chatId, en ? 'Booking cancelled.' : 'تم إلغاء الحجز.');
 }
 
@@ -945,9 +986,9 @@ function setBotCommands() {
 }
 
 function sendTest() {
-  var admin = prop_('ADMIN_CHAT_ID');
-  if (!admin) throw new Error('Set ADMIN_CHAT_ID first (send /id to the bot).');
-  sendTelegram_(admin, 'اختبار ✅ رسايل ميريت على تليجرام شغالة.');
+  var admins = adminChats_();
+  if (!admins.length) throw new Error('Set ADMIN_CHAT_ID first (send /id to the bot).');
+  admins.forEach(function (chat) { sendTelegram_(chat, 'اختبار ✅ رسايل ميريت على تليجرام شغالة.'); });
 }
 
 /* --------------------------------------------------------------- helpers -- */
