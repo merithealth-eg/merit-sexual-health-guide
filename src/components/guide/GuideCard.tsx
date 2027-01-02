@@ -15,6 +15,7 @@ import { useContent } from '../../i18n/useContent';
 import { useI18n } from '../../i18n/I18nProvider';
 import { useToast } from '../../hooks/useToast';
 import { GuideIcon } from '../ui/GuideIcon';
+import { ArticleEyeMark } from '../ui/EgyptianMotifs';
 import { Callout } from './Callout';
 import { HivWindowPeriods } from './HivWindowPeriods';
 import { TransmissionGrid } from './TransmissionGrid';
@@ -224,6 +225,8 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
       {fallback && <p lang={lang} dir={dir} className="text-sm text-text-muted">
         {t('guide.fallbackNotice', 'بعض أقسام هذا الدليل لم تُترجم بعد.')} · <bdi>{fallback === 'ar' ? 'العربية' : 'English'}</bdi>
       </p>}
+      {/* Eye of Horus (protection/healing) before each article */}
+      <ArticleEyeMark />
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
         <div className="flex items-start gap-3 min-w-0">

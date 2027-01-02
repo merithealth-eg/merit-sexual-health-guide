@@ -11,6 +11,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
 import { buildWhatsappUrl } from '../utils/whatsapp';
 import { WhatsAppIcon } from '../components/ui/BrandIcons';
 import { Callout } from '../components/guide/Callout';
+import { EyeOfHorus, LotusDivider, NutCeiling } from '../components/ui/EgyptianMotifs';
 
 
 const QUICK_CHIPS: { key: string; ar: string }[] = [
@@ -50,6 +51,7 @@ export default function HomePage({
   return (
     <div className="home-layout pb-12">
       <section className="welcome">
+        <NutCeiling className="nut-ceiling" />
         <div className="welcome-copy">
           <p className="trust-line">
             <ShieldCheck size={18} aria-hidden />
@@ -162,6 +164,7 @@ export default function HomePage({
           <Link to={`/guide/${randomArticle.slug}`}>
             <BookOpenText aria-hidden />
             <div>
+              <EyeOfHorus className="eye-of-horus-inline" />
               <h2 className="text-lg font-bold">{randomArticle.title}</h2>
               <p className="text-sm leading-relaxed text-text-muted">{randomArticle.summary}</p>
             </div>
@@ -169,6 +172,8 @@ export default function HomePage({
           </Link>
         </section>
       )}
+
+      <LotusDivider />
 
       {/* Services: what Merit actually offers, in plain rows */}
       <section className="services-panel" aria-labelledby="services-heading">
@@ -260,6 +265,8 @@ export default function HomePage({
           </a>
         </div>
       </section>
+
+      <LotusDivider />
 
       {/* A small introduction to MERIT */}
       <section className="mission" aria-labelledby="about-merit-heading">
