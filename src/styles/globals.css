@@ -944,3 +944,278 @@ html[dir='ltr'] .home-layout h2:not(.sr-only) { letter-spacing: -.01em; }
   .category-card:hover .category-symbol { transform: none; }
 }
 @media print { .merit-card, .quick-access a { box-shadow: none; } }
+
+/* ------------------------------------------------------------------ */
+/* Egyptian identity (feat/egyptian-identity — preview branch, not     */
+/* merged until the owner approves). Upper Egypt antiquities palette:  */
+/* lapis lazuli, turquoise faience, gold/ochre, sandstone, Nile green, */
+/* terracotta. Restrained public-health editorial surfaces — flat,     */
+/* hairline borders, no dashboard/card/gradient theatrics. Eye of      */
+/* Horus (protection/healing) before each article; Nut's starry        */
+/* ceiling behind the hero and as a faint star field site-wide.        */
+/* Sex Talk article variant keeps its own colours; only the shared     */
+/* text tokens shift with the palette. No animation is added, so       */
+/* prefers-reduced-motion needs no extra handling here.                */
+/* ------------------------------------------------------------------ */
+
+:root,
+[data-theme='light'] {
+  --egypt-lapis: #174e82;
+  --egypt-lapis-deep: #10263f;
+  --egypt-faience: #0e7c86;
+  --egypt-gold: #c9972f;
+  --egypt-gold-ink: #8a6414;
+  --egypt-sand: #f3e9d2;
+  --egypt-nile: #2e7d4f;
+  --egypt-terracotta: #b3542e;
+  --egypt-eye: #174e82;
+  --egypt-star: rgba(23, 78, 130, 0.1);
+  --egypt-nut: #174e82;
+  --egypt-nut-opacity: 0.13;
+
+  --bg: #faf6ec;
+  --band: #f3e9d2;
+  --surface: #fffdf7;
+  --surface-muted: #f4ecd9;
+  --text: #1d2a3a;
+  --text-muted: #40536b;
+  --text-subtle: #54677c;
+  --border: #e0d3b8;
+  --border-strong: #b3a077;
+  --primary: #174e82;
+  --primary-hover: #123e68;
+  --primary-ink: #ffffff;
+  --accent: #0b6b76;
+  --accent-soft: #e2efe9;
+  --hero-start: #123a63;
+  --hero-end: #174e82;
+  --hero-bg: #123a63;
+  --hero-text: #faf3df;
+  --hero-muted: #d9e4ef;
+  --chip-bg: #10263f;
+  --chip-text: #f3e9d2;
+  --on-primary: #ffffff;
+  --focus-ring: #8a6414;
+  --shadow: 0 6px 22px rgba(16, 38, 63, 0.07);
+  --note-bg: #fdf3dc;
+  --note-border: #c9972f;
+  --note-text: #5c4118;
+  --urgent-bg: #9c3d2e;
+  --urgent-soft: #fbeae4;
+  --urgent-border: #c06a52;
+  --urgent-text: #8e2f23;
+  --safe-soft: #e4f0e4;
+  --safe-border: #4a8a5c;
+  --safe-text: #1d5b34;
+  --footer-bg: #10263f;
+  --footer-text: #e8dfc8;
+  --footer-control-bg: #1b3a5c;
+  --footer-control-border: #5b7ba3;
+  --footer-control-text: #faf3df;
+
+  --cat-basics: #1d6b43;
+  --cat-viral: #1b5fa8;
+  --cat-bacterial: #8a6414;
+  --cat-parasitic: #4d7244;
+  --cat-lookalikes: #a34a28;
+}
+
+[data-theme='dark'],
+.dark {
+  --egypt-lapis: #7fb0dd;
+  --egypt-lapis-deep: #0a1424;
+  --egypt-faience: #5fd0c5;
+  --egypt-gold: #e3b341;
+  --egypt-gold-ink: #e3b341;
+  --egypt-sand: #f3ead6;
+  --egypt-nile: #8fd0a4;
+  --egypt-terracotta: #e89a76;
+  --egypt-eye: #e3b341;
+  --egypt-star: rgba(227, 179, 65, 0.14);
+  --egypt-nut: #7fb0dd;
+  --egypt-nut-opacity: 0.22;
+
+  --bg: #0d1626;
+  --band: #14264a;
+  --surface: #16263f;
+  --surface-muted: #1c2f4a;
+  --text: #f3ead6;
+  --text-muted: #d8cdb4;
+  --text-subtle: #b9c4d6;
+  --border: #2c4060;
+  --border-strong: #47608a;
+  --primary: #e3b341;
+  --primary-hover: #f0c35c;
+  --primary-ink: #241a05;
+  --accent: #5fd0c5;
+  --accent-soft: #17384a;
+  --hero-start: #0f2a4d;
+  --hero-end: #174e82;
+  --hero-bg: #0f2a4d;
+  --hero-text: #f7efdb;
+  --hero-muted: #cfddef;
+  --chip-bg: #0a1424;
+  --chip-text: #f3ead6;
+  --on-primary: #241a05;
+  --focus-ring: #e3b341;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  --note-bg: #2c2514;
+  --note-border: #c9a24d;
+  --note-text: #f0dda9;
+  --urgent-bg: #9c3d2e;
+  --urgent-soft: #3a1f1a;
+  --urgent-border: #d98a70;
+  --urgent-text: #f3b8a8;
+  --safe-soft: #15301f;
+  --safe-border: #7fc79b;
+  --safe-text: #a9dfc0;
+  --footer-bg: #0a1424;
+  --footer-text: #e8dfc8;
+  --footer-control-bg: #16263f;
+  --footer-control-border: #47608a;
+  --footer-control-text: #f7efdb;
+
+  --cat-basics: #8fd0a4;
+  --cat-viral: #8fc0ec;
+  --cat-bacterial: #e3b341;
+  --cat-parasitic: #b5d69a;
+  --cat-lookalikes: #eda583;
+}
+
+/* Nut's starry ceiling as a faint star field behind the whole page.
+   1px dots only, far below text contrast; surfaces stay solid. */
+body {
+  background-image:
+    radial-gradient(circle, var(--egypt-star) 1px, transparent 1.4px),
+    radial-gradient(circle, var(--egypt-star) 1px, transparent 1.4px);
+  background-size: 110px 110px, 170px 170px;
+  background-position: 12px 20px, 64px 88px;
+}
+
+::selection {
+  background: var(--egypt-gold);
+  color: #241a05;
+}
+
+/* Temple frieze: flat lapis/gold/faience/terracotta band (hard stops,
+   no gradient wash) under the navbar and above the footer. */
+.site-nav::after,
+footer::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--egypt-lapis) 0 18px,
+    var(--egypt-gold) 18px 24px,
+    var(--egypt-faience) 24px 42px,
+    var(--egypt-terracotta) 42px 48px
+  );
+  pointer-events: none;
+}
+.site-nav::after { bottom: 0; }
+footer { position: relative; border-top: none; }
+footer::before { top: 0; height: 6px; }
+
+/* Hero / page intros: sandstone (light) or night-lapis (dark) with the
+   Nut arch and stars behind the text, gold rule at the start edge. */
+.welcome,
+.page-intro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--band);
+  background-image:
+    radial-gradient(circle, var(--egypt-star) 1.1px, transparent 1.6px),
+    radial-gradient(circle, var(--egypt-star) 1px, transparent 1.4px);
+  background-size: 90px 90px, 150px 150px;
+  background-position: 8px 14px, 52px 70px;
+  border: 1px solid var(--border);
+}
+.page-intro { border-inline-start: 0.35rem solid var(--egypt-gold); }
+.home-layout .welcome { border-inline-start: 0.35rem solid var(--egypt-gold); }
+.welcome > :not(.nut-ceiling) { position: relative; z-index: 1; }
+.nut-ceiling {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  width: 100%;
+  height: 62%;
+  min-height: 7rem;
+  color: var(--egypt-nut);
+  opacity: var(--egypt-nut-opacity);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Eye of Horus before each article + lotus divider */
+.article-eye-mark,
+.lotus-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--egypt-eye);
+}
+.article-eye-mark .eye-of-horus {
+  width: 3.4rem;
+  height: auto;
+  flex: none;
+}
+.article-eye-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--border-strong);
+  opacity: 0.65;
+}
+.lotus-divider { margin-block: 0.25rem; }
+.lotus-divider .lotus-mark {
+  width: 2.6rem;
+  height: auto;
+  flex: none;
+  color: var(--egypt-gold-ink);
+}
+.eye-of-horus-inline {
+  width: 1.9rem;
+  height: auto;
+  flex: none;
+  color: var(--egypt-eye);
+  vertical-align: middle;
+}
+
+/* Wordmark eye + heading accents */
+.brand-eye {
+  width: 2.5rem;
+  height: auto;
+  flex: none;
+  color: var(--egypt-eye);
+}
+.trust-line { color: var(--accent); }
+.home-layout h2:not(.sr-only, .featured-reading h2) { color: var(--text); }
+.mission svg:first-child { color: var(--egypt-gold-ink); }
+
+/* Article cards: sandstone hairline, gold start edge stays category-led */
+.merit-card { border-color: var(--border); }
+.guide-results a { border-inline-start-color: var(--egypt-gold); }
+.guide-results a:hover { border-color: var(--primary); }
+
+@media print {
+  :root,
+  [data-theme='dark'],
+  .dark {
+    --bg: #ffffff;
+    --band: #f7f2e4;
+    --surface: #ffffff;
+    --surface-muted: #f7f2e4;
+    --text: #111827;
+    --text-muted: #374151;
+    --text-subtle: #4b5563;
+    --border: #d8cdb2;
+    --primary: #174e82;
+    --primary-ink: #ffffff;
+    --egypt-eye: #174e82;
+    --shadow: none;
+  }
+  body, .welcome, .page-intro { background-image: none; }
+  .nut-ceiling, .site-nav::after, footer::before { display: none; }
+}

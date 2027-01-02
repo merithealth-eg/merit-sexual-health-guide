@@ -9,6 +9,7 @@ import { GuideIcon } from '../components/ui/GuideIcon';
 import { diseaseThumb } from '../data/diseaseImages';
 import { GuideTocSidebar } from '../components/guide/GuideTocSidebar';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
+import { EyeOfHorus } from '../components/ui/EgyptianMotifs';
 
 const CATEGORY_TABS: { key: 'all' | GuideCategory; label: string }[] = [
   { key: 'all', label: 'الكل' },
@@ -276,8 +277,9 @@ export default function GuidePage() {
                       </span>
                     )}
                     <span className="min-w-0">
-                      <strong className="block text-base font-bold text-text">
-                        {sec.title}
+                      <strong className="flex items-center gap-2 text-base font-bold text-text">
+                        <EyeOfHorus className="eye-of-horus-inline" />
+                        <span>{sec.title}</span>
                       </strong>
                       <span className="block text-sm leading-relaxed text-text-muted mt-1">
                         {sec.summary}

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { SITE_CONFIG } from '../../config/siteConfig';
 import { useI18n } from '../../i18n/I18nProvider';
+import { EyeOfHorus } from './EgyptianMotifs';
 
 interface BrandLogoProps {
   compact?: boolean;
@@ -22,7 +23,7 @@ export function BrandLogo({
       className="inline-flex items-center gap-2.5 shrink-0 rounded-xl focus-visible:outline-primary"
       aria-label={`${t('site.initiativeName', SITE_CONFIG.initiativeName)} — ${t('site.guideTitle', SITE_CONFIG.guideTitle)}`}
     >
-   
+      <EyeOfHorus className="brand-eye" />
       <span className="leading-tight">
         <span
           className={`block font-brand font-bold text-[22px] ${

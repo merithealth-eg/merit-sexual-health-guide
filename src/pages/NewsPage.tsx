@@ -6,6 +6,7 @@ import { useI18n } from '../i18n/I18nProvider';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { ForwardArrow } from '../components/ui/DirIcon';
+import { ArticleEyeMark } from '../components/ui/EgyptianMotifs';
 
 export function useNewsArticles(): { articles: NewsArticle[]; isFallback: boolean } {
   const { lang } = useI18n();
@@ -106,6 +107,7 @@ export default function NewsPage() {
       <div className="grid gap-4">
         {pageArticles.map((article) => (
           <article key={article.slug} className="merit-card p-5 sm:p-6 space-y-2.5">
+            <ArticleEyeMark />
             <div className="flex flex-wrap items-center gap-2 text-xs text-text-subtle">
               <span className="inline-flex items-center gap-1.5 font-bold text-primary">
                 <CalendarDays className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />

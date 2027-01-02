@@ -6,6 +6,7 @@ import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { Callout } from '../components/guide/Callout';
 import { ForwardArrow } from '../components/ui/DirIcon';
 import { formatNewsDate, useNewsArticles } from './NewsPage';
+import { ArticleEyeMark } from '../components/ui/EgyptianMotifs';
 
 export default function NewsArticlePage() {
   const { slug } = useParams();
@@ -58,6 +59,7 @@ export default function NewsArticlePage() {
 
       <article className="space-y-5">
         <div className="page-intro space-y-3">
+          <ArticleEyeMark />
           <div className="flex flex-wrap items-center gap-2 text-xs text-text-subtle">
             <span className="inline-flex items-center gap-1.5 font-bold text-primary">
               <CalendarDays className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
