@@ -205,12 +205,14 @@ function fullDate(date: string, lang: string): string {
 export function ServiceWeekCalendar({ services, serviceName, comeTwice = false }: { services: number[]; serviceName: (i:number)=>string; comeTwice?: boolean }) {
   const { t, lang } = useI18n();
   return (
-    <div className="space-y-3 rounded-2xl border-2 border-primary/40 bg-accent-soft/40 p-3 sm:p-4" aria-live="polite">
-      <p className="m-0 text-base font-bold">{t('booking.calendar','كالندر ميريت — أيام الشغل')} <span className="font-normal text-text-muted">({t('booking.workingDays','أيام الشغل: من الأحد للخميس.')})</span></p>
-      <p className="m-0 text-xs leading-relaxed text-text-muted">{services.length
-        ? t('booking.calendarHint','اليوم المظلّل بالأخضر هو اللي الخدمة اللي اخترتها متوفرة فيه. باقي الأيام مظلّلة ومش متاحة للخدمة دي.')
-        : t('booking.chooseServiceDays','اختار خدمة وهنظلّل لك الأيام اللي هي متوفرة فيها بس.')}</p>
-      <div className="grid grid-cols-4 sm:grid-cols-7 gap-2" role="list" aria-label={t('booking.calendar','كالندر ميريت — أيام الشغل')}>
+    <div className="overflow-hidden rounded-xl border border-border bg-surface" aria-live="polite">
+      <div className="border-b border-border px-4 py-3.5">
+        <p className="m-0 text-sm font-bold">{t('booking.calendar','كالندر ميريت — أيام الشغل')} <span className="font-normal text-text-muted">({t('booking.workingDays','أيام الشغل: من الأحد للخميس.')})</span></p>
+        <p className="m-0 mt-1.5 text-xs leading-relaxed text-text-muted">{services.length
+          ? t('booking.calendarHint','اليوم المظلّل بالأخضر هو اللي الخدمة اللي اخترتها متوفرة فيه. باقي الأيام مظلّلة ومش متاحة للخدمة دي.')
+          : t('booking.chooseServiceDays','اختار خدمة وهنظلّل لك الأيام اللي هي متوفرة فيها بس.')}</p>
+      </div>
+      <div className="grid grid-cols-4 gap-px bg-border sm:grid-cols-7" role="list" aria-label={t('booking.calendar','كالندر ميريت — أيام الشغل')}>
         {[0,1,2,3,4,5,6].map((d) => {
           const off = !WORKING.includes(d);
           const selectable = !off && (!services.length || visitWeekdays(services, comeTwice).includes(d));
@@ -220,15 +222,13 @@ export function ServiceWeekCalendar({ services, serviceName, comeTwice = false }
             : t('booking.serviceUnavailable','الخدمة مش متوفرة في اليوم ده');
           return (
             <div key={d} role="listitem" aria-label={`${weekdayName(d, lang)} — ${state}`} title={state}
-              className={`min-h-[4.5rem] rounded-xl border-2 px-1 py-2.5 text-center text-sm font-bold ${selectable
-                ? 'border-primary bg-primary text-primary-ink shadow-sm'
-                : 'border-border bg-surface-muted text-text-muted opacity-55'}`}>
-              <span className="block truncate">{weekdayName(d, lang, 'short')}</span>
-              <span className="block mt-1.5 text-xs font-bold leading-tight">{off ? `✕ ${t('booking.dayOffShort','إجازة')}` : selectable ? `✓ ${t('booking.available','متاح')}` : `✕ ${t('booking.unavailableShort','مش متاحة')}`}</span>
+              className={`flex min-h-[4.75rem] flex-col items-center justify-center gap-1 px-1 py-2.5 text-center ${selectable ? 'bg-accent-soft' : 'bg-surface-muted'}`}>
+              <span className={`block w-full truncate text-[11px] font-bold uppercase tracking-wide ${selectable ? 'text-primary' : 'text-text-subtle'}`}>{weekdayName(d, lang, 'short')}</span>
+              <span className={`block text-xs font-bold leading-tight ${selectable ? 'text-text' : 'text-text-subtle'}`}>{off ? `✕ ${t('booking.dayOffShort','إجازة')}` : selectable ? `✓ ${t('booking.available','متاح')}` : `✕ ${t('booking.unavailableShort','مش متاحة')}`}</span>
             </div>);
         })}
       </div>
-      {services.length > 0 && <ul className="m-0 p-0 list-none space-y-1 text-xs text-text-muted">
+      {services.length > 0 && <ul className="m-0 list-none space-y-1 border-t border-border px-4 py-3 text-xs text-text-muted">
         {services.map((x) => <li key={x} className="font-bold text-text">✓ {t('booking.serviceDay','لأن معاد {service} يوم {day}').replace('{service}',serviceName(x)).replace('{day}',(SERVICE_DAYS[x] ?? WORKING).map((d)=>weekdayName(d, lang)).join('، '))}</li>)}
       </ul>}
     </div>
@@ -264,16 +264,18 @@ export function BookingCalendar({ value, onChange, services, comeTwice = false, 
     ? t(`site.free.${id}`,SITE_CONFIG.freeServices[id])
     : t('services.labHeading','خصم على تحاليل المعامل');
   return (
-    <div className="space-y-2">
-      <p className="m-0 text-sm font-bold">{label}</p>
-      <p className="m-0 text-xs text-text-muted">{t('booking.calendarHint','اليوم المظلّل بالأخضر هو اللي الخدمة اللي اخترتها متوفرة فيه. باقي الأيام مظلّلة ومش متاحة للخدمة دي.')}</p>
-      <div className="flex items-center justify-between gap-2">
-        <button type="button" aria-label={t('booking.previousMonth','Previous month')} disabled={month.slice(0,7)<=todayIso().slice(0,7)} onClick={()=>move(-1)} className="min-w-11 min-h-11 rounded-lg border border-border disabled:opacity-40"><ChevronLeft className="mx-auto rtl:rotate-180" aria-hidden /></button>
-        <strong aria-live="polite">{monthText}</strong>
-        <button type="button" aria-label={t('booking.nextMonth','Next month')} disabled={month.slice(0,7)>=maxIso().slice(0,7)} onClick={()=>move(1)} className="min-w-11 min-h-11 rounded-lg border border-border disabled:opacity-40"><ChevronRight className="mx-auto rtl:rotate-180" aria-hidden /></button>
+    <div className="overflow-hidden rounded-xl border border-border bg-surface">
+      <div className="flex items-center justify-between gap-2 border-b border-border px-2 py-1.5">
+        <button type="button" aria-label={t('booking.previousMonth','Previous month')} disabled={month.slice(0,7)<=todayIso().slice(0,7)} onClick={()=>move(-1)} className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-text transition-colors duration-150 hover:bg-band disabled:opacity-30 motion-reduce:transition-none"><ChevronLeft className="h-5 w-5 rtl:rotate-180" aria-hidden /></button>
+        <div className="min-w-0 text-center">
+          <p className="m-0 text-sm font-bold">{label}</p>
+          <strong aria-live="polite" className="block text-xs font-bold text-text-muted">{monthText}</strong>
+        </div>
+        <button type="button" aria-label={t('booking.nextMonth','Next month')} disabled={month.slice(0,7)>=maxIso().slice(0,7)} onClick={()=>move(1)} className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-text transition-colors duration-150 hover:bg-band disabled:opacity-30 motion-reduce:transition-none"><ChevronRight className="h-5 w-5 rtl:rotate-180" aria-hidden /></button>
       </div>
-      <div className="grid grid-cols-7 gap-1.5" role="group"  aria-label={label}>
-        {[0,1,2,3,4,5,6].map((d)=><span key={d} className="text-center text-xs font-bold text-text-muted truncate">{weekdayName(d, lang, 'short')}</span>)}
+      <p className="m-0 border-b border-border px-3 py-2 text-[11px] leading-relaxed text-text-muted">{t('booking.calendarHint','اليوم المظلّل بالأخضر هو اللي الخدمة اللي اخترتها متوفرة فيه. باقي الأيام مظلّلة ومش متاحة للخدمة دي.')}</p>
+      <div className="grid grid-cols-7 gap-px bg-border" role="group"  aria-label={label}>
+        {[0,1,2,3,4,5,6].map((d)=><span key={d} className="block truncate bg-surface px-0.5 py-2 text-center text-[10px] font-bold uppercase tracking-wide text-text-muted">{weekdayName(d, lang, 'short')}</span>)}
         {dates.map((date) => {
           const sameMonth=date.slice(0,7)===month.slice(0,7);
           const covers = !firstDate || (date!==firstDate && services.every(s=>(SERVICE_DAYS[s]??[]).includes(weekdayOf(firstDate)) || (SERVICE_DAYS[s]??[]).includes(weekdayOf(date))));
@@ -289,16 +291,16 @@ export function BookingCalendar({ value, onChange, services, comeTwice = false, 
           return (
             <button key={date} type="button" disabled={!available} aria-pressed={selected}
               aria-label={`${fullDate(date, lang)} — ${state}${dateServices.length ? ' — '+dateServices.join('، ') : ''}`} title={state} onClick={()=>onChange(date)}
-              className={`min-w-0 min-h-[2.75rem] rounded-lg border px-0.5 py-2 text-sm font-bold ${selected
-                ? 'border-primary bg-primary text-primary-ink'
-                : available ? 'border-primary bg-accent-soft text-text'
-                : 'border-border bg-surface-muted text-text-muted opacity-50 cursor-not-allowed line-through'}`}>
-              <span className="block">{sameMonth ? Number(date.slice(8,10)) : '·'}</span>
-              {dateServices.map(name=><span key={name} className="mt-1 block text-[11px] font-normal leading-snug [overflow-wrap:anywhere]">{name}</span>)}
+              className={`flex min-h-[3rem] flex-col items-center justify-center gap-1 px-0.5 py-2 text-[15px] font-bold leading-none transition-colors duration-150 motion-reduce:transition-none ${selected
+                ? 'bg-primary text-primary-ink'
+                : available ? 'bg-surface text-text hover:bg-accent-soft'
+                : 'bg-surface-muted/40 text-text-subtle cursor-not-allowed'}`}>
+              <span className={sameMonth ? 'block' : 'block opacity-40'}>{sameMonth ? Number(date.slice(8,10)) : '·'}</span>
+              {dateServices.length > 0 && <span aria-hidden="true" className={`block h-1.5 w-1.5 rounded-full ${selected ? 'bg-primary-ink' : 'bg-primary'}`} />}
             </button>);
         })}
       </div>
-      <p className="m-0 text-xs text-text-muted" role="status">{value
+      <p className="m-0 border-t border-border px-3 py-2 text-xs text-text-muted" role="status">{value
         ? `${fullDate(value, lang)}`
         : t('booking.pickDay','اختار يوم من الأيام المتاحة المظلّلة.')}</p>
     </div>
@@ -317,7 +319,7 @@ export default function BookingPage({ embedded = false }: { embedded?: boolean }
   const [telegramUnavailable,setTelegramUnavailable]=useState(false);
   const [tgPayload, setTgPayload] = useState<TelegramBookingPayload | null>(null);
   usePageMeta({ enabled: !embedded, title: t('booking.title','طلب خدمة / حجز معاد'), description: t('booking.intro','اكتب الاسم المفضل وطريقة التواصل واختار الخدمة والمعاد، وهنبعت الطلب على واتساب.') });
-  const field='min-w-0 w-full rounded-xl border border-border bg-surface px-3.5 py-3.5 text-base text-text outline-none focus:border-primary';
+  const field='min-w-0 w-full rounded-lg border border-border bg-surface px-3.5 py-3.5 text-base text-text transition-colors duration-150 hover:border-border-strong focus:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary motion-reduce:transition-none';
   const label='block space-y-1.5'; const labelText='text-sm font-bold text-text'; const hint='text-xs leading-relaxed text-text-muted';
   const set=(k:keyof BookingValues)=>(e:{target:{value:string}})=>{
     const value=k==='age'?normalizeDigits(e.target.value):e.target.value;
@@ -395,29 +397,41 @@ export default function BookingPage({ embedded = false }: { embedded?: boolean }
     setSent(true); };
   const steps=[t('booking.step1','استمارة الوصول'),t('booking.step2','طلب الخدمة'),t('booking.step3','معاد الحجز')];
   return (
-    <div className="max-w-[960px] mx-auto px-4 pt-6 pb-28 sm:py-10 space-y-6 min-w-0">
+    <div className="mx-auto max-w-[760px] min-w-0 px-4 pb-28 pt-4 sm:py-10">
       {!embedded && <Breadcrumb items={[{label:t('crumb.home','الرئيسية'),to:'/'},{label:t('booking.title','طلب خدمة / حجز معاد')}]} />}
-      <div className="page-intro space-y-2">
-        <h1 className="merit-heading text-3xl sm:text-4xl font-bold text-text m-0 flex items-center gap-2"><CalendarCheck className="w-8 h-8 text-primary" aria-hidden="true"/><span>{t('booking.title','طلب خدمة / حجز معاد')}</span></h1>
-        <p className="text-base leading-relaxed text-text-muted m-0">{t('booking.intro','اكتب الاسم المفضل وطريقة التواصل، اختار الخدمة أو أكتر من خدمة، وبعدين المعاد اللي هتيجي فيه. الطلب بيتبعت على واتساب لما تدوس إرسال بنفسك.')}</p>
-      </div>
-      {!sent && <ol className="flex flex-wrap gap-2 m-0 p-0 list-none" aria-label={t('booking.title','طلب خدمة')}>
+
+      <header className="relative mt-4 overflow-hidden rounded-2xl border border-border bg-band px-4 py-4 sm:px-8 sm:py-5">
+        <span aria-hidden="true" className="pointer-events-none absolute -end-6 -top-8 block h-24 w-24 rounded-full bg-primary/[0.06]" />
+        <h1 className="merit-heading relative m-0 flex items-start gap-2.5 text-xl font-bold leading-tight text-text sm:text-2xl">
+          <span aria-hidden="true" className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-ink"><CalendarCheck className="h-5 w-5" aria-hidden="true"/></span>
+          <span>{t('booking.title','طلب خدمة / حجز معاد')}</span>
+        </h1>
+        <p className="relative m-0 mt-2 text-xs leading-relaxed text-text-muted sm:text-sm">{t('booking.intro','اكتب الاسم المفضل وطريقة التواصل، اختار الخدمة أو أكتر من خدمة، وبعدين المعاد اللي هتيجي فيه. الطلب بيتبعت على واتساب لما تدوس إرسال بنفسك.')}</p>
+      </header>
+
+      {!sent && <ol className="hidden" aria-label={t('booking.title','طلب خدمة')}>
         {steps.map((s,i)=>(<li key={s}><button type="button" disabled={i>reached} onClick={()=>{if(i>0&&!stepValid(0)){setStep(0);setErrors(validateBooking(form));return;}if(i>1&&!stepValid(1)){setStep(1);return;}setStep(i);}} aria-current={step===i?'step':undefined}
-          className={`rounded-full border px-4 py-2.5 text-sm font-bold ${step===i?'border-primary bg-primary text-primary-ink':'border-border text-text-muted'}`}>{i+1}. {s}</button></li>))}
+          className={`inline-flex min-h-11 items-center gap-2 rounded-lg border px-3.5 py-2 text-sm font-bold ${step===i?'border-primary bg-primary text-primary-ink':i<step?'border-primary/50 bg-accent-soft text-text':'border-border bg-surface text-text-muted'} disabled:opacity-60`}>{i+1}. {s}</button></li>))}
       </ol>}
+
       {sent ? (
-        <div role="status" className="rounded-2xl border border-safe-border bg-safe-soft p-6 space-y-3">
-          <p className="flex items-center gap-2 font-bold m-0"><Check className="w-5 h-5" aria-hidden="true"/>{form.contactMethod==='telegram'?t('booking.tgContinue','كمّل تأكيد الحجز مع بوت ميريت. افتح تليجرام من الزرار واكتب الكود هنا.') : t('booking.confirmed','رسالتك جاهزة. دوس إرسال في واتساب علشان طلبك يوصل لميريت. المعاد محتاج تأكيد من الفريق.')}</p>
-          <div className="flex flex-wrap gap-4">
-            {[['/','nav.home'],['/services','nav.services'],['/guide','nav.guide'],['/contact','nav.contact']].map(([to,key])=><Link key={to} to={to} className="font-bold underline">{t(key,key)}</Link>)}
+        <div role="status" className="mt-5 overflow-hidden rounded-2xl border border-safe-border bg-safe-soft">
+          <div className="flex items-start gap-3 border-b border-safe-border/50 px-5 py-4">
+            <span aria-hidden="true" className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-safe-border/20 text-safe-text"><Check className="h-5 w-5" aria-hidden="true"/></span>
+            <p className="m-0 flex-1 font-bold text-safe-text">{form.contactMethod==='telegram'?t('booking.tgContinue','كمّل تأكيد الحجز مع بوت ميريت. افتح تليجرام من الزرار واكتب الكود هنا.') : t('booking.confirmed','رسالتك جاهزة. دوس إرسال في واتساب علشان طلبك يوصل لميريت. المعاد محتاج تأكيد من الفريق.')}</p>
           </div>
-          <a href={buildWhatsappUrl(message)} target="_blank" rel="noopener noreferrer" className="inline-block text-sm underline">{form.contactMethod==='telegram'?t('booking.whatsappAlternative','استخدم واتساب بدل تليجرام'):t('booking.retry','WhatsApp did not open? Try again')}</a>
-          {TELEGRAM_CONFIRM_READY && tgPayload && <TelegramConfirm payload={tgPayload} />}
+          <div className="space-y-4 px-5 py-4">
+            <div className="flex flex-wrap gap-x-4 gap-y-2">
+              {[['/','nav.home'],['/services','nav.services'],['/guide','nav.guide'],['/contact','nav.contact']].map(([to,key])=><Link key={to} to={to} className="text-sm font-bold underline underline-offset-4">{t(key,key)}</Link>)}
+            </div>
+            <a href={buildWhatsappUrl(message)} target="_blank" rel="noopener noreferrer" className="inline-block text-sm underline underline-offset-4">{form.contactMethod==='telegram'?t('booking.whatsappAlternative','استخدم واتساب بدل تليجرام'):t('booking.retry','WhatsApp did not open? Try again')}</a>
+            {TELEGRAM_CONFIRM_READY && tgPayload && <TelegramConfirm payload={tgPayload} />}
+          </div>
         </div>
       ) : (
-      <form onSubmit={submit} noValidate className="space-y-6 rounded-2xl border border-border bg-surface p-5 sm:p-8">
-        {step===0 && <fieldset className="space-y-5 border-0 p-0 m-0"><legend className="text-xl font-bold mb-4">{steps[0]}</legend>
-          <div className="grid gap-5 sm:grid-cols-2">
+      <form onSubmit={submit} noValidate className="mt-5 overflow-hidden rounded-2xl border border-border bg-surface">
+        {step===0 && <fieldset className="m-0 border-0 p-0"><legend className="w-full border-b border-border px-5 py-3.5 text-base font-bold sm:px-8">{steps[0]}</legend>
+          <div className="grid gap-5 px-5 py-6 sm:grid-cols-2 sm:px-8">
             <label className={label}><span className={labelText}>{t('booking.name','الاسم المفضل')}</span><input value={form.name} onChange={set('name')} autoComplete="name" className={field} aria-describedby={errors.name?errorId+"name":undefined} aria-invalid={!!errors.name}/>{err('name')}</label>
             <label className={label}><span className={labelText}>{t('booking.age','السن')}</span><input type="text" inputMode="numeric" min={17} max={120} value={normalizeDigits(form.age)} onChange={set('age')} className={field} aria-describedby={errors.age?errorId+"age":undefined} aria-invalid={!!errors.age}/>{err('age')}</label>
             <label className={label}><span className={labelText}>{t('booking.contactMethod','طريقة التواصل')}</span>
@@ -427,59 +441,61 @@ export default function BookingPage({ embedded = false }: { embedded?: boolean }
             <label className={label}><span className={labelText}>{t('booking.contactHandle','اليوزر أو رقم التواصل')}</span>
               <span className="flex gap-2">
                 <select value={form.countryCode} onChange={set('countryCode')} dir="ltr" aria-label={t('booking.countryCode','مفتاح الدولة')}
-                  className="w-[5.5rem] sm:w-[7.5rem] shrink-0 rounded-xl border border-border bg-surface px-2 py-3.5 text-base text-text outline-none focus:border-primary">
+                  className="w-[6.5rem] shrink-0 rounded-lg border border-border bg-surface px-2 py-3.5 text-base text-text transition-colors duration-150 hover:border-border-strong focus:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary motion-reduce:transition-none sm:w-[8rem]">
                   {COUNTRY_CODES.map((c)=><option key={c.code} value={c.code}>{c.code} {c.label}</option>)}
                 </select>
                 <input value={form.contact} onChange={set('contact')} dir="ltr" autoComplete="off" inputMode={form.contactMethod==='telegram'?'text':'tel'} placeholder={form.contactMethod==='telegram'?'@username':'01xxxxxxxxx'} className={field} aria-describedby={shownErrors.contact?errorId+"contact":undefined} aria-invalid={!!shownErrors.contact}/>
               </span>
               <span className={hint}>{t('booking.contactHint','سيجنال أو تليجرام أو واتساب — اكتب اليوزر أو الرقم اللي نكلمك عليه.')}</span>{err('contact')}</label>
           </div></fieldset>}
-        {step===1 && <fieldset className="space-y-5 border-0 p-0 m-0"><legend className="text-xl font-bold mb-4">{steps[1]}</legend>
-          <p className={`${hint} m-0`}>{t('booking.servicesHint','ممكن تختار كذا خدمة مع بعض.')}</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="group" aria-label={steps[1]}>
-            {Array.from({length:SITE_CONFIG.freeServices.length+1},(_,i)=>{const active=form.services.includes(i);return (
-              <button key={i} type="button" aria-pressed={active} onClick={()=>toggleService(i)}
-                className={`min-h-[3rem] flex items-center gap-2.5 text-start rounded-xl border px-3.5 py-2.5 text-sm font-bold ${active?'border-primary bg-accent-soft text-text':'border-border bg-surface text-text'}`}>
-                <span aria-hidden="true" className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs font-bold ${active?'bg-primary text-primary-ink':'bg-surface-muted text-text-muted'}`}>{active?<Check className="w-3.5 h-3.5"/>:null}</span>
-                <span>{serviceName(i)}<span className="block text-xs font-normal text-text-muted">{(SERVICE_DAYS[i] ?? WORKING).length === WORKING.length ? serviceDayNames(i, lang) : t('booking.onlyDays','{days} فقط').replace('{days}', serviceDayNames(i, lang))}</span></span>
-              </button>);})}
-          </div>{err('services')}
-          <ServiceWeekCalendar services={form.services} serviceName={serviceName} comeTwice={form.comeTwice} />
-          {form.services.includes(0)&&<p role="alert" className="m-0 rounded-xl border border-note-border bg-note-bg p-3 text-sm font-bold text-note-text">{t('services.quiz.pepNote','الوقاية بعد التعرض (PEP) عاجلة: لازم تبدأ خلال 72 ساعة من التعرض، وكل ساعة بتفرق. كلمنا بسرعة على الرقم 01155890128 واتساب.')}</p>}
-          {conflict && <div role="alert" className="rounded-xl border border-note-border bg-note-bg p-4 space-y-3">
-            <ConflictExplanation services={form.services} serviceName={serviceName} />
-            <div className="flex flex-wrap gap-2">
-              <button type="button" disabled={!canCoverInTwoVisits(form.services)} aria-pressed={form.comeTwice} onClick={()=>setForm(f=>({...f,comeTwice:true}))} className={`rounded-full border px-4 py-2.5 text-sm font-bold ${form.comeTwice?'border-primary bg-primary text-primary-ink':'border-border'}`}>{t('booking.comeTwice','أيوه، آجي مرتين')}</button>
-              <button type="button" onClick={()=>setForm(f=>({...f,comeTwice:false}))} className="rounded-full border border-border px-4 py-2.5 text-sm font-bold">{t('booking.adjustServices','لا، أغيّر الخدمات')}</button>
-            </div></div>}
-        </fieldset>}
-        {step===2 && <fieldset className="space-y-5 border-0 p-0 m-0"><legend className="text-xl font-bold mb-4">{steps[2]}</legend>
-          <p className="m-0 text-sm leading-relaxed text-text-muted">{t('booking.noPersonal','اختار معاد مناسب. المعاد المطلوب محتاج تأكيد من فريق ميريت.')} {t('booking.workingDays','أيام الشغل: من الأحد للخميس.')}</p>
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div className="sm:col-span-2"><BookingCalendar label={t('booking.date','اليوم')} value={form.date} services={form.services} comeTwice={form.comeTwice} fullDates={fullBookingDates(requests)} onChange={date=>changeDate(date)} />{err('date')}</div>
+        {step===1 && <fieldset className="m-0 border-0 p-0"><legend className="w-full border-b border-border px-5 py-4 text-lg font-bold sm:px-8">{steps[1]}</legend>
+          <div className="space-y-5 px-5 py-6 sm:px-8">
+            <p className={`${hint} m-0`}>{t('booking.servicesHint','ممكن تختار كذا خدمة مع بعض.')}</p>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2" role="group" aria-label={steps[1]}>
+              {Array.from({length:SITE_CONFIG.freeServices.length+1},(_,i)=>{const active=form.services.includes(i);return (
+                <button key={i} type="button" aria-pressed={active} onClick={()=>toggleService(i)}
+                  className={`flex min-h-[3.5rem] items-center gap-3 rounded-lg border px-3.5 py-3 text-start text-sm font-bold transition-colors duration-150 motion-reduce:transition-none ${active?'border-primary bg-accent-soft text-text':'border-border bg-surface text-text hover:border-border-strong hover:bg-band'}`}>
+                  <span aria-hidden="true" className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border ${active?'border-primary bg-primary text-primary-ink':'border-border-strong bg-surface text-transparent'}`}>{active?<Check className="h-4 w-4"/>:null}</span>
+                  <span className="min-w-0">{serviceName(i)}<span className="mt-0.5 block text-xs font-normal text-text-muted">{(SERVICE_DAYS[i] ?? WORKING).length === WORKING.length ? serviceDayNames(i, lang) : t('booking.onlyDays','{days} فقط').replace('{days}', serviceDayNames(i, lang))}</span></span>
+                </button>);})}
+            </div>{err('services')}
+            <ServiceWeekCalendar services={form.services} serviceName={serviceName} comeTwice={form.comeTwice} />
+            {form.services.includes(0)&&<p role="alert" className="m-0 rounded-lg border border-note-border bg-note-bg px-3.5 py-3 text-sm font-bold text-note-text">{t('services.quiz.pepNote','الوقاية بعد التعرض (PEP) عاجلة: لازم تبدأ خلال 72 ساعة من التعرض، وكل ساعة بتفرق. كلمنا بسرعة على الرقم 01155890128 واتساب.')}</p>}
+            {conflict && <div role="alert" className="space-y-3 rounded-lg border border-note-border bg-note-bg px-4 py-4">
+              <ConflictExplanation services={form.services} serviceName={serviceName} />
+              <div className="flex flex-wrap gap-2">
+                <button type="button" disabled={!canCoverInTwoVisits(form.services)} aria-pressed={form.comeTwice} onClick={()=>setForm(f=>({...f,comeTwice:true}))} className={`min-h-11 rounded-lg border px-4 py-2 text-sm font-bold transition-colors duration-150 motion-reduce:transition-none ${form.comeTwice?'border-primary bg-primary text-primary-ink':'border-border-strong bg-surface hover:bg-band'}`}>{t('booking.comeTwice','أيوه، آجي مرتين')}</button>
+                <button type="button" onClick={()=>setForm(f=>({...f,comeTwice:false}))} className="min-h-11 rounded-lg border border-border-strong bg-surface px-4 py-2 text-sm font-bold transition-colors duration-150 hover:bg-band motion-reduce:transition-none">{t('booking.adjustServices','لا، أغيّر الخدمات')}</button>
+              </div></div>}
+          </div></fieldset>}
+        {step===2 && <fieldset className="m-0 border-0 p-0"><legend className="w-full border-b border-border px-5 py-4 text-lg font-bold sm:px-8">{steps[2]}</legend>
+          <div className="space-y-5 px-5 py-6 sm:px-8">
+            <p className="m-0 text-sm leading-relaxed text-text-muted">{t('booking.noPersonal','اختار معاد مناسب. المعاد المطلوب محتاج تأكيد من فريق ميريت.')} {t('booking.workingDays','أيام الشغل: من الأحد للخميس.')}</p>
+            <BookingCalendar label={t('booking.date','اليوم')} value={form.date} services={form.services} comeTwice={form.comeTwice} fullDates={fullBookingDates(requests)} onChange={date=>changeDate(date)} />{err('date')}
             <AppointmentTimePicker date={form.date} value={form.time} label={t('booking.time','الساعة')} onChange={value=>changeTime(value)} error={errors.time?t('booking.timeError','اختار ساعة من المواعيد المتاحة.'):undefined} />
             {form.comeTwice && <>
-              <div className="sm:col-span-2"><BookingCalendar label={`${t('booking.secondVisit','الزيارة التانية')} — ${t('booking.date','اليوم')}`} value={form.date2} services={form.services} comeTwice firstDate={form.date} fullDates={fullBookingDates(requests)} onChange={date=>changeDate(date,true)} />{err('date2')}</div>
+              <BookingCalendar label={`${t('booking.secondVisit','الزيارة التانية')} — ${t('booking.date','اليوم')}`} value={form.date2} services={form.services} comeTwice firstDate={form.date} fullDates={fullBookingDates(requests)} onChange={date=>changeDate(date,true)} />{err('date2')}
               <AppointmentTimePicker date={form.date2} value={form.time2} label={t('booking.secondVisit','الزيارة التانية')+' — '+t('booking.time','الساعة')} onChange={value=>changeTime(value,true)} error={errors.time2?t('booking.timeError','اختار ساعة من المواعيد المتاحة.'):undefined} />
             </>}
-          </div>
-          {form.date && <p className="m-0 text-sm font-bold text-text-muted" role="status">{t('booking.requestCount','طلباتك من الجهاز ده لليوم المختار: {count} من {max}').replace('{count}', String(countBookingRequests(requests, form.date))).replace('{max}', String(MAX_BOOKING_REQUESTS_PER_DAY))}</p>}
-          {capError !== 'ok' && <p role="alert" className="m-0 rounded-xl border border-note-border bg-note-bg p-3 text-sm font-bold text-note-text">{capError === 'slotFull' ? t('booking.slotFull','المعاد ده مليان: اتطلب قبل كده من الجهاز ده. اختار ساعة تانية أو يوم تاني.') : t('booking.dayFull','اليوم ده مليان طلبات من الجهاز ده، اختار يوم تاني.')}</p>}
-          <dl className="space-y-1.5 text-sm m-0">
-            {[[t('booking.name','الاسم المفضل'),form.name],[t('booking.age','السن'),form.age],[methodLabel,displayContact(form)],[t('booking.service','طلب الخدمة'),form.services.map(serviceName).join('، ')],[t('booking.date','اليوم'),`${form.date} ${form.time}`],...(form.comeTwice?[[t('booking.secondVisit','الزيارة التانية'),`${form.date2} ${form.time2}`]]:[])]
-              .map(([k,v])=>(<div key={k} className="flex justify-between gap-3 border-b border-border pb-1.5"><dt className="text-text-muted">{k}</dt><dd className="font-bold m-0 text-end">{v}</dd></div>))}
-          </dl>
-        </fieldset>}
+            {form.date && <p className="m-0 text-sm font-bold text-text-muted" role="status">{t('booking.requestCount','طلباتك من الجهاز ده لليوم المختار: {count} من {max}').replace('{count}', String(countBookingRequests(requests, form.date))).replace('{max}', String(MAX_BOOKING_REQUESTS_PER_DAY))}</p>}
+            {capError !== 'ok' && <p role="alert" className="m-0 rounded-lg border border-note-border bg-note-bg px-3.5 py-3 text-sm font-bold text-note-text">{capError === 'slotFull' ? t('booking.slotFull','المعاد ده مليان: اتطلب قبل كده من الجهاز ده. اختار ساعة تانية أو يوم تاني.') : t('booking.dayFull','اليوم ده مليان طلبات من الجهاز ده، اختار يوم تاني.')}</p>}
+            <dl className="m-0 overflow-hidden rounded-xl border border-border text-sm">
+              {[[t('booking.name','الاسم المفضل'),form.name],[t('booking.age','السن'),form.age],[methodLabel,displayContact(form)],[t('booking.service','طلب الخدمة'),form.services.map(serviceName).join('، ')],[t('booking.date','اليوم'),`${form.date} ${form.time}`],...(form.comeTwice?[[t('booking.secondVisit','الزيارة التانية'),`${form.date2} ${form.time2}`]]:[])]
+                .map(([k,v])=>(<div key={k} className="flex items-baseline justify-between gap-3 border-b border-border px-3.5 py-2.5 last:border-b-0"><dt className="text-text-muted">{k}</dt><dd className="m-0 text-end font-bold">{v}</dd></div>))}
+            </dl>
+          </div></fieldset>}
+        <div className="space-y-4 border-t border-border bg-surface px-5 py-4 sm:px-8">
  {form.contactMethod==='telegram'?<p className="m-0 text-sm leading-relaxed text-text-muted">{t('booking.tgPrivacy','بيانات الحجز بتتخزن في حساب ميريت على جوجل عشان الفريق يتابع، ومش بتظهر لحد تاني.')}</p>:<ReservationNotice />}
-        {telegramUnavailable && <p role="alert" className="text-sm font-bold text-note-text">{t('booking.telegramUnavailable','تأكيد تليجرام مش متاح دلوقتي. جرّب تاني أو اختار واتساب.')}</p>}
-        {!stepValid(step) && <p className="m-0 text-sm font-bold text-text-muted" role="status">{t('booking.completeStep','كمّل الخانات المطلوبة. اضغط التالي علشان تعرف إيه اللي محتاج تعديل.')}</p>}
-        <div className="flex flex-wrap gap-3">
-          {step>0&&<button type="button" onClick={()=>setStep(s=>s-1)} className="rounded-xl border border-border px-5 py-3.5 font-bold">{t('booking.back','رجوع')}</button>}
-          {step<2
-            ?<button type="button" onClick={next}
-                className="flex-1 min-w-[180px] rounded-xl bg-primary px-5 py-3.5 font-bold text-primary-ink disabled:opacity-40 disabled:cursor-not-allowed">{t('booking.next','التالي')}</button>
-            :<button type="submit"
-                className="flex-1 min-w-[180px] inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3.5 font-bold text-primary-ink disabled:opacity-40 disabled:cursor-not-allowed">{form.contactMethod==='telegram'?<Send className="w-5 h-5" aria-hidden="true"/>:<MessageCircle className="w-5 h-5" aria-hidden="true"/>}{form.contactMethod==='telegram'?t('booking.telegramSubmit','كمّل على تليجرام لتأكيد الحجز'):t('booking.confirm','ابعت طلب الخدمة على واتساب')}</button>}
+          {telegramUnavailable && <p role="alert" className="m-0 text-sm font-bold text-note-text">{t('booking.telegramUnavailable','تأكيد تليجرام مش متاح دلوقتي. جرّب تاني أو اختار واتساب.')}</p>}
+          {!stepValid(step) && <p className="m-0 text-sm font-bold text-text-muted" role="status">{t('booking.completeStep','كمّل الخانات المطلوبة. اضغط التالي علشان تعرف إيه اللي محتاج تعديل.')}</p>}
+          <div className="flex flex-wrap gap-3">
+            {step>0&&<button type="button" onClick={()=>setStep(s=>s-1)} className="min-h-12 rounded-lg border border-border-strong bg-surface px-5 py-3 font-bold transition-colors duration-150 hover:bg-band motion-reduce:transition-none">{t('booking.back','رجوع')}</button>}
+            {step<2
+              ?<button type="button" onClick={next}
+                  className="min-h-12 flex-1 min-w-[180px] rounded-lg bg-primary px-5 py-3 font-bold text-primary-ink transition-colors duration-150 hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none">{t('booking.next','التالي')}</button>
+              :<button type="submit"
+                  className="inline-flex min-h-12 flex-1 min-w-[180px] items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 font-bold text-primary-ink transition-colors duration-150 hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none">{form.contactMethod==='telegram'?<Send className="h-5 w-5" aria-hidden="true"/>:<MessageCircle className="h-5 w-5" aria-hidden="true"/>}{form.contactMethod==='telegram'?t('booking.telegramSubmit','كمّل على تليجرام لتأكيد الحجز'):t('booking.confirm','ابعت طلب الخدمة على واتساب')}</button>}
+          </div>
         </div>
       </form>)}
     </div>

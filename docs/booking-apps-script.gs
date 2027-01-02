@@ -230,8 +230,23 @@ function verifyBooking_(body) {
   return { ok: true, reference: id };
 }
 
+/* Slots the booking page offers: whole hours, 15:00 up to (not including)
+ * 21:00 Cairo time. Keep in step with APPOINTMENT_HOURS in src/config/booking.ts. */
+var SLOT_START_HOUR = 15;
+var SLOT_END_HOUR = 21; // exclusive
+var SLOT_STEP_MINUTES = 60;
+
+function isOfferedSlot_(time) {
+  var hour = Number(time.slice(0, 2));
+  var minute = Number(time.slice(3, 5));
+  if (minute % SLOT_STEP_MINUTES !== 0) return false;
+  var minutesOfDay = hour * 60 + minute;
+  return minutesOfDay >= SLOT_START_HOUR * 60 && minutesOfDay < SLOT_END_HOUR * 60;
+}
+
 function validSlot_(date, time) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) return false;
+  if (!isOfferedSlot_(time)) return false;
   var d = new Date(date + 'T00:00:00Z');
   if (isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== date) return false;
   var now = format_(new Date(), 'yyyy-MM-dd HH:mm');
